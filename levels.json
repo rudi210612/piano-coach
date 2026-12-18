@@ -1,0 +1,558 @@
+{
+ "version": "1.0",
+ "checked": "2026-12-18",
+ "source_note": "Requirements checked against the ABRSM 2025 & 2026 piano syllabus document; the 2027 & 2028 syllabus changes only the pieces (scales, sight-reading, aural and formats unchanged, per a published review of the new syllabus). Times are Claude's estimates for an adult practising daily. Check exact scale lists in the official syllabus or ABRSM Piano Scales book before booking.",
+ "levels": [
+  {
+   "id": "g1",
+   "title": "ABRSM Grade 1",
+   "weeks": 36,
+   "minutes_per_day": "20-30",
+   "exam": "Practical exam: 3 pieces (30 marks each), scales and arpeggios 21, sight-reading 21, aural 18. Total 150; pass 100, merit 120, distinction 130. Or Performance Grade: 4 pieces on video, no scales, sight-reading or aural.",
+   "prerequisite": "",
+   "technique": [
+    "C major hands together, G and F majors, A and D minors hands separately",
+    "C major contrary motion",
+    "Broken chords / arpeggios in G major and A minor, hands separately"
+   ],
+   "speeds": "scales about 60 crotchets a minute",
+   "sight_reading": "Short pieces in G, F major and A minor, five-finger positions, with slurs, accents and mf/mp",
+   "aural": "Clap the beat, echo short phrases, spot a change, describe loud/soft and fast/slow",
+   "new_skills": [
+    "Two-octave scales and the thumb-under move in new keys",
+    "Hands together with independent left hand",
+    "Slurs, accents, crescendo and diminuendo"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-9",
+     "theme": "New technique",
+     "focus": [
+      "Learn the new scales and arpeggios slowly (C, G, F majors; A, D minors)",
+      "Two-octave scales and the thumb-under move in new keys",
+      "Daily sight-reading at this grade's level (5 min)"
+     ]
+    },
+    {
+     "weeks": "10-18",
+     "theme": "Learn the three pieces",
+     "focus": [
+      "Choose one piece from each list (A, B, C) in the ABRSM book",
+      "Learn each piece in sections, hands separately first, loop hard bars",
+      "Hands together with independent left hand"
+     ]
+    },
+    {
+     "weeks": "19-27",
+     "theme": "Speed and shape",
+     "focus": [
+      "Speed ladder: bring pieces and scales up to target speed",
+      "Slurs, accents, crescendo and diminuendo",
+      "Aural practice twice a week: Clap the beat, echo short phrases, spot a change, describe loud/soft and fast/slow"
+     ]
+    },
+    {
+     "weeks": "28-36",
+     "theme": "Exam ready",
+     "focus": [
+      "Mock exams: pieces, scales on request, unseen sight-reading, aural",
+      "Run-throughs without stopping; film one for Claude",
+      "Book the exam when mock results are steady (pass 100, merit 120, distinction 130 of 150)"
+     ]
+    }
+   ],
+   "app_support": "Good: the app can check single-note scales, sight-reading tunes and rhythm."
+  },
+  {
+   "id": "g2",
+   "title": "ABRSM Grade 2",
+   "weeks": 36,
+   "minutes_per_day": "25-30",
+   "exam": "Practical exam: 3 pieces (30 marks each), scales and arpeggios 21, sight-reading 21, aural 18. Total 150; pass 100, merit 120, distinction 130. Or Performance Grade: 4 pieces on video, no scales, sight-reading or aural.",
+   "prerequisite": "",
+   "technique": [
+    "G, F majors and A, D minors hands together",
+    "D, A majors and E, G minors hands separately",
+    "C major contrary motion, 2 octaves",
+    "Chromatic scale from D, hands separately",
+    "Arpeggios in D, A majors and E, G minors"
+   ],
+   "speeds": "scales about 66",
+   "sight_reading": "Hands together, keys D major, E and G minors, tied notes, quavers, pp",
+   "aural": "Echo two-bar phrases, spot a pitch or rhythm change, dynamics and tempo questions",
+   "new_skills": [
+    "Hands-together scales",
+    "Arpeggios over two octaves",
+    "Tied notes and quaver patterns"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-9",
+     "theme": "New technique",
+     "focus": [
+      "Learn the new scales and arpeggios slowly (adds D, A majors; E, G minors; chromatic from D)",
+      "Hands-together scales",
+      "Daily sight-reading at this grade's level (5 min)"
+     ]
+    },
+    {
+     "weeks": "10-18",
+     "theme": "Learn the three pieces",
+     "focus": [
+      "Choose one piece from each list (A, B, C) in the ABRSM book",
+      "Learn each piece in sections, hands separately first, loop hard bars",
+      "Arpeggios over two octaves"
+     ]
+    },
+    {
+     "weeks": "19-27",
+     "theme": "Speed and shape",
+     "focus": [
+      "Speed ladder: bring pieces and scales up to target speed",
+      "Tied notes and quaver patterns",
+      "Aural practice twice a week: Echo two-bar phrases, spot a pitch or rhythm change, dynamics and tempo questions"
+     ]
+    },
+    {
+     "weeks": "28-36",
+     "theme": "Exam ready",
+     "focus": [
+      "Mock exams: pieces, scales on request, unseen sight-reading, aural",
+      "Run-throughs without stopping; film one for Claude",
+      "Book the exam when mock results are steady (pass 100, merit 120, distinction 130 of 150)"
+     ]
+    }
+   ],
+   "app_support": "Good: the app can check single-note scales, sight-reading tunes and rhythm."
+  },
+  {
+   "id": "g3",
+   "title": "ABRSM Grade 3",
+   "weeks": 40,
+   "minutes_per_day": "30",
+   "exam": "Practical exam: 3 pieces (30 marks each), scales and arpeggios 21, sight-reading 21, aural 18. Total 150; pass 100, merit 120, distinction 130. Or Performance Grade: 4 pieces on video, no scales, sight-reading or aural.",
+   "prerequisite": "",
+   "technique": [
+    "D, A majors and E, G minors hands together",
+    "B flat, E flat majors and B, C minors hands separately",
+    "E major contrary motion",
+    "Chromatic contrary motion from D",
+    "Arpeggios hands together and separately"
+   ],
+   "speeds": "scales about 80",
+   "sight_reading": "Up to 8 bars, 3/8 time, keys with flats, two-note chords, simple semiquavers",
+   "aural": "Clap the pulse and say 2, 3 or 4 time; echo phrases in major or minor; spot changes; describe tonality",
+   "new_skills": [
+    "Flat keys and black-key fingering",
+    "Semiquavers",
+    "Moving out of five-finger positions"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-10",
+     "theme": "New technique",
+     "focus": [
+      "Learn the new scales and arpeggios slowly (adds B flat, E flat majors; B, C minors)",
+      "Flat keys and black-key fingering",
+      "Daily sight-reading at this grade's level (5 min)"
+     ]
+    },
+    {
+     "weeks": "11-20",
+     "theme": "Learn the three pieces",
+     "focus": [
+      "Choose one piece from each list (A, B, C) in the ABRSM book",
+      "Learn each piece in sections, hands separately first, loop hard bars",
+      "Semiquavers"
+     ]
+    },
+    {
+     "weeks": "21-30",
+     "theme": "Speed and shape",
+     "focus": [
+      "Speed ladder: bring pieces and scales up to target speed",
+      "Moving out of five-finger positions",
+      "Aural practice twice a week: Clap the pulse and say 2, 3 or 4 time; echo phrases in major or minor; spot changes; describe tonality"
+     ]
+    },
+    {
+     "weeks": "31-40",
+     "theme": "Exam ready",
+     "focus": [
+      "Mock exams: pieces, scales on request, unseen sight-reading, aural",
+      "Run-throughs without stopping; film one for Claude",
+      "Book the exam when mock results are steady (pass 100, merit 120, distinction 130 of 150)"
+     ]
+    }
+   ],
+   "app_support": "Good: the app can check single-note scales, sight-reading tunes and rhythm."
+  },
+  {
+   "id": "g4",
+   "title": "ABRSM Grade 4",
+   "weeks": 40,
+   "minutes_per_day": "30-40",
+   "exam": "Practical exam: 3 pieces (30 marks each), scales and arpeggios 21, sight-reading 21, aural 18. Total 150; pass 100, merit 120, distinction 130. Or Performance Grade: 4 pieces on video, no scales, sight-reading or aural.",
+   "prerequisite": "",
+   "technique": [
+    "B flat, E flat majors and B, C minors hands together",
+    "B, F sharp, A flat majors and F sharp, F minors hands separately",
+    "E flat major and C harmonic minor contrary motion",
+    "Chromatic from F sharp, 2 octaves hands together",
+    "Arpeggios to match"
+   ],
+   "speeds": "scales about 100",
+   "sight_reading": "About 8 bars, 6/8, upbeats, accidentals, pause and tenuto",
+   "aural": "Sing or play back a melody, sing five notes from music, describe character, clap a rhythm and name the time",
+   "new_skills": [
+    "Compound time (6/8)",
+    "Sharp keys with many black keys",
+    "Shaping a melody over a busier left hand"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-10",
+     "theme": "New technique",
+     "focus": [
+      "Learn the new scales and arpeggios slowly (adds B, F sharp, A flat majors; F sharp, F minors)",
+      "Compound time (6/8)",
+      "Daily sight-reading at this grade's level (5 min)"
+     ]
+    },
+    {
+     "weeks": "11-20",
+     "theme": "Learn the three pieces",
+     "focus": [
+      "Choose one piece from each list (A, B, C) in the ABRSM book",
+      "Learn each piece in sections, hands separately first, loop hard bars",
+      "Sharp keys with many black keys"
+     ]
+    },
+    {
+     "weeks": "21-30",
+     "theme": "Speed and shape",
+     "focus": [
+      "Speed ladder: bring pieces and scales up to target speed",
+      "Shaping a melody over a busier left hand",
+      "Aural practice twice a week: Sing or play back a melody, sing five notes from music, describe character, clap a rhythm and name the time"
+     ]
+    },
+    {
+     "weeks": "31-40",
+     "theme": "Exam ready",
+     "focus": [
+      "Mock exams: pieces, scales on request, unseen sight-reading, aural",
+      "Run-throughs without stopping; film one for Claude",
+      "Book the exam when mock results are steady (pass 100, merit 120, distinction 130 of 150)"
+     ]
+    }
+   ],
+   "app_support": "Partial: the microphone struggles with chords and fast two-hand playing. Use the speed ladder, timers and run-throughs; a USB-MIDI cable is planned."
+  },
+  {
+   "id": "g5",
+   "title": "ABRSM Grade 5",
+   "weeks": 48,
+   "minutes_per_day": "40-45",
+   "exam": "Practical exam: 3 pieces (30 marks each), scales and arpeggios 21, sight-reading 21, aural 18. Total 150; pass 100, merit 120, distinction 130. Or Performance Grade: 4 pieces on video, no scales, sight-reading or aural.",
+   "prerequisite": "",
+   "technique": [
+    "A, E, B, F sharp, D flat majors and C sharp, G sharp, E flat, B flat minors hands together, legato",
+    "Staccato scales (A flat major, F sharp minor)",
+    "D flat major and C sharp harmonic minor contrary motion",
+    "Chromatic contrary motion a major third apart",
+    "Arpeggios in 12 keys hands together; diminished 7th from B"
+   ],
+   "speeds": "scales about 60 minims (120 crotchets)",
+   "sight_reading": "8 to 12 bars, four-part chords, syncopation, rit., ff",
+   "aural": "Remembered melody, sing six notes from music, style and period, clap rhythm and name time",
+   "new_skills": [
+    "Staccato scale technique",
+    "Syncopation",
+    "Musical style and period (Baroque, Classical, Romantic, modern)"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-12",
+     "theme": "New technique",
+     "focus": [
+      "Learn the new scales and arpeggios slowly (most major and minor keys hands together)",
+      "Staccato scale technique",
+      "Daily sight-reading at this grade's level (5 min)"
+     ]
+    },
+    {
+     "weeks": "13-24",
+     "theme": "Learn the three pieces",
+     "focus": [
+      "Choose one piece from each list (A, B, C) in the ABRSM book",
+      "Learn each piece in sections, hands separately first, loop hard bars",
+      "Syncopation"
+     ]
+    },
+    {
+     "weeks": "25-36",
+     "theme": "Speed and shape",
+     "focus": [
+      "Speed ladder: bring pieces and scales up to target speed",
+      "Musical style and period (Baroque, Classical, Romantic, modern)",
+      "Aural practice twice a week: Remembered melody, sing six notes from music, style and period, clap rhythm and name time"
+     ]
+    },
+    {
+     "weeks": "37-48",
+     "theme": "Exam ready",
+     "focus": [
+      "Mock exams: pieces, scales on request, unseen sight-reading, aural",
+      "Run-throughs without stopping; film one for Claude",
+      "Book the exam when mock results are steady (pass 100, merit 120, distinction 130 of 150)"
+     ]
+    }
+   ],
+   "app_support": "Partial: the microphone struggles with chords and fast two-hand playing. Use the speed ladder, timers and run-throughs; a USB-MIDI cable is planned."
+  },
+  {
+   "id": "g6",
+   "title": "ABRSM Grade 6",
+   "weeks": 52,
+   "minutes_per_day": "45-60",
+   "exam": "Practical exam: 3 pieces (30 marks each), scales and arpeggios 21, sight-reading 21, aural 18. Total 150; pass 100, merit 120, distinction 130. Or Performance Grade: 4 pieces on video, no scales, sight-reading or aural.",
+   "prerequisite": "Grade 5 Music Theory, Practical Musicianship or a solo Jazz subject is needed before Practical Grades 6 to 8.",
+   "technique": [
+    "4-octave scales legato or staccato, harmonic and melodic minors",
+    "Contrary motion in the same keys",
+    "Chromatic over 4 octaves",
+    "Root-position arpeggios, dominant 7ths, diminished 7ths over 4 octaves"
+   ],
+   "speeds": "scales about 72 minims",
+   "sight_reading": "12 to 16 bars, 9/8, 5/8, 5/4, triplets, clef changes, right pedal",
+   "aural": "Sing the top part of a two-part phrase, sing from score, perfect or imperfect cadence, texture and structure",
+   "new_skills": [
+    "Pedalling",
+    "Irregular time signatures",
+    "Four-octave technique"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-13",
+     "theme": "New technique",
+     "focus": [
+      "Learn the new scales and arpeggios slowly (D, F, A flat, B majors and D, F, G sharp, B minors over 4 octaves)",
+      "Pedalling",
+      "Daily sight-reading at this grade's level (5 min)"
+     ]
+    },
+    {
+     "weeks": "14-26",
+     "theme": "Learn the three pieces",
+     "focus": [
+      "Choose one piece from each list (A, B, C) in the ABRSM book",
+      "Learn each piece in sections, hands separately first, loop hard bars",
+      "Irregular time signatures"
+     ]
+    },
+    {
+     "weeks": "27-39",
+     "theme": "Speed and shape",
+     "focus": [
+      "Speed ladder: bring pieces and scales up to target speed",
+      "Four-octave technique",
+      "Aural practice twice a week: Sing the top part of a two-part phrase, sing from score, perfect or imperfect cadence, texture and structure"
+     ]
+    },
+    {
+     "weeks": "40-52",
+     "theme": "Exam ready",
+     "focus": [
+      "Mock exams: pieces, scales on request, unseen sight-reading, aural",
+      "Run-throughs without stopping; film one for Claude",
+      "Book the exam when mock results are steady (pass 100, merit 120, distinction 130 of 150)"
+     ]
+    }
+   ],
+   "app_support": "Partial: the microphone struggles with chords and fast two-hand playing. Use the speed ladder, timers and run-throughs; a USB-MIDI cable is planned."
+  },
+  {
+   "id": "g7",
+   "title": "ABRSM Grade 7",
+   "weeks": 56,
+   "minutes_per_day": "60",
+   "exam": "Practical exam: 3 pieces (30 marks each), scales and arpeggios 21, sight-reading 21, aural 18. Total 150; pass 100, merit 120, distinction 130. Or Performance Grade: 4 pieces on video, no scales, sight-reading or aural.",
+   "prerequisite": "Grade 5 Music Theory, Practical Musicianship or a solo Jazz subject is needed before Practical Grades 6 to 8.",
+   "technique": [
+    "4-octave scales, and scales a third apart",
+    "Legato and staccato scales in thirds (G major, hands separately)",
+    "Chromatic contrary motion a minor third apart",
+    "First-inversion arpeggios, dominant and diminished 7ths"
+   ],
+   "speeds": "scales about 80 minims",
+   "sight_reading": "16 to 20 bars, 7/8 and 7/4, tempo changes, 8va, una corda",
+   "aural": "Lower part of a two-part phrase, cadences incl. interrupted, chords and modulation, two features of a piece",
+   "new_skills": [
+    "Double thirds",
+    "Voicing chords and balancing hands",
+    "Longer, more demanding repertoire"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-14",
+     "theme": "New technique",
+     "focus": [
+      "Learn the new scales and arpeggios slowly (D flat, E, G, B flat majors and C sharp, E, G, B flat minors)",
+      "Double thirds",
+      "Daily sight-reading at this grade's level (5 min)"
+     ]
+    },
+    {
+     "weeks": "15-28",
+     "theme": "Learn the three pieces",
+     "focus": [
+      "Choose one piece from each list (A, B, C) in the ABRSM book",
+      "Learn each piece in sections, hands separately first, loop hard bars",
+      "Voicing chords and balancing hands"
+     ]
+    },
+    {
+     "weeks": "29-42",
+     "theme": "Speed and shape",
+     "focus": [
+      "Speed ladder: bring pieces and scales up to target speed",
+      "Longer, more demanding repertoire",
+      "Aural practice twice a week: Lower part of a two-part phrase, cadences incl. interrupted, chords and modulation, two features of a piece"
+     ]
+    },
+    {
+     "weeks": "43-56",
+     "theme": "Exam ready",
+     "focus": [
+      "Mock exams: pieces, scales on request, unseen sight-reading, aural",
+      "Run-throughs without stopping; film one for Claude",
+      "Book the exam when mock results are steady (pass 100, merit 120, distinction 130 of 150)"
+     ]
+    }
+   ],
+   "app_support": "Partial: the microphone struggles with chords and fast two-hand playing. Use the speed ladder, timers and run-throughs; a USB-MIDI cable is planned."
+  },
+  {
+   "id": "g8",
+   "title": "ABRSM Grade 8",
+   "weeks": 60,
+   "minutes_per_day": "60-90",
+   "exam": "Practical exam: 3 pieces (30 marks each), scales and arpeggios 21, sight-reading 21, aural 18. Total 150; pass 100, merit 120, distinction 130. Or Performance Grade: 4 pieces on video, no scales, sight-reading or aural.",
+   "prerequisite": "Grade 5 Music Theory, Practical Musicianship or a solo Jazz subject is needed before Practical Grades 6 to 8.",
+   "technique": [
+    "4-octave scales, scales a sixth apart",
+    "Thirds (E flat legato), staccato sixths (C major)",
+    "Chromatic a major sixth apart, whole-tone scale from E flat",
+    "Second-inversion arpeggios, dominant and diminished 7ths"
+   ],
+   "speeds": "scales about 88 minims",
+   "sight_reading": "About a page, 12/8, spread chords, simple ornaments, accelerando",
+   "aural": "Lowest part of a three-part phrase, four cadence types, chords and positions, modulations, describe a piece",
+   "new_skills": [
+    "Sixths and whole-tone scales",
+    "Ornaments and spread chords",
+    "Performing a 20-plus minute programme with confidence"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-15",
+     "theme": "New technique",
+     "focus": [
+      "Learn the new scales and arpeggios slowly (C, E flat, F sharp, A majors and minors)",
+      "Sixths and whole-tone scales",
+      "Daily sight-reading at this grade's level (5 min)"
+     ]
+    },
+    {
+     "weeks": "16-30",
+     "theme": "Learn the three pieces",
+     "focus": [
+      "Choose one piece from each list (A, B, C) in the ABRSM book",
+      "Learn each piece in sections, hands separately first, loop hard bars",
+      "Ornaments and spread chords"
+     ]
+    },
+    {
+     "weeks": "31-45",
+     "theme": "Speed and shape",
+     "focus": [
+      "Speed ladder: bring pieces and scales up to target speed",
+      "Performing a 20-plus minute programme with confidence",
+      "Aural practice twice a week: Lowest part of a three-part phrase, four cadence types, chords and positions, modulations, describe a piece"
+     ]
+    },
+    {
+     "weeks": "46-60",
+     "theme": "Exam ready",
+     "focus": [
+      "Mock exams: pieces, scales on request, unseen sight-reading, aural",
+      "Run-throughs without stopping; film one for Claude",
+      "Book the exam when mock results are steady (pass 100, merit 120, distinction 130 of 150)"
+     ]
+    }
+   ],
+   "app_support": "Partial: the microphone struggles with chords and fast two-hand playing. Use the speed ladder, timers and run-throughs; a USB-MIDI cable is planned."
+  },
+  {
+   "id": "dip",
+   "title": "ARSM diploma and beyond",
+   "weeks": 78,
+   "minutes_per_day": "60-120",
+   "exam": "ARSM: a 30-minute recital (at least 20 minutes from the ARSM list, up to 10 minutes own choice at about Grade 8), live or on video. Then LRSM (40-45 min, video, with about 2,000 words or a 10-minute talk) and FRSM (50-55 min, with about 3,500 words or a 17-minute talk).",
+   "prerequisite": "ABRSM Grade 8 (any Grade 8 practical or performance grade).",
+   "technique": [
+    "Keep all Grade 8 scales and arpeggios fluent as a daily warm-up",
+    "Studies (etudes) for speed, evenness and voicing",
+    "Advanced pedalling and tone colour"
+   ],
+   "speeds": "maintain Grade 8 speeds",
+   "sight_reading": "Daily reading of new repertoire and accompaniment; not tested in the ARSM",
+   "aural": "Not tested; listen widely to recordings of your programme",
+   "new_skills": [
+    "Programme building: balance of styles and moods",
+    "Stamina for 30 minutes and more",
+    "Writing or talking about your music (LRSM and FRSM)"
+   ],
+   "blocks": [
+    {
+     "weeks": "1-12",
+     "theme": "Choose your programme",
+     "focus": [
+      "Read the ARSM list and pick 20-plus minutes plus own-choice pieces",
+      "Plan timings so the total is close to 30 minutes",
+      "Work with a teacher at least monthly"
+     ]
+    },
+    {
+     "weeks": "13-40",
+     "theme": "Learn and refine",
+     "focus": [
+      "Learn pieces in sections, memory work where helpful",
+      "Record yourself weekly and compare with professional recordings",
+      "Studies for any technical weak spots"
+     ]
+    },
+    {
+     "weeks": "41-64",
+     "theme": "Perform",
+     "focus": [
+      "Play the full programme to friends or an online group monthly",
+      "Film full run-throughs; Claude reviews timing and stops",
+      "Fix the weakest piece, then run-through again"
+     ]
+    },
+    {
+     "weeks": "65-78",
+     "theme": "Submit",
+     "focus": [
+      "Final filming in one continuous take (video route)",
+      "Check ABRSM's filming and upload rules before you start",
+      "Plan LRSM repertoire next"
+     ]
+    }
+   ],
+   "app_support": "Planning and practice log only: timers, run-through counter, speed ladder and weekly reports. A teacher is essential at this level."
+  }
+ ]
+}

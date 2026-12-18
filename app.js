@@ -1,7 +1,7 @@
 /* Piano Coach v1 — original code for Rudi's piano course. No external libraries. */
 {
 'use strict';
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -136,7 +136,7 @@ function yin(buf, sr) {
 }
 
 /* ---------------- Course data ---------------- */
-let C = null, LESSONS = [], EX = {};
+let C = null, LESSONS = [], EX = {}, LEVELS = { levels: [] };
 const lessonIdx = id => LESSONS.findIndex(l => l.id === id);
 const isDone = id => !!S.done[id];
 const isEarned = id => S.done[id] > 0;
@@ -220,9 +220,9 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 
 function goalNote() {
   const r = goalRank(goalOf()[0]);
-  if (S.beyond) return 'You are past the starter course. The course for your level is coming soon. Until then, use Practice: sight-reading level 3, quizzes, speed ladder and run-through timer.';
+  if (S.beyond) return 'You are past the starter course. Your grade-by-grade plan is in the Course tab.';
   if (r <= 1) return 'Your course: the 12-week starter course, which leads to the Initial Grade exam.';
-  return `Step 1: the 12-week starter course builds the basics. The ${esc(goalOf()[1])} course follows, one grade at a time.`;
+  return `Step 1: the 12-week starter course builds the basics. Then one grade at a time up to ${esc(goalOf()[1])}: see the plan in the Course tab.`;
 }
 function viewToday() {
   const l = nextLesson(), wk = C.weeks.find(w => w.week === l.week), doneN = LESSONS.filter(x => isDone(x.id)).length;
@@ -233,7 +233,7 @@ function viewToday() {
   <p class="muted">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</p>
   ${isIOS && !standalone ? `<div class="card" style="background:var(--warnsoft)"><h3>Add me to your Home Screen</h3><p class="small">Tap the Share button <b>⬆︎</b> in Safari, then <b>Add to Home Screen</b>. Always open Piano Coach from that icon so your progress stays in one place.</p></div>` : ''}
   ${!S.micOk ? `<div class="card"><h3>First time? Let the app hear your piano</h3><p class="small muted">Takes one minute. Put your phone on the music stand, then test it.</p><button class="btn sm" data-act="mictest">Set up listening</button></div>` : ''}
-  ${S.beyond ? `<div class="hero"><h1 style="color:#fff">Today\u2019s practice</h1><p>Your level is past the starter course. Try a fresh sight-reading tune, then your own pieces with the speed ladder.</p><button class="btn white big" data-act="sight" data-arg="3">New sight-reading tune</button><button class="btn white big" style="margin-top:8px" data-act="tab" data-arg="practice">More practice tools</button></div>` : ''}
+  ${S.beyond ? `<div class="hero"><h1 style="color:#fff">Today\u2019s practice</h1><p>Your level is past the starter course. Try a fresh sight-reading tune, then your own pieces with the speed ladder.</p>${currentLevel() ? `<button class="btn white big" data-act="level" data-arg="${currentLevel().id}">Open my ${esc(currentLevel().title)} plan</button><div style="height:8px"></div>` : ''}<button class="btn white big" data-act="sight" data-arg="3">New sight-reading tune</button><button class="btn white big" style="margin-top:8px" data-act="tab" data-arg="practice">More practice tools</button></div>` : ''}
   <div class="hero" ${S.beyond ? 'hidden' : ''}>
     <div class="small muted">Week ${l.week} · Day ${l.day}${isDone(l.id)?' · done':''}</div>
     <h1 style="color:#fff;margin-top:4px">${esc(l.title)}</h1>
@@ -255,7 +255,7 @@ function viewToday() {
 /* ---------------- Course map ---------------- */
 function viewCourse() {
   const nl = nextLesson();
-  return `<div class="wrap"><h1>Your course</h1><p class="muted">12 weeks, 6 short lessons a week. Finish a lesson to open the next one.</p>
+  return `<div class="wrap"><h1>Your course</h1><p class="muted">12 weeks, 6 short lessons a week. Finish a lesson to open the next one.</p>${pathHtml()}${pathLevels().length ? '<h2>Starter course</h2>' : ''}
   ${C.weeks.map(w => {
     const ls = LESSONS.filter(l => l.week === w.week), d = ls.filter(l => isDone(l.id)).length;
     return `<h2>Week ${w.week}: ${esc(w.theme)}</h2><div class="bar ${d===ls.length?'ok':''}" style="margin-bottom:8px"><i style="width:${d/ls.length*100}%"></i></div>
@@ -281,12 +281,13 @@ function viewLesson(id) {
   return `<div class="wrap">${backBtn()}
   <div class="small muted">Week ${l.week} · Day ${l.day}</div><h1>${esc(l.title)}</h1><p>${esc(l.goal)}</p>
   <div class="step on"><h3><span class="pill">1</span> Warm-up <span class="muted small">${m.warmup||3} min</span></h3><p>${esc(l.warmup)}</p>${timerBtn(m.warmup||3)}</div>
-  <div class="step on"><h3><span class="pill">2</span> Learn <span class="muted small">${m.main||10} min</span></h3><p>${esc(l.main)}</p>${exList}</div>
+  <div class="step on"><h3><span class="pill">2</span> Learn <span class="muted small">${m.main||10} min</span></h3><p>${esc(l.main)}</p>${aidsFor(l.id)}${exList}</div>
   <div class="step on"><h3><span class="pill">3</span> Check <span class="muted small">${m.check||3} min</span></h3><p>${esc(l.check)}</p>${checkWidget(l)}</div>
   <div style="margin:22px 0">${isDone(l.id) ? `<p class="pill ok">Lesson done ✓</p><button class="btn ghost big" style="margin-top:10px" data-act="undone" data-arg="${l.id}">Mark as not done</button>`
     : `<button class="btn ok big" data-act="finish" data-arg="${l.id}">I finished this lesson</button><p class="small muted" style="text-align:center">You can finish even if the check isn\u2019t perfect yet. Claude will look at your results in the weekly check-in.</p>`}</div>
   </div>`;
 }
+function aidsFor(id) { const ids = window.AIDS?.byLesson[id] || []; return ids.length ? `<div class="card" style="padding:10px"><h3 style="margin:4px 6px 0">Picture guide</h3>${ids.map(a => AIDS.get(a)).join('')}</div>` : ''; }
 function bestStars(e) { const b = S.best[e]; return b ? ` · ${'★'.repeat(b)}${'☆'.repeat(3-b)}` : ''; }
 function timerBtn(min) { return `<button class="btn sm ghost" data-act="timer" data-arg="${min}">⏱ Start ${min}-minute timer</button>`; }
 ACTIONS.timer = (min, b) => {
@@ -821,7 +822,46 @@ function viewPractice() {
      .map(([a,g,t,s]) => `<button class="item" data-act="${a}" data-arg="${g}"><span class="ic">•</span><span class="t">${t}<small>${s}</small></span><span class="chev">›</span></button>`).join('')}
   </div>
   ${groups.map(([t,k]) => `<h2>${t}</h2><div class="list">${Object.entries(EX).filter(([id,e]) => e.kind === k && !id.startsWith('@')).map(([id,e]) => `<button class="item" data-act="ex" data-arg="${id}|"><span class="ic">♪</span><span class="t">${esc(e.title)}<small>${e.bpm ? e.bpm + ' beats a minute' : ''}${bestStars(id)}</small></span><span class="chev">›</span></button>`).join('')}</div>`).join('')}
+  <h2>Picture guides</h2><div class="list">${[['posture','How to sit'],['handShape','Hand shape'],['fingers','Finger numbers'],['findC','Finding C and middle C'],['cRH','Right hand C position'],['cLH','Left hand C position'],['gRH','G position'],['thumbRH','Thumb under (right hand scale)'],['thumbLH','Finger over (left hand scale)']].map(([a,t]) => `<button class="item" data-act="aid" data-arg="${a}"><span class="ic">◐</span><span class="t">${t}</span><span class="chev">›</span></button>`).join('')}</div>
   <h2>Sight-reading levels</h2><div class="list">${[1,2,3].map(n => `<button class="item" data-act="sight" data-arg="${n}"><span class="ic">${n}</span><span class="t">Level ${n}<small>${esc(EX['sr_level'+n]?.rules||'')}</small></span><span class="chev">›</span></button>`).join('')}</div>
+  </div>`;
+}
+
+ACTIONS.aid = a => push(() => `<div class="wrap">${backBtn()}${AIDS.get(a)}</div>`);
+
+/* ---------------- Level outlines (Grades 1-8, diploma) ---------------- */
+function pathLevels() {
+  const r = goalRank(goalOf()[0]); // 0 fun, 1 initial, 2.. g1.., 10 dip
+  return LEVELS.levels.filter(L => goalRank(L.id) <= r);
+}
+function currentLevel() {
+  const path = pathLevels(); if (!path.length) return null;
+  const startRank = S.start === 'adv' ? goalRank('g4') : S.start === 'grade' ? goalRank('g1') : goalRank('g1');
+  return path.find(L => goalRank(L.id) >= startRank && !S.notes['lvl:' + L.id]) || path[path.length - 1];
+}
+function viewLevel(id) {
+  const L = LEVELS.levels.find(x => x.id === id); if (!L) return '';
+  const li = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<div class="wrap">${backBtn()}<h1>${esc(L.title)}</h1><p class="muted">About ${L.weeks} weeks at ${esc(L.minutes_per_day)} minutes a day. This is an outline; Claude adds detailed daily lessons as you get close.</p>
+  <div class="card"><h3>The exam</h3><p class="small">${esc(L.exam)}</p>${L.prerequisite ? `<p class="small"><b>Before you can book:</b> ${esc(L.prerequisite)}</p>` : ''}</div>
+  <h2>Your plan</h2>${L.blocks.map((b,i) => `<div class="step on"><h3><span class="pill">Weeks ${esc(b.weeks)}</span> ${esc(b.theme)}</h3>${li(b.focus)}<label class="tick"><input type="checkbox" data-tick="blk-${L.id}:${i}" ${S.notes['blk-'+L.id+':t'+i]?'checked':''}><span>This part is done</span></label></div>`).join('')}
+  <h2>Scales and arpeggios</h2>${li(L.technique)}<p class="small muted">Target speeds: ${esc(L.speeds)}.</p>
+  <h2>Sight-reading</h2><p>${esc(L.sight_reading)}</p>
+  <h2>Listening (aural)</h2><p>${esc(L.aural)}</p>
+  <h2>New skills</h2>${li(L.new_skills)}
+  <div class="card"><h3>What the app can check</h3><p class="small">${esc(L.app_support)}</p></div>
+  <label class="tick"><input type="checkbox" data-lvl="${L.id}" ${S.notes['lvl:'+L.id]?'checked':''}><span><b>I have finished this level</b></span></label>
+  <p class="small muted">${esc(LEVELS.source_note || '')}</p></div>`;
+}
+document.addEventListener('change', e => { const v = e.target.dataset.lvl; if (v) { S.notes['lvl:' + v] = e.target.checked; save(); } });
+ACTIONS.level = id => push(() => viewLevel(id));
+function pathHtml() {
+  const path = pathLevels(); if (!path.length) return '';
+  const cur = currentLevel();
+  return `<h2>Your path to ${esc(goalOf()[1])}</h2><div class="list">
+   <div class="item ${S.beyond || LESSONS.every(l => isDone(l.id)) ? 'done' : 'next'}"><span class="ic">${S.beyond || LESSONS.every(l => isDone(l.id)) ? '✓' : '1'}</span><span class="t">Starter course (12 weeks)<small>Leads to ABRSM Initial Grade</small></span></div>
+   ${path.map((L,i) => { const d = S.notes['lvl:'+L.id], c = cur && cur.id === L.id && (S.beyond || LESSONS.every(l => isDone(l.id)));
+     return `<button class="item ${d?'done':c?'next':''}" data-act="level" data-arg="${L.id}"><span class="ic">${d?'✓':i+2}</span><span class="t">${esc(L.title)}<small>About ${L.weeks} weeks · ${esc(L.minutes_per_day)} min a day</small></span><span class="chev">›</span></button>`; }).join('')}
   </div>`;
 }
 
@@ -903,12 +943,12 @@ async function welcome() {
   const g = await pickGoal(true); if (g) S.goal = g;
   const st = await pickStart(); if (st) applyStart(st);
   S.onboarded = true; save(); show();
-  if (S.goal && goalRank(S.goal) >= goalRank('g4')) dialog(`<h3>A big goal. Great!</h3><p>Everyone builds on the same basics, so the app gives you the starter course first. Courses for higher grades are being added one grade at a time.</p><p class="small muted">From about Grade 4, a USB-MIDI cable (so the app hears every note exactly) and some lessons with a human teacher will help a lot.</p>`);
+  if (S.goal && goalRank(S.goal) >= goalRank('g4')) dialog(`<h3>A big goal. Great!</h3><p>Everyone builds on the same basics, so the app gives you the starter course first. Then you follow a grade-by-grade plan, shown in the Course tab.</p><p class="small muted">From about Grade 4, a USB-MIDI cable (so the app hears every note exactly) and some lessons with a human teacher will help a lot.</p>`);
 }
 
 /* ---------------- Start ---------------- */
-fetch('course.json').then(r => r.json()).then(data => {
-  C = data; LESSONS = data.lessons; EX = data.exercises; show();
+Promise.all([fetch('course.json').then(r => r.json()), fetch('levels.json').then(r => r.json()).catch(() => ({ levels: [] }))]).then(([data, lv]) => {
+  C = data; LESSONS = data.lessons; EX = data.exercises; LEVELS = lv; show();
   if (!S.onboarded) welcome();
 }).catch(() => { $('#app').innerHTML = '<div class="wrap"><h1>Piano Coach</h1><p>Could not load lessons. Check your internet connection and reopen the app.</p></div>'; });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
