@@ -1,7 +1,7 @@
 /* Piano Coach v1 — original code for Rudi's piano course. No external libraries. */
 {
 'use strict';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -139,6 +139,23 @@ function yin(buf, sr) {
 let C = null, LESSONS = [], EX = {};
 const lessonIdx = id => LESSONS.findIndex(l => l.id === id);
 const isDone = id => !!S.done[id];
+const isEarned = id => S.done[id] > 0;
+const GOALS = [
+  ['fun', 'Play for fun', 'No exam. Learn to read music and play songs you like.'],
+  ['initial', 'ABRSM Initial Grade', 'The first exam. About 6 to 9 months for a new adult learner.'],
+  ...[1,2,3,4,5,6,7,8].map(n => ['g'+n, `ABRSM Grade ${n}`, n <= 3 ? 'Early grades: reading, scales and short pieces.' : n <= 5 ? 'Intermediate: harder pieces, both hands busy. A USB-MIDI cable helps.' : 'Advanced: long pieces and big scales. A human teacher is strongly advised.']),
+  ['dip', 'Diploma / expert', 'Performance diplomas (ARSM and beyond). Years of study with a teacher.']
+];
+const START = [
+  ['new', 'Complete beginner', 'Never played, or can\u2019t read music yet', 'w01d1'],
+  ['some', 'I know a little', 'I can find middle C and play a few notes', 'w03d1'],
+  ['simple', 'I can play simple tunes', 'I read treble and bass notes slowly', 'w05d1'],
+  ['grade', 'Around Grade 1 to 3', 'I have played for a while', null],
+  ['adv', 'Grade 4 or higher', 'I already play well', null]
+];
+const goalOf = () => GOALS.find(g => g[0] === S.goal) || GOALS[1];
+const goalRank = id => GOALS.findIndex(g => g[0] === id);
+const hasCourse = () => !S.beyond;   // starter course covers 'fun' and 'initial', and is the base for every higher goal
 function nextLesson() { return LESSONS.find(l => !isDone(l.id)) || LESSONS[LESSONS.length-1]; }
 function unlocked(l) { const i = lessonIdx(l.id); return i === 0 || isDone(l.id) || isDone(LESSONS[i-1].id) || S.done['skip:'+l.id]; }
 const playable = id => EX[id] && ['play_along','scale','song'].includes(EX[id].kind);
@@ -174,13 +191,14 @@ document.addEventListener('click', e => {
   const fn = ACTIONS[b.dataset.act]; if (fn) { e.preventDefault(); fn(b.dataset.arg, b); }
 });
 ACTIONS.back = () => pop();
+ACTIONS.tab = t => { tab = t; stack = []; show(); scrollTo(0,0); };
 
 /* modal dialog */
 function dialog(html, buttons = [['OK', null]]) {
   return new Promise(res => {
     const L = $('#layer'); const id = 'm' + Date.now();
     L.insertAdjacentHTML('beforeend', `<div class="modal" id="${id}"><div class="box">${html}<div class="row" style="margin-top:16px">${buttons.map((b,i)=>`<button class="btn ${b[2]||''} grow" data-i="${i}">${esc(b[0])}</button>`).join('')}</div></div></div>`);
-    const m = document.getElementById(id);
+    const m = document.getElementById(id); m._res = res;
     m.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; m.remove(); res(buttons[+b.dataset.i][1]); });
   });
 }
@@ -200,6 +218,12 @@ function weekMinutes() { let t = 0; const d = new Date(); for (let i = 0; i < 7;
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 
+function goalNote() {
+  const r = goalRank(goalOf()[0]);
+  if (S.beyond) return 'You are past the starter course. The course for your level is coming soon. Until then, use Practice: sight-reading level 3, quizzes, speed ladder and run-through timer.';
+  if (r <= 1) return 'Your course: the 12-week starter course, which leads to the Initial Grade exam.';
+  return `Step 1: the 12-week starter course builds the basics. The ${esc(goalOf()[1])} course follows, one grade at a time.`;
+}
 function viewToday() {
   const l = nextLesson(), wk = C.weeks.find(w => w.week === l.week), doneN = LESSONS.filter(x => isDone(x.id)).length;
   const todayMin = Math.round(S.minutes[todayKey()] || 0);
@@ -209,7 +233,8 @@ function viewToday() {
   <p class="muted">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</p>
   ${isIOS && !standalone ? `<div class="card" style="background:var(--warnsoft)"><h3>Add me to your Home Screen</h3><p class="small">Tap the Share button <b>⬆︎</b> in Safari, then <b>Add to Home Screen</b>. Always open Piano Coach from that icon so your progress stays in one place.</p></div>` : ''}
   ${!S.micOk ? `<div class="card"><h3>First time? Let the app hear your piano</h3><p class="small muted">Takes one minute. Put your phone on the music stand, then test it.</p><button class="btn sm" data-act="mictest">Set up listening</button></div>` : ''}
-  <div class="hero">
+  ${S.beyond ? `<div class="hero"><h1 style="color:#fff">Today\u2019s practice</h1><p>Your level is past the starter course. Try a fresh sight-reading tune, then your own pieces with the speed ladder.</p><button class="btn white big" data-act="sight" data-arg="3">New sight-reading tune</button><button class="btn white big" style="margin-top:8px" data-act="tab" data-arg="practice">More practice tools</button></div>` : ''}
+  <div class="hero" ${S.beyond ? 'hidden' : ''}>
     <div class="small muted">Week ${l.week} · Day ${l.day}${isDone(l.id)?' · done':''}</div>
     <h1 style="color:#fff;margin-top:4px">${esc(l.title)}</h1>
     <p>${esc(l.goal)}</p>
@@ -221,7 +246,7 @@ function viewToday() {
     <div class="stat"><b>${todayMin}</b><span>min today</span></div>
     <div class="stat"><b>${doneN}<small style="font-size:15px">/${LESSONS.length}</small></b><span>lessons done</span></div>
   </div>
-  <div class="card"><h3>Your goal</h3><p class="small">${esc(C.meta.target_exam)}. Aim for 15 to 20 minutes, 6 days a week. Day 7 is rest or free play.</p>
+  <div class="card"><div class="row"><h3 class="grow">Your goal: ${esc(goalOf()[1])}</h3><button class="btn sm ghost" data-act="goal">Change</button></div><p class="small">${goalNote()} Aim for 15 to 20 minutes, 6 days a week. Day 7 is rest or free play.</p>
   <div class="bar" style="margin-top:8px"><i style="width:${Math.round(doneN/LESSONS.length*100)}%"></i></div><p class="small muted">${Math.round(doneN/LESSONS.length*100)}% of the 12-week starter course</p></div>
   <div class="card"><h3>Weekly check-in with Claude</h3><p class="small">Once a week, tap the button, then paste into your Claude chat. Claude will review and adjust next week.</p><button class="btn sm ghost" data-act="report">Copy my weekly report</button></div>
   </div>`;
@@ -815,7 +840,8 @@ function viewProgress() {
   <h2>Weekly check-in with Claude</h2><p class="small">Copies a short summary of your last 7 days. Paste it into your Claude chat.</p><button class="btn" data-act="report">Copy my weekly report</button>
   <h2>Settings</h2>
   <label class="tick"><input type="checkbox" id="setnames" ${S.settings.names?'checked':''}><span>Show note names under the music and on the keys (turn off when you can read notes)</span></label>
-  <div class="list" style="margin-top:8px"><button class="item" data-act="mictest"><span class="t">Microphone check and sensitivity</span><span class="chev">›</span></button>
+  <div class="list" style="margin-top:8px"><button class="item" data-act="goal"><span class="t">My goal and starting level<small>${esc(goalOf()[1])}</small></span><span class="chev">›</span></button>
+  <button class="item" data-act="mictest"><span class="t">Microphone check and sensitivity</span><span class="chev">›</span></button>
   <button class="item" data-act="backup"><span class="t">Back up or move progress<small>For moving between iPhone and iPad</small></span><span class="chev">›</span></button>
   <button class="item" data-act="reset"><span class="t">Start again from zero</span><span class="chev">›</span></button></div>
   <p class="small muted" style="margin-top:20px">Piano Coach ${APP_VERSION} · Course ${esc(C.meta.version)} · Made for you with Claude.</p></div>`;
@@ -829,7 +855,7 @@ function weeklyReport() {
   const d = new Date(), mins = []; for (let i = 6; i >= 0; i--) { const x = new Date(d); x.setDate(d.getDate()-i); mins.push(`${x.toLocaleDateString('en-GB',{weekday:'short'})} ${Math.round(S.minutes[todayKey(x)]||0)}`); }
   const nl = nextLesson();
   const notes = Object.entries(S.notes).filter(([k,v]) => typeof v === 'string' && v.trim()).slice(-6).map(([k,v]) => `- ${k}: ${v.trim()}`);
-  return [`Piano Coach weekly report (${todayKey()})`, `Minutes per day: ${mins.join(', ')} (total ${weekMinutes()})`, `Streak: ${streak()} days`,
+  return [`Piano Coach weekly report (${todayKey()})`, `Minutes per day: ${mins.join(', ')} (total ${weekMinutes()})`, `Streak: ${streak()} days`, `Goal: ${goalOf()[1]}${S.start ? ` (started as: ${START.find(x=>x[0]===S.start)?.[1]})` : ''}`,
     `Lessons finished this week: ${lessons.map(l => `${l.id} ${l.title}`).join('; ') || 'none'}`, `Next lesson: ${nl.id} ${nl.title}`,
     `Results (best / runs):`, ...Object.entries(by).map(([k,rs]) => `- ${runTitle(k)}: best ${Math.max(...rs.map(r=>r.pct))}%, ${rs.length} runs${rs.some(r=>r.bpm)?`, top speed ${Math.max(...rs.map(r=>r.bpm||0))} bpm`:''}`),
     ...(notes.length ? ['My notes:', ...notes] : []), `How I feel / questions for Claude: (type here)`].join('\n');
@@ -854,9 +880,30 @@ document.addEventListener('click', async e => {
 ACTIONS.reset = async () => { const ok = await dialog('<h3>Start again from zero?</h3><p>This clears all lessons, scores and minutes on this device. It cannot be undone.</p>', [['Cancel', false, 'ghost'], ['Clear everything', true]]); if (ok) { S = blank(); S.onboarded = true; save(); show(); } };
 
 /* ---------------- Welcome ---------------- */
+async function pickGoal(first) {
+  const g = await dialog(`<h2 style="margin-top:0">${first ? 'What would you like to reach?' : 'Change my goal'}</h2><p class="small muted">Pick anything, from just for fun up to expert. You can change it any time in Progress.</p>
+    <div class="list">${GOALS.map(([id,t,d]) => `<button class="item ${S.goal===id?'next':''}" data-goal="${id}"><span class="t">${esc(t)}<small>${esc(d)}</small></span></button>`).join('')}</div>`, [['Skip for now', null, 'ghost']]);
+  return g;
+}
+document.addEventListener('click', e => { const b = e.target.closest('.modal [data-goal],.modal [data-start]'); if (!b) return; const m = b.closest('.modal'); const ok = m.querySelector('[data-i]'); m._val = b.dataset.goal || b.dataset.start; m.remove(); m._res?.(m._val); }, true);
+async function pickStart() {
+  return dialog(`<h2 style="margin-top:0">Where are you starting?</h2><p class="small muted">This decides your first lesson. Not sure? Choose the lower one.</p>
+    <div class="list">${START.map(([id,t,d]) => `<button class="item" data-start="${id}"><span class="t">${esc(t)}<small>${esc(d)}</small></span></button>`).join('')}</div>`, [['Skip for now', null, 'ghost']]);
+}
+function applyStart(id) {
+  const st = START.find(x => x[0] === id); if (!st) return;
+  S.start = id; S.beyond = !st[3];
+  const upto = st[3] ? lessonIdx(st[3]) : LESSONS.length;
+  LESSONS.forEach((l, i) => { if (i < upto && !S.done[l.id]) S.done[l.id] = -1; if (i >= upto && S.done[l.id] === -1) delete S.done[l.id]; });
+  save();
+}
+ACTIONS.goal = async () => { const g = await pickGoal(false); if (g) { S.goal = g; save(); } const st = g ? await pickStart() : null; if (st) applyStart(st); show(); };
 async function welcome() {
   await dialog(`<h1>Welcome to Piano Coach</h1><p>Your own piano teacher in your pocket.</p><ul><li><b>One short lesson a day</b>, 15 to 20 minutes.</li><li><b>The app listens</b> to your piano and waits for the right note.</li><li><b>Everything saves</b> on this device. Once a week, copy your report to Claude for feedback.</li></ul><p class="small muted">Tip: put your phone or iPad on the piano\u2019s music stand.</p>`, [['Let\u2019s start', true]]);
-  S.onboarded = true; save();
+  const g = await pickGoal(true); if (g) S.goal = g;
+  const st = await pickStart(); if (st) applyStart(st);
+  S.onboarded = true; save(); show();
+  if (S.goal && goalRank(S.goal) >= goalRank('g4')) dialog(`<h3>A big goal. Great!</h3><p>Everyone builds on the same basics, so the app gives you the starter course first. Courses for higher grades are being added one grade at a time.</p><p class="small muted">From about Grade 4, a USB-MIDI cable (so the app hears every note exactly) and some lessons with a human teacher will help a lot.</p>`);
 }
 
 /* ---------------- Start ---------------- */
