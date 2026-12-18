@@ -1,0 +1,2122 @@
+{
+ "meta": {
+  "course_id": "starter-12wk-v1",
+  "version": "1.0",
+  "created": "2026-12-17",
+  "learner": "Adult complete beginner, 15-20 min/day, 6 days/week (day 7 = rest or free play)",
+  "target_exam": "ABRSM Initial Grade Performance Grade (video), 2027 & 2028 piano syllabus",
+  "exam_pieces_plan": {
+   "list_A": "Fairground (John Rowcroft) - start week 9",
+   "list_C": "In the Dark (Victoria Proudler) - start week 10",
+   "list_B": "Choose in week 11: Aloha 'oe (arr. Harris) or The Manta Ray (Drewett)",
+   "fourth": "Choose in week 11: e.g. Day One (Zimmer, arr. Atkins) or another piece from the book",
+   "book": "ABRSM Piano Exam Pieces 2027 & 2028, Initial Grade (ISBN 9781786011015). Scores are not reproduced here."
+  },
+  "note_format": "PITCH:BEATS, C4 = middle C, '+' = notes together, R = rest, 's' suffix = staccato",
+  "lesson_schema": [
+   "id",
+   "week",
+   "day",
+   "title",
+   "goal",
+   "warmup",
+   "main",
+   "check",
+   "exercises",
+   "criteria",
+   "minutes"
+  ]
+ },
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Sitting, hands and finding your way round the keys",
+   "learn": [
+    "Posture and bench height",
+    "Finger numbers 1-5",
+    "Black-key groups, finding C",
+    "Steady pulse"
+   ]
+  },
+  {
+   "week": 2,
+   "theme": "Reading treble clef notes C to G",
+   "learn": [
+    "Stave, treble clef, middle C on a ledger line",
+    "Steps up/down",
+    "Whole notes, 4/4 time",
+    "First tune"
+   ]
+  },
+  {
+   "week": 3,
+   "theme": "Bass clef and the left hand reading",
+   "learn": [
+    "Bass clef notes C to G",
+    "LH tunes",
+    "Loud and soft (f and p)"
+   ]
+  },
+  {
+   "week": 4,
+   "theme": "Hands together and 3/4 time",
+   "learn": [
+    "Hands together with simple LH",
+    "3/4 time, dotted half notes",
+    "Mirror moves"
+   ]
+  },
+  {
+   "week": 5,
+   "theme": "New hand position (G) and rests",
+   "learn": [
+    "G position both hands",
+    "Rests",
+    "Legato and staccato",
+    "Sight-reading routine"
+   ]
+  },
+  {
+   "week": 6,
+   "theme": "Intervals and minor keys",
+   "learn": [
+    "Reading by interval (2nd, 3rd, 4th, 5th)",
+    "D minor five-finger position",
+    "Major vs minor sound (ear training)"
+   ]
+  },
+  {
+   "week": 7,
+   "theme": "First scale: thumb under; eighth notes",
+   "learn": [
+    "C major scale RH and LH (thumb under / finger over)",
+    "Eighth notes",
+    "Dotted quarter + eighth"
+   ]
+  },
+  {
+   "week": 8,
+   "theme": "More scales, chords and a progress check",
+   "learn": [
+    "G major, A minor, D minor scales",
+    "Broken triads",
+    "Block chords C, F, G",
+    "Progress check"
+   ]
+  },
+  {
+   "week": 9,
+   "theme": "Exam piece 1 (List A): Fairground",
+   "learn": [
+    "Learning a piece in sections",
+    "Practising slowly and looping",
+    "Marking fingering"
+   ]
+  },
+  {
+   "week": 10,
+   "theme": "Exam piece 2 (List C): In the Dark",
+   "learn": [
+    "Chromatic notes (sharps/flats)",
+    "Triads in a piece",
+    "Bringing Fairground up to speed"
+   ]
+  },
+  {
+   "week": 11,
+   "theme": "Polish: tempo, dynamics, steady performance",
+   "learn": [
+    "Performing without stopping",
+    "Mood and dynamics",
+    "Exam-day routine"
+   ]
+  },
+  {
+   "week": 12,
+   "theme": "Mini-recital and plan for the next 12 weeks",
+   "learn": [
+    "Mock video exam",
+    "Self-review",
+    "Plan next block"
+   ]
+  }
+ ],
+ "lessons": [
+  {
+   "id": "w01d1",
+   "week": 1,
+   "day": 1,
+   "title": "Set up and sit well",
+   "goal": "Sit at the right height and distance, with relaxed arms.",
+   "warmup": "Shoulder rolls x5. Shake out hands. Adjust seat: forearms level with the keys, elbows just in front of your body.",
+   "main": "Learn finger numbers: thumb = 1, little finger = 5, both hands. Rest hands on your lap, wiggle each finger as you say its number. Then place curved fingers on any 5 white keys like holding a small ball.",
+   "check": "Film 30 s side-on video. Check: feet flat, back tall, wrists level, fingers curved.",
+   "exercises": [
+    "pulse_clap_q"
+   ],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w01d2",
+   "week": 1,
+   "day": 2,
+   "title": "Map the keyboard",
+   "goal": "Find every C and the black-key groups without looking for long.",
+   "warmup": "Clap 4 steady beats while counting aloud '1 2 3 4' (app clicks at 60 bpm).",
+   "main": "Touch every group of 2 black keys, low to high, with finger 2+3. Then every group of 3 with 2+3+4. C is the white key just left of each 2-black-key group. Play every C on the keyboard. Find middle C (nearest the centre / brand name).",
+   "check": "Play all Cs from lowest to highest, then middle C 4 times in time with the click.",
+   "exercises": [
+    "pulse_clap_q"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 100,
+    "clean_runs": 1,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w01d3",
+   "week": 1,
+   "day": 3,
+   "title": "RH thumb on middle C",
+   "goal": "Play C D E F G with the right hand, one finger per key.",
+   "warmup": "Find middle C three times with eyes closed (feel the 2 black keys).",
+   "main": "RH: thumb on middle C, fingers 1-2-3-4-5 on C D E F G. Play up and down slowly, saying the finger numbers. Keep fingertips touching the key tops, wrist soft.",
+   "check": "Five-finger walk, 2 clean runs at 60 bpm.",
+   "exercises": [
+    "rh_c_5finger"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w01d4",
+   "week": 1,
+   "day": 4,
+   "title": "LH C position",
+   "goal": "Play C D E F G with the left hand.",
+   "warmup": "RH five-finger walk once.",
+   "main": "LH: little finger (5) on the C below middle C. 5-4-3-2-1 plays C D E F G. Play up and down, saying finger numbers. Notice LH thumb is near middle C.",
+   "check": "LH five-finger walk, 2 clean runs at 60 bpm.",
+   "exercises": [
+    "lh_c_5finger"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w01d5",
+   "week": 1,
+   "day": 5,
+   "title": "Quarter and half notes",
+   "goal": "Clap and play notes worth 1 beat and 2 beats.",
+   "warmup": "Pulse clap 4 bars.",
+   "main": "A quarter note (filled head with stem) = 1 beat. A half note (open head with stem) = 2 beats; hold it while counting '1-2'. Clap the rhythm pattern, then play it on middle C, then on any note of the C position.",
+   "check": "Rhythm pattern clapped and played, 85% timing.",
+   "exercises": [
+    "rhythm_q_h"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w01d6",
+   "week": 1,
+   "day": 6,
+   "title": "Week 1 review",
+   "goal": "Combine posture, finding C, and both hand walks.",
+   "warmup": "Find all Cs, then middle C.",
+   "main": "RH walk x2, LH walk x2, rhythm pattern x2. Then make up a 4-note tune of your own in C position and play it 3 times the same way.",
+   "check": "Both walks clean at 60 bpm. Note any finger that collapses (bends backwards) for next week.",
+   "exercises": [
+    "rh_c_5finger",
+    "lh_c_5finger",
+    "rhythm_q_h"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w02d1",
+   "week": 2,
+   "day": 1,
+   "title": "The stave and treble clef",
+   "goal": "Read middle C, D, E on the treble stave.",
+   "warmup": "RH five-finger walk.",
+   "main": "The stave has 5 lines. Treble clef = right hand, high notes. Middle C sits on a short line below the stave; D hangs under the bottom line; E sits on the bottom line. Use the app's note-flash cards for C, D, E: see a note, play it.",
+   "check": "Note-flash: 20 cards (C, D, E), 90% correct, under 3 s each.",
+   "exercises": [
+    "rh_c_5finger"
+   ],
+   "criteria": {
+    "type": "note_flash",
+    "notes": "C4 D4 E4",
+    "cards": 20,
+    "min_pct": 90,
+    "max_seconds": 3
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w02d2",
+   "week": 2,
+   "day": 2,
+   "title": "F and G on the stave",
+   "goal": "Read C D E F G in the treble clef.",
+   "warmup": "Note-flash C D E (10 cards).",
+   "main": "F is in the first space, G on the second line. Notes go line, space, line, space as they step up. Note-flash with all five notes.",
+   "check": "Note-flash: 20 cards (C-G), 90% correct, under 3 s each.",
+   "exercises": [],
+   "criteria": {
+    "type": "note_flash",
+    "notes": "C4 D4 E4 F4 G4",
+    "cards": 20,
+    "min_pct": 90,
+    "max_seconds": 3
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w02d3",
+   "week": 2,
+   "day": 3,
+   "title": "Whole notes and bars",
+   "goal": "Count 4/4 time and hold a whole note for 4 beats.",
+   "warmup": "Clap quarters and halves pattern.",
+   "main": "4/4 = four beats in each bar. A whole note (open head, no stem) = 4 beats. Bar lines split the music into bars. Clap then play a pattern mixing 1, 2 and 4-beat notes on any note.",
+   "check": "Rhythm pattern clean, 85% timing.",
+   "exercises": [
+    "rhythm_q_h"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w02d4",
+   "week": 2,
+   "day": 4,
+   "title": "First tune: Au clair de la lune",
+   "goal": "Play a full tune reading the notes.",
+   "warmup": "RH walk, then note-flash 10 cards.",
+   "main": "Play Au clair de la lune RH. First say the note names aloud while tapping the rhythm on your lap. Then play slowly (app 'wait mode': it waits for the right note).",
+   "check": "Play-along at 60 bpm, 90% notes correct.",
+   "exercises": [
+    "au_clair"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w02d5",
+   "week": 2,
+   "day": 5,
+   "title": "Mary Had a Little Lamb",
+   "goal": "Read a longer tune with repeated notes.",
+   "warmup": "Au clair de la lune once.",
+   "main": "Learn Mary Had a Little Lamb RH in 2 halves. Repeated notes: lift the key fully each time. Half notes: hold the full 2 counts.",
+   "check": "Whole tune, 90% correct at 72 bpm.",
+   "exercises": [
+    "mary"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 72
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w02d6",
+   "week": 2,
+   "day": 6,
+   "title": "Week 2 review",
+   "goal": "Read and play without stopping.",
+   "warmup": "Note-flash 20 cards.",
+   "main": "Play both tunes. Rule for today: don't stop to fix mistakes, keep the beat going (this is what exams reward). Then sight-read 2 cards from set 1.",
+   "check": "Mary at 80 bpm, 90% correct, no stops.",
+   "exercises": [
+    "mary",
+    "au_clair",
+    "sr_level1"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w03d1",
+   "week": 3,
+   "day": 1,
+   "title": "Bass clef basics",
+   "goal": "Read C D E F G in the bass clef (LH position).",
+   "warmup": "LH five-finger walk.",
+   "main": "Bass clef = left hand, low notes. The two dots sit round the F line. In LH C position: C is in the 2nd space, D on the middle line, E in the 3rd space, F on the 4th line, G in the top space. Note-flash bass notes.",
+   "check": "Note-flash: 20 bass cards, 85% correct, under 4 s.",
+   "exercises": [
+    "lh_c_5finger"
+   ],
+   "criteria": {
+    "type": "note_flash",
+    "notes": "C3 D3 E3 F3 G3",
+    "cards": 20,
+    "min_pct": 85,
+    "max_seconds": 4
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w03d2",
+   "week": 3,
+   "day": 2,
+   "title": "LH plays Mary",
+   "goal": "Read a known tune in bass clef.",
+   "warmup": "Bass note-flash 10 cards.",
+   "main": "Play Mary Had a Little Lamb with LH, reading from the bass clef. Same notes, one octave lower. Keep LH fingers curved; finger 5 tends to collapse.",
+   "check": "LH Mary at 60 bpm, 90% correct.",
+   "exercises": [
+    "mary_lh"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w03d3",
+   "week": 3,
+   "day": 3,
+   "title": "Loud and soft",
+   "goal": "Play f (loud) and p (soft) on purpose.",
+   "warmup": "RH and LH walks.",
+   "main": "f (forte) = loud: use arm weight, not hitting. p (piano) = soft: gentle fingertips. Play the five-finger walk f going up and p coming down. Then Mary: first line f, second line p.",
+   "check": "App measures volume: clear loud/soft difference on 2 runs.",
+   "exercises": [
+    "rh_c_5finger",
+    "mary"
+   ],
+   "criteria": {
+    "type": "dynamics",
+    "min_db_difference": 6,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w03d4",
+   "week": 3,
+   "day": 4,
+   "title": "Ode to Joy (simplified)",
+   "goal": "Learn a famous tune by reading.",
+   "warmup": "Treble note-flash 10 cards.",
+   "main": "Ode to Joy RH (simplified rhythm). Learn line 1, then line 2. Notice lines 1 and 2 are almost the same; spot the different ending.",
+   "check": "Whole tune at 66 bpm, 90% correct.",
+   "exercises": [
+    "ode_simple"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 66
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w03d5",
+   "week": 3,
+   "day": 5,
+   "title": "Mixed clef reading",
+   "goal": "Switch between clefs.",
+   "warmup": "Mixed note-flash: 10 treble, 10 bass.",
+   "main": "Sight-read 3 cards from set 1 (some RH, some LH). Method: 1) look at clef and first note, 2) tap the rhythm, 3) play slowly without stopping.",
+   "check": "Mixed note-flash 85%; 3 sight-reading cards attempted.",
+   "exercises": [
+    "sr_level1"
+   ],
+   "criteria": {
+    "type": "note_flash",
+    "notes": "C4 D4 E4 F4 G4 C3 D3 E3 F3 G3",
+    "cards": 20,
+    "min_pct": 85,
+    "max_seconds": 4
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w03d6",
+   "week": 3,
+   "day": 6,
+   "title": "Week 3 review",
+   "goal": "Both hands reading with dynamics.",
+   "warmup": "Both walks, f up p down.",
+   "main": "Ode to Joy RH with f and p (line 1 f, line 2 p). Mary LH. Film 30 s of Ode to Joy for a posture check.",
+   "check": "Ode to Joy at 72 bpm, 90% correct; video sent.",
+   "exercises": [
+    "ode_simple",
+    "mary_lh"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 72
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w04d1",
+   "week": 4,
+   "day": 1,
+   "title": "Mirror walk hands together",
+   "goal": "Move both hands at the same time.",
+   "warmup": "Each hand's walk separately.",
+   "main": "RH thumb on middle C, LH finger 5 on the C below. Play both hands together, same note names, going up and down. Go very slowly; it is normal for this to feel hard.",
+   "check": "Mirror walk at 50 bpm, 85% correct.",
+   "exercises": [
+    "hands_mirror"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 50
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w04d2",
+   "week": 4,
+   "day": 2,
+   "title": "Long LH notes under a tune",
+   "goal": "RH plays a tune while LH holds notes.",
+   "warmup": "Mirror walk once.",
+   "main": "Lightly Row RH alone first. Then add LH: a held C or G at the start of each bar. Practise just bars 1-4 hands together today.",
+   "check": "Bars 1-4 hands together, 2 clean runs at 60 bpm.",
+   "exercises": [
+    "lightly_row",
+    "lightly_row_ht"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w04d3",
+   "week": 4,
+   "day": 3,
+   "title": "Lightly Row hands together",
+   "goal": "Finish the whole tune hands together.",
+   "warmup": "Bars 1-4 of Lightly Row hands together.",
+   "main": "Learn bars 5-8 hands together, then join everything. If a spot fails, loop just that bar 5 times (app 'loop' mode).",
+   "check": "Whole tune hands together at 66 bpm, 85% correct.",
+   "exercises": [
+    "lightly_row_ht"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 66
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w04d4",
+   "week": 4,
+   "day": 4,
+   "title": "3/4 time",
+   "goal": "Feel 3 beats in a bar; dotted half = 3 beats.",
+   "warmup": "Clap 3/4 pattern, stressing beat 1.",
+   "main": "3/4 = waltz time, 3 beats per bar. A dotted half note = 3 beats (the dot adds half the value). Clap, then play the Evening Waltz RH only.",
+   "check": "3/4 rhythm 85%; Waltz RH 90% at 72 bpm.",
+   "exercises": [
+    "rhythm_34",
+    "evening_waltz"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w04d5",
+   "week": 4,
+   "day": 5,
+   "title": "Evening Waltz hands together",
+   "goal": "Play a short original waltz with both hands.",
+   "warmup": "Waltz RH once.",
+   "main": "Add LH notes on beat 1 of the bars that have them. Count '1 2 3' aloud for the first two runs.",
+   "check": "Waltz hands together at 72 bpm, 85% correct.",
+   "exercises": [
+    "evening_waltz"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 72
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w04d6",
+   "week": 4,
+   "day": 6,
+   "title": "Week 4 review: mini concert",
+   "goal": "Play three pieces back-to-back without stopping.",
+   "warmup": "Mirror walk.",
+   "main": "Play Ode to Joy RH, Lightly Row (HT), Evening Waltz (HT) one after the other, like an exam: short pause between, no restarts. Record audio.",
+   "check": "All three in one go; overall 85% notes correct.",
+   "exercises": [
+    "ode_simple",
+    "lightly_row_ht",
+    "evening_waltz"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 1
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w05d1",
+   "week": 5,
+   "day": 1,
+   "title": "G position",
+   "goal": "Play G A B C D in each hand.",
+   "warmup": "C position walks, each hand.",
+   "main": "RH thumb on the G above middle C: fingers play G A B C D. LH finger 5 on the G well below middle C. Find the notes on the stave: RH G is on line 2; LH G is the bottom line of bass clef.",
+   "check": "Both G walks at 60 bpm, 90% correct.",
+   "exercises": [
+    "rh_g_5finger",
+    "lh_g_5finger"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w05d2",
+   "week": 5,
+   "day": 2,
+   "title": "Rests: silence counts",
+   "goal": "Count and observe rests.",
+   "warmup": "Pulse clap 4 bars.",
+   "main": "A rest = a beat of silence; lift the hand slightly. Quarter rest (squiggle) = 1, half rest (hat on the line) = 2, whole rest (hangs below line) = 4 or a full bar. Clap the rest pattern, then play When the Saints (starts with a rest).",
+   "check": "Rest pattern 85%; Saints at 72 bpm, 90% correct.",
+   "exercises": [
+    "rhythm_rests",
+    "saints"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w05d3",
+   "week": 5,
+   "day": 3,
+   "title": "Smooth and bouncy",
+   "goal": "Play legato (smooth) and staccato (short).",
+   "warmup": "G walks.",
+   "main": "Legato (curved line over notes) = join notes, let the next key go down as the last comes up. Staccato (dot) = short and light, bounce off the key. Play the exercise, then Saints with staccato on bar 1-2 notes.",
+   "check": "App detects short vs long notes on 2 runs.",
+   "exercises": [
+    "staccato_legato"
+   ],
+   "criteria": {
+    "type": "articulation",
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w05d4",
+   "week": 5,
+   "day": 4,
+   "title": "G Position March",
+   "goal": "Read and play in G position hands together.",
+   "warmup": "G walks, f then p.",
+   "main": "Learn G Position March RH, then LH, then together. LH only plays on beat 1 of some bars.",
+   "check": "March HT at 72 bpm, 85% correct.",
+   "exercises": [
+    "g_march"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 72
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w05d5",
+   "week": 5,
+   "day": 5,
+   "title": "Sight-reading routine",
+   "goal": "Use a 30-second look routine before playing anything new.",
+   "warmup": "Note-flash mixed 20 cards.",
+   "main": "Routine (use every time): 1) key and hand position, 2) time signature, 3) find the highest and lowest note, 4) tap the rhythm once, 5) play slowly and keep going. Do 4 cards from set 2.",
+   "check": "4 sight-reading cards; average 80% notes correct with no stops.",
+   "exercises": [
+    "sr_level2"
+   ],
+   "criteria": {
+    "type": "sight_read",
+    "cards": 4,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w05d6",
+   "week": 5,
+   "day": 6,
+   "title": "Week 5 review",
+   "goal": "Secure the G position and rests.",
+   "warmup": "Saints once.",
+   "main": "March HT, Saints RH, Lightly Row HT. Then film 30 s of the March (side view) for posture check.",
+   "check": "March at 84 bpm, 85%; video sent.",
+   "exercises": [
+    "g_march",
+    "saints",
+    "lightly_row_ht"
+   ],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w06d1",
+   "week": 6,
+   "day": 1,
+   "title": "Intervals: steps and skips",
+   "goal": "Read notes by distance, not just names.",
+   "warmup": "RH skips exercise.",
+   "main": "A 2nd = step (line to space). A 3rd = skip (line to line or space to space). Play the skips exercise. Then note-flash in 'interval' mode: see two notes, say 2nd or 3rd, play them.",
+   "check": "Interval cards: 20, 85% correct.",
+   "exercises": [
+    "rh_skips"
+   ],
+   "criteria": {
+    "type": "interval_flash",
+    "intervals": [
+     2,
+     3
+    ],
+    "cards": 20,
+    "min_pct": 85
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w06d2",
+   "week": 6,
+   "day": 2,
+   "title": "4ths and 5ths",
+   "goal": "Recognise bigger jumps on the page and on the keys.",
+   "warmup": "Interval cards (2nds, 3rds) 10.",
+   "main": "A 5th = thumb to finger 5 in a five-finger position. A 4th = thumb to finger 4. Play C-G, D-A, G-D as 5ths in each hand. Interval cards now with 2nd to 5th.",
+   "check": "Interval cards 2nd-5th: 20, 80% correct.",
+   "exercises": [],
+   "criteria": {
+    "type": "interval_flash",
+    "intervals": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "cards": 20,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w06d3",
+   "week": 6,
+   "day": 3,
+   "title": "D minor position",
+   "goal": "Play D E F G A and hear minor.",
+   "warmup": "C walk RH.",
+   "main": "RH thumb on D (next to middle C): D E F G A. LH finger 5 on the D below. Minor sounds darker/sadder than major. Play the walk in C, then in D minor, and listen to the difference.",
+   "check": "D minor walk each hand at 60 bpm, 90%.",
+   "exercises": [
+    "dminor_5finger"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w06d4",
+   "week": 6,
+   "day": 4,
+   "title": "Ear training: major or minor?",
+   "goal": "Hear the difference between major and minor.",
+   "warmup": "D minor walk.",
+   "main": "App plays short 3-note chords or tunes; you answer 'major' (bright) or 'minor' (dark). Then clap back 2-bar rhythms the app plays (memory for rhythm).",
+   "check": "Major/minor: 10 questions, 80% correct.",
+   "exercises": [],
+   "criteria": {
+    "type": "ear_quiz",
+    "quiz": "major_minor",
+    "questions": 10,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w06d5",
+   "week": 6,
+   "day": 5,
+   "title": "Minor Mood",
+   "goal": "Play an original piece in D minor, 3/4 time.",
+   "warmup": "Interval cards 10.",
+   "main": "Learn Minor Mood RH, then LH (D and A), then hands together. Play it p (soft) and legato.",
+   "check": "Minor Mood HT at 60 bpm, 85% correct.",
+   "exercises": [
+    "minor_mood"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w06d6",
+   "week": 6,
+   "day": 6,
+   "title": "Week 6 review",
+   "goal": "Read by interval while sight-reading.",
+   "warmup": "Major/minor quiz 5 questions.",
+   "main": "Sight-read 4 cards from set 2, reading by interval. Play Minor Mood and G March.",
+   "check": "Sight-reading average 80%; Minor Mood at 66 bpm.",
+   "exercises": [
+    "sr_level2",
+    "minor_mood",
+    "g_march"
+   ],
+   "criteria": {
+    "type": "sight_read",
+    "cards": 4,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w07d1",
+   "week": 7,
+   "day": 1,
+   "title": "Thumb under (RH)",
+   "goal": "Pass the RH thumb under smoothly.",
+   "warmup": "C walk RH.",
+   "main": "Play C D E with fingers 1 2 3, then tuck thumb under to play F. Practise just 'E-F' (3 to 1) ten times slowly, keeping the wrist level (no elbow sticking out). Then the full RH scale up and down.",
+   "check": "RH C scale at 50 bpm, correct fingering, 2 clean runs.",
+   "exercises": [
+    "scale_c_rh"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 95,
+    "clean_runs": 2,
+    "min_bpm": 50
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w07d2",
+   "week": 7,
+   "day": 2,
+   "title": "Finger over (LH)",
+   "goal": "Cross LH finger 3 over the thumb.",
+   "warmup": "RH scale once.",
+   "main": "LH plays C up from finger 5: 5 4 3 2 1, then finger 3 crosses over the thumb to A. Practise 'G-A' (1 to 3) ten times. Then the full LH scale.",
+   "check": "LH C scale at 50 bpm, correct fingering, 2 clean runs.",
+   "exercises": [
+    "scale_c_lh"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 95,
+    "clean_runs": 2,
+    "min_bpm": 50
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w07d3",
+   "week": 7,
+   "day": 3,
+   "title": "Eighth notes",
+   "goal": "Play two notes in one beat.",
+   "warmup": "Both scales once.",
+   "main": "An eighth note = half a beat; pairs are joined by a beam. Count '1 and 2 and'. Clap the pattern, then play it on any note.",
+   "check": "Eighth-note rhythm 85% timing.",
+   "exercises": [
+    "rhythm_eighths"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w07d4",
+   "week": 7,
+   "day": 4,
+   "title": "Dotted rhythm",
+   "goal": "Play dotted quarter + eighth (long-short).",
+   "warmup": "Eighths pattern.",
+   "main": "A dotted quarter = 1.5 beats; the eighth that follows fills the beat. Count '1 (2) and'. Clap the pattern, then play Jingle Bells chorus RH.",
+   "check": "Dotted rhythm 85%; Jingle Bells at 72 bpm, 90%.",
+   "exercises": [
+    "rhythm_dotted",
+    "jingle"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w07d5",
+   "week": 7,
+   "day": 5,
+   "title": "Ode to Joy, real rhythm",
+   "goal": "Use the dotted rhythm in a real tune, with LH.",
+   "warmup": "Both C scales.",
+   "main": "Ode to Joy with its real dotted rhythm at the end of lines, plus LH bass notes. Learn RH first, then add LH.",
+   "check": "Ode to Joy HT at 66 bpm, 85% correct.",
+   "exercises": [
+    "ode_full"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 66
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w07d6",
+   "week": 7,
+   "day": 6,
+   "title": "Week 7 review",
+   "goal": "Scales with even notes, both hands.",
+   "warmup": "C contrary motion: thumbs both on middle C, move outwards and back (new!).",
+   "main": "Play both C scales at 54 bpm (the exam-style speed) with even notes. Jingle Bells, Ode to Joy HT. Film the scales for a hand-shape check.",
+   "check": "Both C scales at 54 bpm, even; video sent.",
+   "exercises": [
+    "scale_c_rh",
+    "scale_c_lh",
+    "scale_c_contrary",
+    "ode_full",
+    "jingle"
+   ],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w08d1",
+   "week": 8,
+   "day": 1,
+   "title": "G major scale",
+   "goal": "Play G major (one sharp: F#).",
+   "warmup": "C scale each hand.",
+   "main": "Same fingering as C major. The 7th note is F# (black key). Play each hand separately, slowly; watch for F natural sneaking in.",
+   "check": "G major each hand at 50 bpm, 95% correct.",
+   "exercises": [
+    "scale_g"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 95,
+    "clean_runs": 2,
+    "min_bpm": 50
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w08d2",
+   "week": 8,
+   "day": 2,
+   "title": "A and D minor scales",
+   "goal": "Play A natural minor and D natural minor.",
+   "warmup": "G scale.",
+   "main": "A minor uses only white keys (start on A). D minor uses one black key, B flat. Same fingering as C. Each hand separately.",
+   "check": "Both minor scales each hand at 50 bpm, 95%.",
+   "exercises": [
+    "scale_a_minor",
+    "scale_d_minor"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 95,
+    "clean_runs": 2,
+    "min_bpm": 50
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w08d3",
+   "week": 8,
+   "day": 3,
+   "title": "Broken triads",
+   "goal": "Play C major and D minor broken chords (arpeggio shape).",
+   "warmup": "D minor scale.",
+   "main": "A triad = 3 notes a 3rd apart (C-E-G). Play C E G C and back with fingers 1 2 3 5 (RH). Then D minor: D F A D.",
+   "check": "Both triads each hand at 52 bpm, 95%.",
+   "exercises": [
+    "arp_c",
+    "arp_d_minor"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 95,
+    "clean_runs": 2,
+    "min_bpm": 52
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w08d4",
+   "week": 8,
+   "day": 4,
+   "title": "Block chords",
+   "goal": "Play chords C, F, G with LH.",
+   "warmup": "Broken C triad.",
+   "main": "Play all 3 notes of a chord together, evenly. Move C to F to G to C with the smallest hand movement. Then play the chords under Lightly Row RH (one chord per bar).",
+   "check": "Chord sequence at 56 bpm, all notes sound together (app checks).",
+   "exercises": [
+    "chords_c_g"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 56
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w08d5",
+   "week": 8,
+   "day": 5,
+   "title": "Progress check: technique",
+   "goal": "Measure where you are after 8 weeks.",
+   "warmup": "Shoulder rolls, shake out hands.",
+   "main": "App runs a 10-minute check: 5 scales/triads, 2 sight-reading cards (set 2), 1 ear quiz, 1 piece of your choice. Results are saved so Claude can compare later.",
+   "check": "Results logged. Target: 80% average.",
+   "exercises": [
+    "scale_c_rh",
+    "scale_g",
+    "arp_d_minor",
+    "sr_level2"
+   ],
+   "criteria": {
+    "type": "progress_check",
+    "min_avg_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w08d6",
+   "week": 8,
+   "day": 6,
+   "title": "Progress check: performance + get ready",
+   "goal": "Play like an exam and prepare for exam pieces.",
+   "warmup": "Scales of your choice.",
+   "main": "Film 3 pieces in one take (e.g. Ode to Joy HT, Minor Mood, G March), introducing each piece first as in the video exam. Make sure you now have the ABRSM Initial Grade book (2027 & 2028) and listen to Fairground and In the Dark on the free recordings.",
+   "check": "Video sent to Claude for feedback; book in hand.",
+   "exercises": [
+    "ode_full",
+    "minor_mood",
+    "g_march"
+   ],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w09d1",
+   "week": 9,
+   "day": 1,
+   "title": "Meet the piece",
+   "goal": "Understand Fairground before playing it.",
+   "warmup": "C scale each hand, C contrary motion.",
+   "main": "Listen to the official recording twice with the score. Mark the sections (A, B...) in pencil. Find the hand position(s), time signature, dynamics and any tricky bars; circle them. Tap the rhythm of bars 1-4.",
+   "check": "You can name the key, time signature and the 2 hardest bars.",
+   "exercises": [],
+   "criteria": {
+    "type": "self_check",
+    "questions": [
+     "Key?",
+     "Time signature?",
+     "Two hardest bars?"
+    ]
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w09d2",
+   "week": 9,
+   "day": 2,
+   "title": "Fairground: section 1 hands separately",
+   "goal": "Learn the first section accurately.",
+   "warmup": "Sight-read 1 card (set 3).",
+   "main": "RH bars 1-4 slowly with the printed fingering, then LH. Use app 'wait mode' with the piece entered from your book (you type or scan the notes; the app doesn't include the score).",
+   "check": "Section 1 each hand, 2 clean runs at half speed.",
+   "exercises": [],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 95,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w09d3",
+   "week": 9,
+   "day": 3,
+   "title": "Fairground: section 1 hands together",
+   "goal": "Join hands in section 1.",
+   "warmup": "Section 1 each hand once.",
+   "main": "Hands together at half speed. Loop any bar that fails 5 times before moving on. Stop before you get tired; quality over quantity.",
+   "check": "Section 1 hands together, 2 clean runs at half speed.",
+   "exercises": [],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w09d4",
+   "week": 9,
+   "day": 4,
+   "title": "Fairground: next section",
+   "goal": "Learn the remaining bars hands separately.",
+   "warmup": "Section 1 hands together.",
+   "main": "Same method for the next section: RH, LH, then together. Mark the dynamics in colour.",
+   "check": "Next section HT at half speed, 85%.",
+   "exercises": [],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w09d5",
+   "week": 9,
+   "day": 5,
+   "title": "Fairground: join up",
+   "goal": "Play the whole piece slowly without stopping.",
+   "warmup": "D minor and G scales.",
+   "main": "Join the sections. Use the 'no-stop' rule: if you slip, keep the beat going. Then fix the slip separately.",
+   "check": "Whole piece at half speed, 85%, no stops.",
+   "exercises": [],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 1
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w09d6",
+   "week": 9,
+   "day": 6,
+   "title": "Week 9 review",
+   "goal": "Fairground secure at a slow tempo, with dynamics.",
+   "warmup": "All scales once.",
+   "main": "Play Fairground 3 times: 1) accuracy, 2) add dynamics, 3) record. Send the recording to Claude.",
+   "check": "Recording sent. Target: 90% correct at 2/3 of the book speed.",
+   "exercises": [],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w10d1",
+   "week": 10,
+   "day": 1,
+   "title": "Meet In the Dark",
+   "goal": "Understand the second exam piece.",
+   "warmup": "Fairground once.",
+   "main": "Listen to the official recording twice with the score. Sharps and flats: a sharp = next key to the right, flat = left; they last for the whole bar. Circle every accidental. Find the triads (3-note chords).",
+   "check": "You can point to every accidental and every chord.",
+   "exercises": [],
+   "criteria": {
+    "type": "self_check"
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w10d2",
+   "week": 10,
+   "day": 2,
+   "title": "In the Dark: section 1",
+   "goal": "Learn the opening hands separately.",
+   "warmup": "C and D minor broken triads.",
+   "main": "RH then LH, slow, printed fingering. Block (play together) any broken chord shapes first to learn the hand shape.",
+   "check": "Section 1 each hand, 2 clean runs at half speed.",
+   "exercises": [],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 95,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w10d3",
+   "week": 10,
+   "day": 3,
+   "title": "In the Dark: hands together",
+   "goal": "Join hands in section 1; learn the rest hands separately.",
+   "warmup": "Section 1 each hand.",
+   "main": "Section 1 HT at half speed. Then remaining bars RH, LH.",
+   "check": "Section 1 HT clean; rest of piece each hand at 85%.",
+   "exercises": [],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w10d4",
+   "week": 10,
+   "day": 4,
+   "title": "Fairground speed ladder",
+   "goal": "Raise Fairground's tempo safely.",
+   "warmup": "Scale of the day: G major.",
+   "main": "Speed ladder: play Fairground at your safe speed, then +4 bpm. If 2 runs are clean, add another 4. Stop at the first wobble and note today's top speed.",
+   "check": "Top clean speed logged.",
+   "exercises": [],
+   "criteria": {
+    "type": "tempo_ladder",
+    "step_bpm": 4
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w10d5",
+   "week": 10,
+   "day": 5,
+   "title": "In the Dark: join up",
+   "goal": "Whole piece slowly, no stops.",
+   "warmup": "Section 1 HT.",
+   "main": "Join all sections HT at half speed. Then play it with the dynamics and mood (dark, mysterious).",
+   "check": "Whole piece at half speed, 85%, no stops.",
+   "exercises": [],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 1
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w10d6",
+   "week": 10,
+   "day": 6,
+   "title": "Week 10 review",
+   "goal": "Two exam pieces in progress.",
+   "warmup": "Sight-read 2 cards (set 3).",
+   "main": "Play Fairground (current top speed) then In the Dark (slow) back-to-back, filmed with the camera to your side. Send to Claude.",
+   "check": "Video sent.",
+   "exercises": [
+    "sr_level3"
+   ],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w11d1",
+   "week": 11,
+   "day": 1,
+   "title": "In the Dark: speed ladder",
+   "goal": "Bring In the Dark towards performance speed.",
+   "warmup": "D minor scale and triad.",
+   "main": "Speed ladder (+4 bpm steps) on In the Dark. Loop only the bars that break first.",
+   "check": "Top clean speed logged.",
+   "exercises": [],
+   "criteria": {
+    "type": "tempo_ladder",
+    "step_bpm": 4
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w11d2",
+   "week": 11,
+   "day": 2,
+   "title": "Shape and colour",
+   "goal": "Make the pieces musical, not just correct.",
+   "warmup": "C contrary motion.",
+   "main": "For each piece: play once exaggerating every dynamic (very loud f, very soft p). Then play normally. Ask: where is the high point of the piece? Make it the loudest moment.",
+   "check": "App shows a clear loud/soft difference in both pieces.",
+   "exercises": [],
+   "criteria": {
+    "type": "dynamics",
+    "min_db_difference": 6,
+    "clean_runs": 1
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w11d3",
+   "week": 11,
+   "day": 3,
+   "title": "Start well, end well",
+   "goal": "Practise beginnings and endings.",
+   "warmup": "All scales once.",
+   "main": "Exam habit: sit, breathe, hear the first bar in your head, then start. Hold the last note its full length, lift hands, pause, then relax. Do this 3 times for each piece (just first and last lines).",
+   "check": "Self-check: you waited before starting every time.",
+   "exercises": [],
+   "criteria": {
+    "type": "self_check"
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w11d4",
+   "week": 11,
+   "day": 4,
+   "title": "Mistake recovery",
+   "goal": "Keep going after a slip.",
+   "warmup": "Sight-read 2 cards (set 3).",
+   "main": "Play each piece once with the app counting stops. Any stop = start again at the next bar, not the start. Then practise jumping in at the start of each section.",
+   "check": "Each piece once with zero stops.",
+   "exercises": [],
+   "criteria": {
+    "type": "no_stop",
+    "max_stops": 0
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w11d5",
+   "week": 11,
+   "day": 5,
+   "title": "Aural and rhythm refresh",
+   "goal": "Keep listening and rhythm skills alive.",
+   "warmup": "Clap dotted and eighth patterns.",
+   "main": "Ear quiz (major/minor, 10 questions) and clap-back rhythms. Then the next-step choice: listen to Aloha 'oe, The Manta Ray and Day One and pick your List B piece and fourth piece.",
+   "check": "Ear quiz 80%; pieces chosen.",
+   "exercises": [],
+   "criteria": {
+    "type": "ear_quiz",
+    "quiz": "major_minor",
+    "questions": 10,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w11d6",
+   "week": 11,
+   "day": 6,
+   "title": "Week 11 review",
+   "goal": "Both pieces near performance standard.",
+   "warmup": "Scales.",
+   "main": "Play both pieces at your best speed, filmed, introducing each piece. Send to Claude.",
+   "check": "Video sent; both pieces with no stops.",
+   "exercises": [],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w12d1",
+   "week": 12,
+   "day": 1,
+   "title": "Recital programme",
+   "goal": "Set your mini-recital order.",
+   "warmup": "Scales of your choice.",
+   "main": "Programme: Fairground, In the Dark, and one course piece (e.g. Ode to Joy HT or Minor Mood). Decide order: start with the most secure. Practise moving from one piece to the next quickly (the exam is one continuous take).",
+   "check": "Programme written down; transitions practised.",
+   "exercises": [],
+   "criteria": {
+    "type": "self_check"
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w12d2",
+   "week": 12,
+   "day": 2,
+   "title": "Run-through 1",
+   "goal": "Play the full programme once, no stops.",
+   "warmup": "Shoulder rolls, scales.",
+   "main": "Full run-through with the app timer. The real exam allows max 5 minutes for 4 pieces; note your time.",
+   "check": "Run completed; time logged.",
+   "exercises": [],
+   "criteria": {
+    "type": "run_through",
+    "max_minutes": 5
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w12d3",
+   "week": 12,
+   "day": 3,
+   "title": "Fix the weakest spot",
+   "goal": "Target the 2 weakest bars from run-through 1.",
+   "warmup": "Weak bars, slow, hands separately.",
+   "main": "Loop each weak spot: slow x3, medium x3, performance speed x3. Then play the line it is in.",
+   "check": "Weak spots clean at performance speed.",
+   "exercises": [],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 95,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w12d4",
+   "week": 12,
+   "day": 4,
+   "title": "Run-through 2",
+   "goal": "Full programme again, aiming for confidence.",
+   "warmup": "Scales.",
+   "main": "Run-through with the 'start well, end well' habits. Record audio and listen back once, noting one good thing and one thing to improve.",
+   "check": "Run completed; 2 notes written.",
+   "exercises": [],
+   "criteria": {
+    "type": "run_through",
+    "max_minutes": 5
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w12d5",
+   "week": 12,
+   "day": 5,
+   "title": "Mock video exam",
+   "goal": "Film it like the real Performance Grade.",
+   "warmup": "Warm up 5 min as on exam day.",
+   "main": "Phone on a stand, side view showing hands and face. Say your name and each piece title, then play everything in one continuous take. Send to Claude for a mock mark using ABRSM's categories (pitch, time, tone, shape, performance).",
+   "check": "Video sent; mock mark received.",
+   "exercises": [],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  },
+  {
+   "id": "w12d6",
+   "week": 12,
+   "day": 6,
+   "title": "Review and next block",
+   "goal": "Agree the plan for weeks 13-24.",
+   "warmup": "Free play: your favourite piece.",
+   "main": "With Claude: compare week 8 and week 12 results, set targets for weeks 13-24 (List B piece, fourth piece, bring all 4 to performance speed), and choose an exam booking month.",
+   "check": "Next 12-week plan agreed.",
+   "exercises": [],
+   "criteria": {
+    "type": "self_check"
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 11,
+    "check": 3
+   }
+  }
+ ],
+ "exercises": {
+  "pulse_clap_q": {
+   "title": "Pulse clap: quarter notes",
+   "kind": "rhythm_tap",
+   "bpm": 60,
+   "time": "4/4",
+   "pattern": "1 1 1 1 | 1 1 1 1 | 1 1 1 1 | 1 1 1 1",
+   "source": "original"
+  },
+  "rhythm_q_h": {
+   "title": "Rhythm: quarters and halves",
+   "kind": "rhythm_tap",
+   "bpm": 60,
+   "time": "4/4",
+   "pattern": "1 1 2 | 2 2 | 1 1 1 1 | 4",
+   "source": "original"
+  },
+  "rhythm_rests": {
+   "title": "Rhythm: with rests",
+   "kind": "rhythm_tap",
+   "bpm": 66,
+   "time": "4/4",
+   "pattern": "1 R1 1 R1 | 2 R2 | 1 1 R1 1 | 4",
+   "source": "original"
+  },
+  "rhythm_34": {
+   "title": "Rhythm: 3/4 time",
+   "kind": "rhythm_tap",
+   "bpm": 72,
+   "time": "3/4",
+   "pattern": "1 1 1 | 2 1 | 3 | 1 1 1 | 2 1 | 3",
+   "source": "original"
+  },
+  "rhythm_eighths": {
+   "title": "Rhythm: pairs of eighths",
+   "kind": "rhythm_tap",
+   "bpm": 66,
+   "time": "4/4",
+   "pattern": "1 1 0.5 0.5 1 | 0.5 0.5 0.5 0.5 2 | 1 0.5 0.5 1 1 | 4",
+   "source": "original"
+  },
+  "rhythm_dotted": {
+   "title": "Rhythm: dotted quarter + eighth",
+   "kind": "rhythm_tap",
+   "bpm": 66,
+   "time": "4/4",
+   "pattern": "1.5 0.5 1 1 | 1.5 0.5 2 | 1 1 1.5 0.5 | 4",
+   "source": "original"
+  },
+  "rh_c_5finger": {
+   "title": "RH five-finger walk (C position)",
+   "kind": "play_along",
+   "hand": "R",
+   "bpm": 60,
+   "notes": "C4:1 D4:1 E4:1 F4:1 G4:1 F4:1 E4:1 D4:1 C4:4",
+   "source": "original"
+  },
+  "lh_c_5finger": {
+   "title": "LH five-finger walk (C position)",
+   "kind": "play_along",
+   "hand": "L",
+   "bpm": 60,
+   "notes": "C3:1 D3:1 E3:1 F3:1 G3:1 F3:1 E3:1 D3:1 C3:4",
+   "source": "original"
+  },
+  "rh_skips": {
+   "title": "RH skips (C-E-G)",
+   "kind": "play_along",
+   "hand": "R",
+   "bpm": 60,
+   "notes": "C4:1 E4:1 G4:2 G4:1 E4:1 C4:2 D4:1 F4:1 E4:1 D4:1 C4:4",
+   "source": "original"
+  },
+  "hands_mirror": {
+   "title": "Mirror walk, hands together (C position)",
+   "kind": "play_along",
+   "hand": "B",
+   "bpm": 56,
+   "notes": "C4+C3:1 D4+D3:1 E4+E3:1 F4+F3:1 G4+G3:4 G4+G3:1 F4+F3:1 E4+E3:1 D4+D3:1 C4+C3:4",
+   "source": "original"
+  },
+  "rh_g_5finger": {
+   "title": "RH five-finger walk (G position)",
+   "kind": "play_along",
+   "hand": "R",
+   "bpm": 60,
+   "notes": "G4:1 A4:1 B4:1 C5:1 D5:1 C5:1 B4:1 A4:1 G4:4",
+   "source": "original"
+  },
+  "lh_g_5finger": {
+   "title": "LH five-finger walk (G position)",
+   "kind": "play_along",
+   "hand": "L",
+   "bpm": 60,
+   "notes": "G2:1 A2:1 B2:1 C3:1 D3:1 C3:1 B2:1 A2:1 G2:4",
+   "source": "original"
+  },
+  "dminor_5finger": {
+   "title": "D minor five-finger walk (each hand)",
+   "kind": "play_along",
+   "hand": "R",
+   "bpm": 60,
+   "notes": "D4:1 E4:1 F4:1 G4:1 A4:1 G4:1 F4:1 E4:1 D4:4",
+   "source": "original"
+  },
+  "staccato_legato": {
+   "title": "Smooth then bouncy (legato/staccato)",
+   "kind": "play_along",
+   "hand": "R",
+   "bpm": 66,
+   "notes": "C4:1 D4:1 E4:1 F4:1 G4:2 R:2 G4:0.5s F4:0.5s E4:0.5s D4:0.5s C4:2",
+   "source": "original",
+   "note": "'s' after the beat value = staccato"
+  },
+  "scale_c_rh": {
+   "title": "C major scale, RH, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "C4 D4 E4 F4 G4 A4 B4 C5 B4 A4 G4 F4 E4 D4 C4",
+   "fingering": "1 2 3 1 2 3 4 5 4 3 2 1 3 2 1",
+   "source": "standard"
+  },
+  "scale_c_lh": {
+   "title": "C major scale, LH, 1 octave",
+   "kind": "scale",
+   "hand": "L",
+   "bpm": 54,
+   "notes": "C3 D3 E3 F3 G3 A3 B3 C4 B3 A3 G3 F3 E3 D3 C3",
+   "fingering": "5 4 3 2 1 3 2 1 2 3 1 2 3 4 5",
+   "source": "standard"
+  },
+  "scale_c_contrary": {
+   "title": "C major contrary motion, hands together",
+   "kind": "scale",
+   "hand": "B",
+   "bpm": 50,
+   "notes": "C4+C4 D4+B3 E4+A3 F4+G3 G4+F3 A4+E3 B4+D3 C5+C3 then back",
+   "source": "standard",
+   "note": "Both thumbs start on middle C and move outwards."
+  },
+  "scale_g": {
+   "title": "G major scale, each hand, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "G4 A4 B4 C5 D5 E5 F#5 G5 and back",
+   "fingering": "RH 1 2 3 1 2 3 4 5 / LH 5 4 3 2 1 3 2 1",
+   "source": "standard"
+  },
+  "scale_a_minor": {
+   "title": "A natural minor scale, each hand, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "A4 B4 C5 D5 E5 F5 G5 A5 and back",
+   "fingering": "RH 1 2 3 1 2 3 4 5 / LH 5 4 3 2 1 3 2 1",
+   "source": "standard"
+  },
+  "scale_d_minor": {
+   "title": "D natural minor scale, each hand, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "D4 E4 F4 G4 A4 Bb4 C5 D5 and back",
+   "fingering": "RH 1 2 3 1 2 3 4 5 / LH 5 4 3 2 1 3 2 1",
+   "source": "standard"
+  },
+  "arp_c": {
+   "title": "C major broken triad (C-E-G-C), each hand",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 52,
+   "notes": "C4 E4 G4 C5 G4 E4 C4",
+   "fingering": "RH 1 2 3 5 3 2 1 / LH 5 3 2 1 2 3 5",
+   "source": "standard"
+  },
+  "arp_d_minor": {
+   "title": "D minor broken triad (D-F-A-D), each hand",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 52,
+   "notes": "D4 F4 A4 D5 A4 F4 D4",
+   "fingering": "RH 1 2 3 5 3 2 1 / LH 5 3 2 1 2 3 5",
+   "source": "standard"
+  },
+  "chords_c_g": {
+   "title": "Block chords: C, F, G (LH)",
+   "kind": "play_along",
+   "hand": "L",
+   "bpm": 56,
+   "notes": "C3+E3+G3:4 C3+F3+A3:4 B2+D3+G3:4 C3+E3+G3:4",
+   "source": "original",
+   "note": "Close-position chords I, IV, V7-shape in C. Keep thumb light."
+  },
+  "au_clair": {
+   "title": "Au clair de la lune (RH)",
+   "kind": "song",
+   "hand": "R",
+   "bpm": 72,
+   "time": "4/4",
+   "notes": "C4:1 C4:1 C4:1 D4:1 E4:2 D4:2 C4:1 E4:1 D4:1 D4:1 C4:4",
+   "source": "traditional French (public domain)"
+  },
+  "mary": {
+   "title": "Mary Had a Little Lamb (RH)",
+   "kind": "song",
+   "hand": "R",
+   "bpm": 80,
+   "time": "4/4",
+   "notes": "E4:1 D4:1 C4:1 D4:1 E4:1 E4:1 E4:2 D4:1 D4:1 D4:2 E4:1 G4:1 G4:2 E4:1 D4:1 C4:1 D4:1 E4:1 E4:1 E4:1 E4:1 D4:1 D4:1 E4:1 D4:1 C4:4",
+   "source": "traditional (public domain)"
+  },
+  "mary_lh": {
+   "title": "Mary Had a Little Lamb (LH, one octave lower)",
+   "kind": "song",
+   "hand": "L",
+   "bpm": 72,
+   "time": "4/4",
+   "notes": "E3:1 D3:1 C3:1 D3:1 E3:1 E3:1 E3:2 D3:1 D3:1 D3:2 E3:1 G3:1 G3:2 E3:1 D3:1 C3:1 D3:1 E3:1 E3:1 E3:1 E3:1 D3:1 D3:1 E3:1 D3:1 C3:4",
+   "source": "traditional (public domain)"
+  },
+  "ode_simple": {
+   "title": "Ode to Joy, simplified rhythm (RH)",
+   "kind": "song",
+   "hand": "R",
+   "bpm": 72,
+   "time": "4/4",
+   "notes": "E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 E4:2 D4:2 E4:1 E4:1 F4:1 G4:1 G4:1 F4:1 E4:1 D4:1 C4:1 C4:1 D4:1 E4:1 D4:2 C4:2",
+   "source": "Beethoven, Symphony No. 9 theme (public domain); simplified"
+  },
+  "ode_full": {
+   "title": "Ode to Joy, real rhythm, with LH notes",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 72,
+   "time": "4/4",
+   "notes": "E4+C3:1 E4:1 F4:1 G4:1 G4+G3:1 F4:1 E4:1 D4:1 C4+C3:1 C4:1 D4:1 E4:1 E4+G3:1.5 D4:0.5 D4:2 E4+C3:1 E4:1 F4:1 G4:1 G4+G3:1 F4:1 E4:1 D4:1 C4+C3:1 C4:1 D4:1 E4:1 D4+G3:1.5 C4:0.5 C4+C3:2",
+   "source": "Beethoven (public domain); arrangement original"
+  },
+  "lightly_row": {
+   "title": "Lightly Row (RH)",
+   "kind": "song",
+   "hand": "R",
+   "bpm": 80,
+   "time": "4/4",
+   "notes": "G4:1 E4:1 E4:2 F4:1 D4:1 D4:2 C4:1 D4:1 E4:1 F4:1 G4:1 G4:1 G4:2 G4:1 E4:1 E4:2 F4:1 D4:1 D4:2 C4:1 E4:1 G4:1 G4:1 C4:4",
+   "source": "traditional German (public domain)"
+  },
+  "lightly_row_ht": {
+   "title": "Lightly Row, hands together (LH long notes)",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 72,
+   "time": "4/4",
+   "notes": "G4+C3:1 E4:1 E4:2 F4+G3:1 D4:1 D4:2 C4+C3:1 D4:1 E4:1 F4:1 G4+C3:1 G4:1 G4:2 G4+C3:1 E4:1 E4:2 F4+G3:1 D4:1 D4:2 C4+C3:1 E4:1 G4+G3:1 G4:1 C4+C3:4",
+   "source": "traditional (public domain); arrangement original"
+  },
+  "saints": {
+   "title": "When the Saints Go Marching In (RH, with rests)",
+   "kind": "song",
+   "hand": "R",
+   "bpm": 88,
+   "time": "4/4",
+   "notes": "R:1 C4:1 E4:1 F4:1 G4:4 R:1 C4:1 E4:1 F4:1 G4:4 R:1 C4:1 E4:1 F4:1 G4:2 E4:2 C4:2 E4:2 D4:4",
+   "source": "traditional spiritual (public domain)"
+  },
+  "jingle": {
+   "title": "Jingle Bells chorus (RH)",
+   "kind": "song",
+   "hand": "R",
+   "bpm": 88,
+   "time": "4/4",
+   "notes": "E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1.5 D4:0.5 E4:4 F4:1 F4:1 F4:1.5 F4:0.5 F4:1 E4:1 E4:1 E4:0.5 E4:0.5 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2",
+   "source": "J. Pierpont, 1857 (public domain)"
+  },
+  "minor_mood": {
+   "title": "Minor Mood (original, D minor, hands separately then together)",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 66,
+   "time": "3/4",
+   "notes": "A4+D3:2 G4:1 F4:2 E4:1 D4+A3:3 R:3 F4+D3:2 G4:1 A4:2 F4:1 E4+A3:3 R:3 A4+D3:2 G4:1 F4:1 E4:1 F4:1 E4+A3:2 D4:1 D4+D3:3",
+   "source": "original to this course"
+  },
+  "evening_waltz": {
+   "title": "Evening Waltz (original, C major, 3/4)",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 80,
+   "time": "3/4",
+   "notes": "E4+C3:2 G4:1 E4:2 D4:1 C4+C3:3 D4+G3:3 F4+G3:2 E4:1 D4:2 E4:1 C4+C3:3 R:3",
+   "source": "original to this course"
+  },
+  "g_march": {
+   "title": "G Position March (original)",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 84,
+   "time": "4/4",
+   "notes": "G4+G2:1 B4:1 D5:2 C5+A2:1 B4:1 A4:2 B4+B2:1 C5:1 D5:1 B4:1 G4+G2:4 D5+D3:1 C5:1 B4:1 A4:1 G4+G2:4",
+   "source": "original to this course"
+  },
+  "sr_level1": {
+   "title": "Sight-reading card set 1",
+   "kind": "sight_read",
+   "rules": "4 bars, 4/4, C position, one hand, quarter/half/whole notes, steps only"
+  },
+  "sr_level2": {
+   "title": "Sight-reading card set 2",
+   "kind": "sight_read",
+   "rules": "4 bars, 4/4 or 3/4, C or G position, one hand, steps and skips, rests, f/p"
+  },
+  "sr_level3": {
+   "title": "Sight-reading card set 3",
+   "kind": "sight_read",
+   "rules": "4 bars, 4/4 or 2/4, C major or D minor five-finger, one hand, dotted half, staccato/legato, f/p"
+  }
+ }
+}
