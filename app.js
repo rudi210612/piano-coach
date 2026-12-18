@@ -1,7 +1,7 @@
 /* Piano Coach v1 — original code for Rudi's piano course. No external libraries. */
 {
 'use strict';
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '1.4.0';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -19,7 +19,7 @@ try { navigator.storage?.persist?.(); } catch {}
 
 /* practice time: counts seconds while a lesson or exercise is open and the app is visible */
 let practising = 0;
-setInterval(() => { if (practising > 0 && document.visibilityState === 'visible') { const k = todayKey(); S.minutes[k] = (S.minutes[k] || 0) + 1/60; if (Math.random() < 0.2) save(); } }, 1000);
+setInterval(() => { if (practising > 0 && document.visibilityState === 'visible') { const k = todayKey(); const before = S.minutes[k] || 0; S.minutes[k] = before + 1/60; if (before < 15 && S.minutes[k] >= 15 && !$('#layer .player')) { confetti(); chime(); } if (Math.random() < 0.2) save(); } }, 1000);
 document.addEventListener('visibilitychange', save);
 
 /* ---------------- Music helpers ---------------- */
@@ -81,6 +81,16 @@ function clap(when) {
   const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = buf; f.type='bandpass'; f.frequency.value=1400; g.gain.value=0.9;
   s.connect(f).connect(g).connect(a.destination); s.start(t);
 }
+function ding() { const a = ac(), t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = 2637; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12); o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.14); Mic.ignoreUntil = performance.now() + 160; }
+function confetti() {
+  const L = document.createElement('div'); L.setAttribute('aria-hidden', 'true'); L.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols = ['#b3262e','#e0a200','#1f7a4a','#2457c5','#ff7a8a'];
+  for (let i = 0; i < 60; i++) { const d = document.createElement('i'), x = Math.random()*100, dx = (Math.random()-.5)*40, r = Math.random()*720;
+    d.style.cssText = `position:absolute;left:${x}%;top:-12px;width:8px;height:12px;border-radius:2px;background:${cols[i%5]};transition:transform ${1.6+Math.random()}s cubic-bezier(.2,.6,.4,1),opacity 2.4s`;
+    L.appendChild(d); requestAnimationFrame(() => requestAnimationFrame(() => { d.style.transform = `translate(${dx}vw,${105}vh) rotate(${r}deg)`; d.style.opacity = '.2'; })); }
+  document.body.appendChild(L); setTimeout(() => L.remove(), 3200);
+}
 function chime() { const a = ac(), t = a.currentTime; [72,76,79,84].forEach((m,i) => tone(m, t + i*0.09, 0.5, 0.18)); }
 
 /* ---------------- Microphone listening (pitch + loudness) ---------------- */
@@ -109,7 +119,7 @@ const Mic = {
     const r = rms(this.buf), now = performance.now();
     const older = this.hist.slice(0, -1); const lo = older.length ? Math.min(...older) : r;
     let onset = false;
-    if (r > this.gate && r > lo * 1.45 && now - this.lastOnset > 90) { onset = true; this.lastOnset = now; this.onsetCount++; }
+    if (now > (this.ignoreUntil || 0) && r > this.gate && r > lo * 1.45 && now - this.lastOnset > 90) { onset = true; this.lastOnset = now; this.onsetCount++; }
     this.hist.push(r); if (this.hist.length > 7) this.hist.shift();
     let midi = -1, freq = -1;
     if (r > this.gate) { freq = yin(this.buf, AC.sampleRate); if (freq > 25 && freq < 2200) midi = Math.round(69 + 12*Math.log2(freq/440)); }
@@ -204,16 +214,30 @@ function dialog(html, buttons = [['OK', null]]) {
 }
 
 /* ---------------- Today ---------------- */
-function streak() {
-  // practice days in a row; one rest day in between does not break it
-  let n = 0, gap = 0, d = new Date();
-  if ((S.minutes[todayKey(d)] || 0) < 1) d.setDate(d.getDate() - 1);
-  for (let i = 0; i < 400; i++) {
-    if ((S.minutes[todayKey(d)] || 0) >= 1) { n++; gap = 0; } else { gap++; if (gap > 1) break; }
+const weekKey = d => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return todayKey(x); }; // Monday of that week
+function streakInfo() {
+  // days in a row with at least 5 minutes; each week (Mon-Sun) has one streak freeze that covers a single missed day
+  let n = 0; const used = new Set(), d = new Date();
+  const ok = x => (S.minutes[todayKey(x)] || 0) >= 5;
+  if (!ok(d)) d.setDate(d.getDate() - 1);   // today isn't over yet
+  for (let i = 0; i < 1000; i++) {
+    if (ok(d)) n++;
+    else {
+      const prev = new Date(d); prev.setDate(prev.getDate() - 1);
+      if (n === 0 || used.has(weekKey(d)) || !ok(prev)) break;
+      used.add(weekKey(d));
+    }
     d.setDate(d.getDate() - 1);
   }
-  return n;
+  return { n, freezeLeft: !used.has(weekKey(new Date())) };
 }
+function streak() { return streakInfo().n; }
+const DAILY_GOAL = 15;
+function ring(min) {
+  const p = clamp(min / DAILY_GOAL, 0, 1), r = 26, c = 2 * Math.PI * r;
+  return `<svg width="64" height="64" viewBox="0 0 64 64" aria-label="${Math.round(min)} of ${DAILY_GOAL} minutes"><circle cx="32" cy="32" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p >= 1 ? '#1f7a4a' : '#b3262e'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">${Math.round(min)}</text></svg>`;
+}
+const FLAME = on => `<svg width="34" height="40" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c1 5 7 7 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z" fill="${on ? '#ff7a1a' : '#cfc8c2'}"/><path d="M12 13c.5 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1.5.6 2 1 2 0-2-.5-4 1-6z" fill="${on ? '#ffd23f' : '#e9e4df'}"/></svg>`;
 function weekMinutes() { let t = 0; const d = new Date(); for (let i = 0; i < 7; i++) { t += S.minutes[todayKey(d)] || 0; d.setDate(d.getDate()-1); } return Math.round(t); }
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -242,8 +266,8 @@ function viewToday() {
     <button class="btn white big" data-act="lesson" data-arg="${l.id}" style="margin-top:8px">${isDone(l.id) ? 'Review lesson' : 'Start today\u2019s lesson'}</button>
   </div>
   <div class="stats">
-    <div class="stat"><b>${streak()}</b><span>day streak</span></div>
-    <div class="stat"><b>${todayMin}</b><span>min today</span></div>
+    <div class="stat">${FLAME(streak() > 0)}<b>${streak()}</b><span>day streak${streakInfo().freezeLeft ? ' · 1 freeze left' : ''}</span></div>
+    <div class="stat" style="display:grid;place-items:center">${ring(S.minutes[todayKey()] || 0)}<span>${todayMin >= DAILY_GOAL ? 'goal reached!' : `of ${DAILY_GOAL} min today`}</span></div>
     <div class="stat"><b>${doneN}<small style="font-size:15px">/${LESSONS.length}</small></b><span>lessons done</span></div>
   </div>
   <div class="card"><div class="row"><h3 class="grow">Your goal: ${esc(goalOf()[1])}</h3><button class="btn sm ghost" data-act="goal">Change</button></div><p class="small">${goalNote()} Aim for 15 to 20 minutes, 6 days a week. Day 7 is rest or free play.</p>
@@ -253,14 +277,29 @@ function viewToday() {
 }
 
 /* ---------------- Course map ---------------- */
+function journeySVG() {
+  const W = 340, rowH = 58, pts = [];
+  for (let i = 0; i < 12; i++) { const row = Math.floor(i / 4), col = i % 4, x = 40 + (row % 2 ? 3 - col : col) * 87, y = 34 + row * rowH * 1.4; pts.push([x, y]); }
+  const ex = [W - 40 + (pts[11][0] > 170 ? 0 : -260), pts[11][1] + rowH * 1.4]; const flag = [pts[11][0], ex[1]];
+  let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < 12; i++) { const [x0,y0] = pts[i-1], [x,y] = pts[i]; d += y === y0 ? ` L${x} ${y}` : ` C${x0 + (x0 > 170 ? 50 : -50)} ${y0} ${x + (x > 170 ? 50 : -50)} ${y} ${x} ${y}`; }
+  d += ` C${pts[11][0] + (pts[11][0] > 170 ? 50 : -50)} ${pts[11][1]} ${flag[0] + (flag[0] > 170 ? 50 : -50)} ${flag[1]} ${flag[0]} ${flag[1]}`;
+  const cur = nextLesson().week; let s = `<path d="${d}" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 12"/>`;
+  pts.forEach(([x,y], i) => { const w = i + 1, ls = LESSONS.filter(l => l.week === w), dn = ls.filter(l => isDone(l.id)).length, full = dn === ls.length, here = w === cur && !full;
+    s += `<a href="#week-${w}" aria-label="Week ${w}"><circle cx="${x}" cy="${y}" r="${here ? 21 : 18}" fill="${full ? '#1f7a4a' : here ? '#b3262e' : 'var(--bg)'}" stroke="${full ? '#1f7a4a' : here ? '#b3262e' : 'var(--line)'}" stroke-width="3"/>
+      ${dn && !full ? `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#1f7a4a" stroke-width="4" stroke-dasharray="${113*dn/ls.length} 113" transform="rotate(-90 ${x} ${y})"/>` : ''}
+      <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${full || here ? '#fff' : 'currentColor'}">${full ? '✓' : w}</text></a>`;
+    if (here) s += `<text x="${x}" y="${y - 28}" text-anchor="middle" font-size="12" font-weight="700" fill="#b3262e">you are here</text>`; });
+  s += `<g transform="translate(${flag[0]} ${flag[1]})"><line x1="0" y1="14" x2="0" y2="-22" stroke="currentColor" stroke-width="3"/><path d="M0 -22 L26 -14 L0 -6Z" fill="#b3262e"/><text x="${flag[0] > 170 ? -10 : 34}" y="8" text-anchor="${flag[0] > 170 ? 'end' : 'start'}" font-size="14" font-weight="800" fill="currentColor">Initial Grade exam</text></g>`;
+  return `<div class="card" style="padding:8px"><svg viewBox="0 0 ${W} ${flag[1] + 30}" style="width:100%;height:auto;color:var(--ink)" role="img" aria-label="Journey map: 12 weeks to the Initial Grade exam">${s}</svg></div>`;
+}
 function viewCourse() {
   const nl = nextLesson();
-  return `<div class="wrap"><h1>Your course</h1><p class="muted">12 weeks, 6 short lessons a week. Finish a lesson to open the next one.</p>${pathHtml()}${pathLevels().length ? '<h2>Starter course</h2>' : ''}
+  return `<div class="wrap"><h1>Your course</h1><p class="muted">12 weeks, 6 short lessons a week. Finish a lesson to open the next one.</p>${journeySVG()}${pathHtml()}${pathLevels().length ? '<h2>Starter course</h2>' : ''}
   ${C.weeks.map(w => {
     const ls = LESSONS.filter(l => l.week === w.week), d = ls.filter(l => isDone(l.id)).length;
-    return `<h2>Week ${w.week}: ${esc(w.theme)}</h2><div class="bar ${d===ls.length?'ok':''}" style="margin-bottom:8px"><i style="width:${d/ls.length*100}%"></i></div>
+    return `<h2 id="week-${w.week}">Week ${w.week}: ${esc(w.theme)}</h2><div class="bar ${d===ls.length?'ok':''}" style="margin-bottom:8px"><i style="width:${d/ls.length*100}%"></i></div>
     <div class="list">${ls.map(l => { const dn = isDone(l.id), nx = l.id === nl.id && !dn, lk = !unlocked(l);
-      return `<button class="item ${dn?'done':nx?'next':lk?'locked':''}" data-act="lesson" data-arg="${l.id}"><span class="ic">${dn?'✓':lk?'🔒︎':l.day}</span><span class="t">${esc(l.title)}<small>${esc(l.goal)}</small></span><span class="chev">›</span></button>`; }).join('')}</div>`;
+      return `<button class="item ${dn?'done':nx?'next':lk?'locked':''}" data-act="lesson" data-arg="${l.id}"><span class="ic">${dn?'✓':lk?'🔒︎':l.day}</span><span class="t">${esc(l.title)}<small>${dn && S.done[l.id] !== -1 ? starRow(lessonStars(l)) + ' · ' : ''}${esc(l.goal)}</small></span><span class="chev">›</span></button>`; }).join('')}</div>`;
   }).join('')}</div>`;
 }
 ACTIONS.lesson = async id => {
@@ -283,11 +322,25 @@ function viewLesson(id) {
   <div class="step on"><h3><span class="pill">1</span> Warm-up <span class="muted small">${m.warmup||3} min</span></h3><p>${esc(l.warmup)}</p>${timerBtn(m.warmup||3)}</div>
   <div class="step on"><h3><span class="pill">2</span> Learn <span class="muted small">${m.main||10} min</span></h3><p>${esc(l.main)}</p>${aidsFor(l.id)}${exList}</div>
   <div class="step on"><h3><span class="pill">3</span> Check <span class="muted small">${m.check||3} min</span></h3><p>${esc(l.check)}</p>${checkWidget(l)}</div>
-  <div style="margin:22px 0">${isDone(l.id) ? `<p class="pill ok">Lesson done ✓</p><button class="btn ghost big" style="margin-top:10px" data-act="undone" data-arg="${l.id}">Mark as not done</button>`
+  <div style="margin:22px 0">${isDone(l.id) ? `<p class="pill ok">Lesson done ✓</p> <span style="font-size:22px">${starRow(lessonStars(l))}</span><button class="btn ghost big" style="margin-top:10px" data-act="undone" data-arg="${l.id}">Mark as not done</button>`
     : `<button class="btn ok big" data-act="finish" data-arg="${l.id}">I finished this lesson</button><p class="small muted" style="text-align:center">You can finish even if the check isn\u2019t perfect yet. Claude will look at your results in the weekly check-in.</p>`}</div>
   </div>`;
 }
 function aidsFor(id) { const km = ['w01d2','w01d3','w01d4','w02d1'].includes(id) ? `<button class="btn sm" data-act="keymap" style="margin:8px 0">🎹 Open the keyboard map</button>` : ''; const ids = window.AIDS?.byLesson[id] || []; if (!ids.length) return km; return `${km}<div class="card" style="padding:10px"><h3 style="margin:4px 6px 0">Picture guide</h3>${ids.map(a => AIDS.get(a)).join('')}</div>`; }
+function lessonStars(l) {
+  if (!S.done[l.id] || S.done[l.id] === -1) return 0;
+  const c = l.criteria || {}, runs = S.runs.filter(r => r.lesson === l.id);
+  if (['video_review','self_check','articulation'].includes(c.type) || (!runs.length && ['accuracy','rhythm'].includes(c.type) && !l.exercises.some(e => EX[e]))) {
+    const ticked = Object.keys(S.notes).filter(k => k.startsWith(l.id + ':') && S.notes[k]).length; return ticked >= 2 ? 3 : ticked ? 2 : 1;
+  }
+  if (!runs.length) return 1;
+  const goal = c.min_note_accuracy_pct || c.min_timing_accuracy_pct || c.min_pct || c.min_avg_pct || 85;
+  const good = runs.filter(r => r.pct >= goal);
+  if (!good.length) return 1;
+  const great = good.some(r => (r.steady == null ? r.pct >= 95 : r.steady >= 80 && r.pct >= Math.max(goal, 90)));
+  return great ? 3 : 2;
+}
+const starRow = n => n ? `<span style="color:#e0a200;letter-spacing:1px">${'★'.repeat(n)}</span><span style="color:var(--line)">${'★'.repeat(3-n)}</span>` : '';
 function bestStars(e) { const b = S.best[e]; return b ? ` · ${'★'.repeat(b)}${'☆'.repeat(3-b)}` : ''; }
 function timerBtn(min) { return `<button class="btn sm ghost" data-act="timer" data-arg="${min}">⏱ Start ${min}-minute timer</button>`; }
 ACTIONS.timer = (min, b) => {
@@ -299,7 +352,8 @@ ACTIONS.timer = (min, b) => {
 ACTIONS.finish = async id => {
   S.done[id] = Date.now(); save(); chime();
   const l = LESSONS[lessonIdx(id)], nx = LESSONS[lessonIdx(id)+1];
-  const go = await dialog(`<div class="stars">★★★</div><h3>Well done!</h3><p>“${esc(l.title)}” is finished.${nx ? ` Next time: <b>${esc(nx.title)}</b>.` : ''}</p>`, [['Back to course', 'course', 'ghost'], ['Home', 'home']]);
+  const n = lessonStars(l); confetti();
+  const go = await dialog(`${starsHtml(n)}<h3>Lesson complete!</h3><p>“${esc(l.title)}” is finished.${nx ? ` Next time: <b>${esc(nx.title)}</b>.` : ''}</p><p class="small muted">${n < 3 ? 'Stars come from accuracy and a steady beat, not speed. Replay the lesson any time to earn more.' : 'Three stars: accurate and steady. Brilliant!'}</p>`, [['Back to course', 'course', 'ghost'], ['Home', 'home']]);
   stack = []; tab = go === 'course' ? 'course' : 'today'; show();
 };
 ACTIONS.undone = id => { delete S.done[id]; save(); show(); };
@@ -487,7 +541,7 @@ function renderPlayer() {
     <div class="top"><button class="back" data-act="close">✕ Close</button><div class="grow"></div>${P.ex.hand==='B'?`<div class="seg" style="width:200px">${['R','L','B'].map(h=>`<button class="${P.hand===h?'on':''}" data-act="hand" data-arg="${h}">${h==='R'?'Right':h==='L'?'Left':'Both'}</button>`).join('')}</div>`:''}</div>
     <h2 style="margin-top:4px">${esc(ex.title)}</h2>
     ${exNote(ex)}
-    <div class="say" id="say">${done ? 'Finished!' : P.listening ? `Play <span style="color:var(--red)">${esc(name)}</span>${finger?`<small>finger ${finger}</small>`:'<small>&nbsp;</small>'}` : `Tap <b>Start</b>, then play along<small>The music waits for you. No rush.</small>`}</div>
+    <div class="say ${P.glow && Date.now() - P.glow < 400 ? 'glow' : ''}" id="say">${done ? 'Finished!' : P.listening ? `Play <span style="color:var(--red)">${esc(name)}</span>${finger?`<small>finger ${finger}</small>`:'<small>&nbsp;</small>'}` : `Tap <b>Start</b>, then play along<small>The music waits for you. No rush.</small>`}</div>
     <div class="staffbox" id="staffbox">${st.svg}</div>
     <div class="kbbox">${keyboardSVG(P.range[0], P.range[1], marks)}</div>
     <div class="row" style="margin:10px 0"><span class="pill ok">Right ${P.right}</span><span class="pill warn">Try again ${P.wrong}</span><span class="pill">Note ${Math.min(P.idx+1, P.play.length)} of ${P.play.length}</span><span class="muted small" id="heard"></span></div>
@@ -531,7 +585,7 @@ function onFrame(f) {
   if (!newEvent) return;
   const s = curStep(), want = s.notes.map(n => ((n.midi % 12) + 12) % 12);
   if (want.includes(pc)) {
-    P.judgedOnset = f.onsetCount; P.judgedPc = pc; P.right++; P.times.push(performance.now()); P.heard = { m: f.midi, ok: true }; P.idx++;
+    P.judgedOnset = f.onsetCount; P.judgedPc = pc; P.right++; P.times.push(performance.now()); P.heard = { m: f.midi, ok: true }; P.idx++; if (S.settings.ding !== false) ding(); P.glow = Date.now();
     if (P.idx >= P.play.length) { finishRun(); return; }
     renderPlayer(); setTimeout(() => { if (P && P.heard?.ok) { P.heard = null; } }, 300);
   } else if (f.stable >= 4) {
@@ -542,6 +596,15 @@ function onFrame(f) {
     const sy = $('#say'); if (sy) sy.innerHTML = `That was ${esc(pcName(f.midi))}. Try <span style="color:var(--red)">${esc(s.notes.map(prettyName).join(' + '))}</span><small>Look for the red key below</small>`;
   }
 }
+function steadiness() {
+  // how even the beat was: compares the gap before each note with how long that note should last
+  if (P.times.length < 5) return null;
+  const r = [];
+  for (let k = 1; k < P.times.length; k++) { const a = P.play[k-1], b = P.play[k]; const beats = P.steps.slice(a, b).reduce((x,s)=>x+s.dur,0); if (beats > 0) r.push((P.times[k]-P.times[k-1]) / beats); }
+  r.sort((x,y)=>x-y); const core = r.slice(0, Math.max(3, Math.ceil(r.length*0.9))); // ignore the slowest 10% (thinking pauses)
+  const m = core.reduce((x,y)=>x+y,0)/core.length, sd = Math.sqrt(core.reduce((x,y)=>x+(y-m)**2,0)/core.length);
+  return Math.max(0, Math.round((1 - sd/m) * 100));
+}
 function measuredBpm() {
   if (P.times.length < 4) return null;
   const i0 = P.play[0], beats = P.steps.slice(i0, P.play[P.play.length - 1]).reduce((a,s) => a + s.dur, 0);
@@ -551,12 +614,13 @@ function measuredBpm() {
 async function finishRun() {
   P.listening = false; Mic.subs.clear(); Mic.stop(); P.finished = true;
   const pct = P.right + P.wrong ? P.right / (P.right + P.wrong) * 100 : 0, bpm = measuredBpm(), st = starsFor(pct);
-  logRun(P.id, P.lesson, pct, { bpm, hand: P.hand });
+  const steady = steadiness(); logRun(P.id, P.lesson, pct, { bpm, hand: P.hand, steady });
   chime(); renderPlayer();
   const L = P.lesson ? LESSONS[lessonIdx(P.lesson)] : null, c = L?.criteria || {};
   const goal = c.min_note_accuracy_pct;
   const msg = pct >= 95 ? 'Excellent! Clean run.' : pct >= 85 ? 'Great work.' : pct >= 60 ? 'Good start. Try it once more, slowly.' : 'Keep going. Slow and steady wins.';
-  const go = await dialog(`${starsHtml(st)}<h3>${msg}</h3><p>Accuracy <b>${Math.round(pct)}%</b>${goal ? ` (goal ${goal}%)` : ''}.${bpm ? ` Your speed was about <b>${bpm}</b> beats a minute${c.min_bpm ? ` (goal ${c.min_bpm})` : ''}.` : ''}</p>${goal && pct >= goal ? '<p class="pill ok">Counts as a clean run ✓</p>' : ''}`, [['Done', 'close', 'ghost'], ['Play again', 'again']]);
+  if (st === 3) confetti();
+  const go = await dialog(`${starsHtml(st)}<h3>${msg}</h3><p>Accuracy <b>${Math.round(pct)}%</b>${goal ? ` (goal ${goal}%)` : ''}.${bpm ? ` Your speed was about <b>${bpm}</b> beats a minute${c.min_bpm ? ` (goal ${c.min_bpm})` : ''}.` : ''}${steadiness() != null ? ` Steady beat: <b>${steadiness()}%</b>.` : ''}</p>${goal && pct >= goal ? '<p class="pill ok">Counts as a clean run ✓</p>' : ''}`, [['Done', 'close', 'ghost'], ['Play again', 'again']]);
   if (go === 'again') { buildSteps(); renderPlayer(); } else closeLayer();
 }
 async function micHelp() {
@@ -935,6 +999,7 @@ function viewProgress() {
   <h2>Weekly check-in with Claude</h2><p class="small">Copies a short summary of your last 7 days. Paste it into your Claude chat.</p><button class="btn" data-act="report">Copy my weekly report</button>
   <h2>Settings</h2>
   <label class="tick"><input type="checkbox" id="setnames" ${S.settings.names?'checked':''}><span>Show note names under the music and on the keys (turn off when you can read notes)</span></label>
+  <label class="tick"><input type="checkbox" id="setding" ${S.settings.ding !== false ? 'checked' : ''}><span>Soft “ding” when you play a right note</span></label>
   <div class="list" style="margin-top:8px"><button class="item" data-act="goal"><span class="t">My goal and starting level<small>${esc(goalOf()[1])}</small></span><span class="chev">›</span></button>
   <button class="item" data-act="mictest"><span class="t">Microphone check and sensitivity</span><span class="chev">›</span></button>
   <button class="item" data-act="backup"><span class="t">Back up or move progress<small>For moving between iPhone and iPad</small></span><span class="chev">›</span></button>
@@ -942,7 +1007,7 @@ function viewProgress() {
   <p class="small muted" style="margin-top:20px">Piano Coach ${APP_VERSION} · Course ${esc(C.meta.version)} · Made for you with Claude.</p></div>`;
 }
 function runTitle(ex) { return ({ '@flash': 'Note quiz', '@interval': 'Interval quiz', '@ear': 'Major or minor quiz', '@dyn': 'Loud and soft', '@run': 'Run-through', '@ladder': 'Speed ladder', '@sight': 'Sight-reading tune' })[ex] || EX[ex]?.title || ex; }
-document.addEventListener('change', e => { if (e.target.id === 'setnames') { S.settings.names = e.target.checked; save(); } });
+document.addEventListener('change', e => { if (e.target.id === 'setnames') { S.settings.names = e.target.checked; save(); } if (e.target.id === 'setding') { S.settings.ding = e.target.checked; save(); } });
 function weeklyReport() {
   const since = Date.now() - 7*864e5, runs = S.runs.filter(r => r.t >= since);
   const lessons = LESSONS.filter(l => S.done[l.id] && S.done[l.id] >= since);
