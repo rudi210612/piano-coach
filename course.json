@@ -1,9 +1,9 @@
 {
  "meta": {
   "course_id": "starter-12wk-v1",
-  "version": "1.0",
+  "version": "1.1",
   "created": "2026-12-17",
-  "learner": "Adult complete beginner, 15-20 min/day, 6 days/week (day 7 = rest or free play)",
+  "learner": "Complete beginner of any age (young children with a grown-up helper), 15-20 min/day, 6 days/week (day 7 = rest or free play)",
   "target_exam": "ABRSM Initial Grade Performance Grade (video), 2027 & 2028 piano syllabus",
   "exam_pieces_plan": {
    "list_A": "Fairground (John Rowcroft) - start week 9",
@@ -150,7 +150,7 @@
    "goal": "Sit at the right height and distance, with relaxed arms.",
    "warmup": "Shoulder rolls x5. Shake out hands. Adjust seat: forearms level with the keys, elbows just in front of your body.",
    "main": "Learn finger numbers: thumb = 1, little finger = 5, both hands. Rest hands on your lap, wiggle each finger as you say its number. Then place curved fingers on any 5 white keys like holding a small ball.",
-   "check": "Film 30 s side-on video. Check: feet flat, back tall, wrists level, fingers curved.",
+   "check": "Film 30 seconds from the side (or ask someone to watch you). Check: feet flat, back tall, wrists level, fingers curved.",
    "exercises": [
     "pulse_clap_q"
    ],
@@ -174,7 +174,8 @@
    "main": "Touch every group of 2 black keys, low to high, with finger 2+3. Then every group of 3 with 2+3+4. C is the white key just left of each 2-black-key group. Play every C on the keyboard. Find middle C (nearest the centre / brand name).",
    "check": "Play all Cs from lowest to highest, then middle C 4 times in time with the click.",
    "exercises": [
-    "pulse_clap_q"
+    "pulse_clap_q",
+    "middle_c_x4"
    ],
    "criteria": {
     "type": "accuracy",
@@ -560,7 +561,7 @@
    "goal": "Both hands reading with dynamics.",
    "warmup": "Both walks, f up p down.",
    "main": "Ode to Joy RH with f and p (line 1 f, line 2 p). Mary LH. Film 30 s of Ode to Joy for a posture check.",
-   "check": "Ode to Joy at 72 bpm, 90% correct; video sent.",
+   "check": "Ode to Joy at 72 bpm, 90% correct; video watched back.",
    "exercises": [
     "ode_simple",
     "mary_lh"
@@ -633,7 +634,7 @@
    "title": "Lightly Row hands together",
    "goal": "Finish the whole tune hands together.",
    "warmup": "Bars 1-4 of Lightly Row hands together.",
-   "main": "Learn bars 5-8 hands together, then join everything. If a spot fails, loop just that bar 5 times (app 'loop' mode).",
+   "main": "Learn bars 5-8 hands together, then join everything. If a spot fails, play just that bar 5 times in a row, slowly.",
    "check": "Whole tune hands together at 66 bpm, 85% correct.",
    "exercises": [
     "lightly_row_ht"
@@ -780,7 +781,7 @@
    "goal": "Play legato (smooth) and staccato (short).",
    "warmup": "G walks.",
    "main": "Legato (curved line over notes) = join notes, let the next key go down as the last comes up. Staccato (dot) = short and light, bounce off the key. Play the exercise, then Saints with staccato on bar 1-2 notes.",
-   "check": "App detects short vs long notes on 2 runs.",
+   "check": "Play it twice. Listen: can you clearly hear smooth notes, then short bouncy notes? Tick the boxes.",
    "exercises": [
     "staccato_legato"
    ],
@@ -849,7 +850,7 @@
    "goal": "Secure the G position and rests.",
    "warmup": "Saints once.",
    "main": "March HT, Saints RH, Lightly Row HT. Then film 30 s of the March (side view) for posture check.",
-   "check": "March at 84 bpm, 85%; video sent.",
+   "check": "March at 84 bpm, 85%; video watched back.",
    "exercises": [
     "g_march",
     "saints",
@@ -950,7 +951,7 @@
    "title": "Ear training: major or minor?",
    "goal": "Hear the difference between major and minor.",
    "warmup": "D minor walk.",
-   "main": "App plays short 3-note chords or tunes; you answer 'major' (bright) or 'minor' (dark). Then clap back 2-bar rhythms the app plays (memory for rhythm).",
+   "main": "The app plays short 3-note chords; you answer 'major' (bright) or 'minor' (dark). Then open a rhythm exercise in the Practice tab, tap 'Hear it', and clap it back from memory.",
    "check": "Major/minor: 10 questions, 80% correct.",
    "exercises": [],
    "criteria": {
@@ -1141,7 +1142,7 @@
    "goal": "Scales with even notes, both hands.",
    "warmup": "C contrary motion: thumbs both on middle C, move outwards and back (new!).",
    "main": "Play both C scales at 54 bpm (the exam-style speed) with even notes. Jingle Bells, Ode to Joy HT. Film the scales for a hand-shape check.",
-   "check": "Both C scales at 54 bpm, even; video sent.",
+   "check": "Both C scales at 54 bpm, even; video watched back.",
    "exercises": [
     "scale_c_rh",
     "scale_c_lh",
@@ -1241,7 +1242,7 @@
    "goal": "Play chords C, F, G with LH.",
    "warmup": "Broken C triad.",
    "main": "Play all 3 notes of a chord together, evenly. Move C to F to G to C with the smallest hand movement. Then play the chords under Lightly Row RH (one chord per bar).",
-   "check": "Chord sequence at 56 bpm, all notes sound together (app checks).",
+   "check": "Chord sequence at 56 bpm, all notes sound exactly together (listen closely: the app only hears one note of a chord).",
    "exercises": [
     "chords_c_g"
    ],
@@ -1264,7 +1265,7 @@
    "title": "Progress check: technique",
    "goal": "Measure where you are after 8 weeks.",
    "warmup": "Shoulder rolls, shake out hands.",
-   "main": "App runs a 10-minute check: 5 scales/triads, 2 sight-reading cards (set 2), 1 ear quiz, 1 piece of your choice. Results are saved so Claude can compare later.",
+   "main": "Your 10-minute check: play each scale and triad listed below, then 2 sight-reading tunes, 1 ear quiz and 1 piece of your choice. Your scores are saved for your weekly report.",
    "check": "Results logged. Target: 80% average.",
    "exercises": [
     "scale_c_rh",
@@ -1290,7 +1291,7 @@
    "goal": "Play like an exam and prepare for exam pieces.",
    "warmup": "Scales of your choice.",
    "main": "Film 3 pieces in one take (e.g. Ode to Joy HT, Minor Mood, G March), introducing each piece first as in the video exam. Make sure you now have the ABRSM Initial Grade book (2027 & 2028) and listen to Fairground and In the Dark on the free recordings.",
-   "check": "Video sent to Claude for feedback; book in hand.",
+   "check": "Video watched back with the checklist; book in hand.",
    "exercises": [
     "ode_full",
     "minor_mood",
@@ -1337,7 +1338,7 @@
    "title": "Fairground: section 1 hands separately",
    "goal": "Learn the first section accurately.",
    "warmup": "Sight-read 1 card (set 3).",
-   "main": "RH bars 1-4 slowly with the printed fingering, then LH. Use app 'wait mode' with the piece entered from your book (you type or scan the notes; the app doesn't include the score).",
+   "main": "RH bars 1-4 slowly with the printed fingering, then LH. Play from your book: exam pieces are not inside the app. Use the app's timer, and the metronome in any exercise if you want a steady click.",
    "check": "Section 1 each hand, 2 clean runs at half speed.",
    "exercises": [],
    "criteria": {
@@ -1421,7 +1422,7 @@
    "title": "Week 9 review",
    "goal": "Fairground secure at a slow tempo, with dynamics.",
    "warmup": "All scales once.",
-   "main": "Play Fairground 3 times: 1) accuracy, 2) add dynamics, 3) record. Send the recording to Claude.",
+   "main": "Play Fairground 3 times: 1) accuracy, 2) add dynamics, 3) record it and listen back. Watch it back yourself, or show a teacher or a friend who plays.",
    "check": "Recording sent. Target: 90% correct at 2/3 of the book speed.",
    "exercises": [],
    "criteria": {
@@ -1543,7 +1544,7 @@
    "title": "Week 10 review",
    "goal": "Two exam pieces in progress.",
    "warmup": "Sight-read 2 cards (set 3).",
-   "main": "Play Fairground (current top speed) then In the Dark (slow) back-to-back, filmed with the camera to your side. Send to Claude.",
+   "main": "Play Fairground (current top speed) then In the Dark (slow) back-to-back, filmed with the camera to your side. Watch it back yourself, or show a teacher or a friend who plays.",
    "check": "Video sent.",
    "exercises": [
     "sr_level3"
@@ -1667,7 +1668,7 @@
    "title": "Week 11 review",
    "goal": "Both pieces near performance standard.",
    "warmup": "Scales.",
-   "main": "Play both pieces at your best speed, filmed, introducing each piece. Send to Claude.",
+   "main": "Play both pieces at your best speed, filmed, introducing each piece. Watch it back yourself, or show a teacher or a friend who plays.",
    "check": "Video sent; both pieces with no stops.",
    "exercises": [],
    "criteria": {
@@ -1767,12 +1768,11 @@
    "title": "Mock video exam",
    "goal": "Film it like the real Performance Grade.",
    "warmup": "Warm up 5 min as on exam day.",
-   "main": "Phone on a stand, side view showing hands and face. Say your name and each piece title, then play everything in one continuous take. Send to Claude for a mock mark using ABRSM's categories (pitch, time, tone, shape, performance).",
-   "check": "Video sent; mock mark received.",
+   "main": "Phone on a stand, side view showing hands and face. Say your name and each piece title, then play everything in one continuous take. Watch it back and give yourself a mark for each thing ABRSM listens for: right notes (pitch), steady beat (time), nice sound (tone), loud and soft (shape), and confidence (performance). Better still, ask a teacher to mark it.",
+   "check": "Video watched back; mock marks written down.",
    "exercises": [],
    "criteria": {
-    "type": "video_review",
-    "what": "Film 30-60 s, side view of hands and arms. Claude reviews posture."
+    "type": "mock_exam"
    },
    "minutes": {
     "warmup": 4,
@@ -1807,6 +1807,15 @@
    "bpm": 60,
    "time": "4/4",
    "pattern": "1 1 1 1 | 1 1 1 1 | 1 1 1 1 | 1 1 1 1",
+   "source": "original"
+  },
+  "middle_c_x4": {
+   "title": "Middle C, four steady beats",
+   "kind": "play_along",
+   "hand": "R",
+   "bpm": 60,
+   "time": "4/4",
+   "notes": "C4:1 C4:1 C4:1 C4:1",
    "source": "original"
   },
   "rhythm_q_h": {
@@ -1993,7 +2002,7 @@
    "bpm": 56,
    "notes": "C3+E3+G3:4 C3+F3+A3:4 B2+D3+G3:4 C3+E3+G3:4",
    "source": "original",
-   "note": "Close-position chords I, IV, V7-shape in C. Keep thumb light."
+   "note": "C, F and G chords with the hand staying in one place. Press all three keys at exactly the same moment. Keep the thumb light."
   },
   "au_clair": {
    "title": "Au clair de la lune (RH)",
