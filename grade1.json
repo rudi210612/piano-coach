@@ -1,0 +1,1389 @@
+{
+ "meta": {
+  "course_id": "grade1-part1-v1",
+  "version": "1.0",
+  "created": "2026-12-19",
+  "title": "Grade 1 lessons, part 1",
+  "flag": "Grade 1, part 2: exam pieces",
+  "learner": "Has finished the starter course or plays at about Initial Grade level; 20-25 min/day",
+  "target_exam": "ABRSM Grade 1 piano (Practical or Performance Grade)",
+  "note": "Scale list follows the app level outline (checked against the ABRSM 2025 & 2026 syllabus by an earlier review); confirm the exact list in the official ABRSM scales book before booking.",
+  "note_format": "PITCH:BEATS, C4 = middle C, '+' = notes together, R = rest, 's' suffix = staccato, 'l' prefix = left-hand note at or above middle C"
+ },
+ "weeks": [
+  {
+   "week": 1,
+   "theme": "Hands together, and what Grade 1 asks"
+  },
+  {
+   "week": 2,
+   "theme": "G major over two octaves, and quick notes"
+  },
+  {
+   "week": 3,
+   "theme": "Dotted rhythms and the first arpeggio"
+  },
+  {
+   "week": 4,
+   "theme": "F major and reading by distance"
+  },
+  {
+   "week": 5,
+   "theme": "Minor keys"
+  },
+  {
+   "week": 6,
+   "theme": "Touch: slurs, loud and soft"
+  },
+  {
+   "week": 7,
+   "theme": "Hands doing different jobs"
+  },
+  {
+   "week": 8,
+   "theme": "Minuet in G and checkpoint"
+  }
+ ],
+ "lessons": [
+  {
+   "id": "g1w01d1",
+   "week": 1,
+   "day": 1,
+   "title": "What Grade 1 asks for",
+   "goal": "Know what the Grade 1 exam contains and how these lessons get you there.",
+   "warmup": "Play any tune you enjoyed from the starter course, once, for fun.",
+   "main": "Grade 1 has two exam routes. The Practical exam is three pieces, scales and arpeggios, sight-reading and listening tests. The Performance Grade is four pieces on video, with no scales or tests. Either way you need: scales in new keys, hands that can do different jobs, and wider note reading. These 8 weeks teach exactly that. Read the full plan under Course, then answer the questions below.",
+   "check": "Answer the three questions.",
+   "exercises": [],
+   "criteria": {
+    "type": "self_check",
+    "questions": [
+     "Which route suits you: Practical exam or Performance Grade?",
+     "Which skill feels hardest right now: scales, reading, or hands together?",
+     "How many minutes can you practise each day?"
+    ]
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w01d2",
+   "week": 1,
+   "day": 2,
+   "title": "C major, hands together",
+   "goal": "Play the C major scale with both hands at once.",
+   "warmup": "C major scale, right hand then left hand, once each.",
+   "main": "Both hands play the same notes, one octave apart. The tricky part: the thumbs cross at different moments. Going up, the right thumb tucks under after E, but the left hand's finger 3 crosses over after G. Play just the first five notes together. Then the top four. Then join them, very slowly.",
+   "check": "C major hands together, 2 good runs at 50 beats a minute.",
+   "exercises": [
+    "g1_c_ht",
+    "scale_c_contrary"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 50
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w01d3",
+   "week": 1,
+   "day": 3,
+   "title": "Higher notes in the treble clef",
+   "goal": "Read treble notes from middle C up to high G.",
+   "warmup": "C major hands together, once, slowly.",
+   "main": "You know C D E F G. Now go higher. A is in the second space, B on the middle line, high C in the third space, D on the fourth line, E in the top space, F on the top line, and G sits on top of the stave. A quick trick: the spaces spell F A C E from the bottom. Do the note quiz, and say each name aloud.",
+   "check": "Note quiz: 20 cards, 85% correct.",
+   "exercises": [],
+   "criteria": {
+    "type": "note_flash",
+    "notes": "C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5",
+    "cards": 20,
+    "min_pct": 85,
+    "max_seconds": 4
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w01d4",
+   "week": 1,
+   "day": 4,
+   "title": "Twinkle: one hand at a time",
+   "goal": "Learn both parts of Twinkle, Twinkle separately.",
+   "warmup": "C major hands together, twice.",
+   "main": "Learn Twinkle, Twinkle one hand at a time. Tap 'Right' at the top and play the tune, then tap 'Left' and play the left-hand part. Say the note names aloud the first time. The left hand has long notes: hold each one until the next.",
+   "check": "Each hand alone, 2 good runs.",
+   "exercises": [
+    "g1_twinkle"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w01d5",
+   "week": 1,
+   "day": 5,
+   "title": "Twinkle: hands together",
+   "goal": "Play tune and left-hand part together.",
+   "warmup": "Each hand of Twinkle once.",
+   "main": "Tap 'Both' and play Twinkle, Twinkle hands together, very slowly. If a bar goes wrong, play just that bar three times, then carry on. Notice where the left hand changes note: that is where to look ahead.",
+   "check": "Hands together, 2 good runs at 85% or better.",
+   "exercises": [
+    "g1_twinkle"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w01d6",
+   "week": 1,
+   "day": 6,
+   "title": "Week 1 review",
+   "goal": "Keep going without stopping, and read something new.",
+   "warmup": "C major hands together and contrary motion (thumbs start on middle C and move apart).",
+   "main": "Play Twinkle hands together twice without stopping, even if you slip. Then sight-read four new tunes. Before each one: find your hand position, tap the rhythm once, then play slowly and keep going.",
+   "check": "4 sight-reading tunes, average 80%.",
+   "exercises": [
+    "g1_twinkle",
+    "sr_level3"
+   ],
+   "criteria": {
+    "type": "sight_read",
+    "cards": 4,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w02d1",
+   "week": 2,
+   "day": 1,
+   "title": "G major, right hand, two octaves",
+   "goal": "Play a two-octave scale with the right hand.",
+   "warmup": "C major hands together.",
+   "main": "Two octaves means the thumb tucks under more than once. Right hand fingers going up: 1 2 3, 1 2 3 4, 1 2 3, 1 2 3 4 5. Every F is F sharp. Practise the first octave, then the second, then join them. Keep the elbow quiet when the thumb tucks under.",
+   "check": "Right hand, 2 good runs at 54 beats a minute.",
+   "exercises": [
+    "g1_g_2oct"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 54
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w02d2",
+   "week": 2,
+   "day": 2,
+   "title": "G major, left hand, two octaves",
+   "goal": "Play the same scale with the left hand.",
+   "warmup": "G major right hand, once.",
+   "main": "Tap 'Left' at the top of the scale screen. Left hand fingers going up: 5 4 3 2 1, 3 2 1, 4 3 2 1, 3 2 1. Finger 3 crosses over first, then finger 4. Say 'three' and 'four' aloud at the crossings.",
+   "check": "Left hand, 2 good runs at 54 beats a minute.",
+   "exercises": [
+    "g1_g_2oct"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 54
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w02d3",
+   "week": 2,
+   "day": 3,
+   "title": "Lower notes in the bass clef",
+   "goal": "Read bass notes from low G up to middle C.",
+   "warmup": "G major, each hand once.",
+   "main": "In the bass clef the lines from the bottom are G B D F A, and the spaces are A C E G. Middle C sits on a short line just above the stave. Do the note quiz and say each name aloud.",
+   "check": "Note quiz: 20 bass cards, 85% correct.",
+   "exercises": [],
+   "criteria": {
+    "type": "note_flash",
+    "notes": "G2 A2 B2 C3 D3 E3 F3 G3 A3 B3 C4",
+    "cards": 20,
+    "min_pct": 85,
+    "max_seconds": 4
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w02d4",
+   "week": 2,
+   "day": 4,
+   "title": "Frère Jacques: one hand at a time",
+   "goal": "Learn a tune with quick eighth notes.",
+   "warmup": "Clap and count: 1 and 2 and 3 and 4 and.",
+   "main": "Learn Frère Jacques one hand at a time. Tap 'Right' at the top and play the tune, then tap 'Left' and play the left-hand part. Say the note names aloud the first time. Bars 5 and 6 have pairs of quick notes: two notes fit in one beat.",
+   "check": "Each hand alone, 2 good runs.",
+   "exercises": [
+    "g1_jacques"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w02d5",
+   "week": 2,
+   "day": 5,
+   "title": "Frère Jacques: hands together",
+   "goal": "Join the hands and keep the quick notes even.",
+   "warmup": "Each hand once.",
+   "main": "Tap 'Both' and play Frère Jacques hands together, very slowly. If a bar goes wrong, play just that bar three times, then carry on. In the last two bars the left hand plays alone for one beat: let the right hand rest on its key.",
+   "check": "Hands together, 2 good runs at 85% or better.",
+   "exercises": [
+    "g1_jacques"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 66
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w02d6",
+   "week": 2,
+   "day": 6,
+   "title": "Week 2 review",
+   "goal": "Tap a harder rhythm and keep both scales fresh.",
+   "warmup": "G major, each hand, then C major hands together.",
+   "main": "Tap the rhythm exercise: it mixes quick pairs, a dotted note and a rest. Tap 'Hear it' first and count aloud. Then play Twinkle and Frère Jacques back to back with no stop between them.",
+   "check": "Rhythm at 85% on time, 2 good runs.",
+   "exercises": [
+    "g1_rhythm_mix",
+    "g1_jacques"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w03d1",
+   "week": 3,
+   "day": 1,
+   "title": "Dotted rhythms",
+   "goal": "Play long-short rhythms with confidence.",
+   "warmup": "Tap a steady beat on your knees and count 1 and 2 and.",
+   "main": "A dotted quarter note lasts one and a half beats. The quick eighth note after it finishes the second beat. Count '1 (2) and' for the pair. Tap the dotted exercise, then the mixed one.",
+   "check": "Both rhythms at 85% on time.",
+   "exercises": [
+    "rhythm_dotted",
+    "g1_rhythm_mix"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w03d2",
+   "week": 3,
+   "day": 2,
+   "title": "Two beats in a bar",
+   "goal": "Count and tap in 2/4 time.",
+   "warmup": "Dotted rhythm exercise, once.",
+   "main": "2/4 means two beats in every bar, like a march: LEFT right, LEFT right. The first beat is a little stronger. Tap the exercise and nod your head on beat 1 of every bar.",
+   "check": "2/4 rhythm at 85% on time, 2 good runs.",
+   "exercises": [
+    "g1_rhythm_24"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w03d3",
+   "week": 3,
+   "day": 3,
+   "title": "The G major arpeggio",
+   "goal": "Play G, B, D, G smoothly with each hand.",
+   "warmup": "G major scale, each hand.",
+   "main": "An arpeggio uses only the notes of the chord: G, B, D and the next G. Right hand fingers 1 2 3 5. Left hand 5 4 2 1. Let the hand open gently and move the wrist sideways a little. Do not stretch or lock the fingers.",
+   "check": "Each hand, 2 good runs.",
+   "exercises": [
+    "g1_arp_g"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 52
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w03d4",
+   "week": 3,
+   "day": 4,
+   "title": "London Bridge: one hand at a time",
+   "goal": "Use the dotted rhythm in a real tune.",
+   "warmup": "G major arpeggio, each hand.",
+   "main": "Learn London Bridge one hand at a time. Tap 'Right' at the top and play the tune, then tap 'Left' and play the left-hand part. Say the note names aloud the first time. The right hand starts with finger 5 on the D above. Bars 1 and 5 begin long-short.",
+   "check": "Each hand alone, 2 good runs.",
+   "exercises": [
+    "g1_london"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w03d5",
+   "week": 3,
+   "day": 5,
+   "title": "London Bridge: hands together",
+   "goal": "Play it together with a steady beat.",
+   "warmup": "Each hand once.",
+   "main": "Tap 'Both' and play London Bridge hands together, very slowly. If a bar goes wrong, play just that bar three times, then carry on. Turn the clicks on for your second try.",
+   "check": "Hands together, 2 good runs at 85% or better.",
+   "exercises": [
+    "g1_london"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 66
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w03d6",
+   "week": 3,
+   "day": 6,
+   "title": "Week 3 review: look at your hands",
+   "goal": "Check your posture and hand shape while playing scales.",
+   "warmup": "Shoulder rolls, then shake out your hands.",
+   "main": "Film yourself from the side playing G major, each hand, two octaves. Then play London Bridge. Watch the video: is the wrist level? Do the fingers stay curved? Does the elbow stay quiet when the thumb tucks under?",
+   "check": "Tick the boxes after watching.",
+   "exercises": [
+    "g1_g_2oct",
+    "g1_london"
+   ],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s from the side and watch it back."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w04d1",
+   "week": 4,
+   "day": 1,
+   "title": "F major, right hand, two octaves",
+   "goal": "Play a scale with a flat.",
+   "warmup": "G major right hand.",
+   "main": "F major has one flat: B flat, the black key just left of B. The right hand fingering is different here: 1 2 3 4, 1 2 3, 1 2 3 4, 1 2 3 4. Finger 4 plays B flat, then the thumb tucks under to C. Practise 'A, B flat, C' (3, 4, 1) ten times slowly first.",
+   "check": "Right hand, 2 good runs at 54 beats a minute.",
+   "exercises": [
+    "g1_f_2oct"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 54
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w04d2",
+   "week": 4,
+   "day": 2,
+   "title": "F major, left hand, two octaves",
+   "goal": "Play F major with the left hand.",
+   "warmup": "F major right hand.",
+   "main": "Tap 'Left'. The left hand uses the usual fingering: 5 4 3 2 1, 3 2 1, 4 3 2 1, 3 2 1. B flat is played by finger 2 in the first octave. Keep the hand slightly forward so the black key is easy to reach.",
+   "check": "Left hand, 2 good runs at 54 beats a minute.",
+   "exercises": [
+    "g1_f_2oct"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 54
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w04d3",
+   "week": 4,
+   "day": 3,
+   "title": "Reading by distance",
+   "goal": "Read faster by seeing how far apart notes are.",
+   "warmup": "Note quiz, 10 cards, any clef.",
+   "main": "Good readers do not name every note. They see the shape: step, skip, or jump. A 2nd is line to next space. A 3rd is line to line. A 4th is line to space with one line between. A 5th is line to line with one line between. Do the interval quiz.",
+   "check": "Interval quiz: 20 cards, 85% correct.",
+   "exercises": [],
+   "criteria": {
+    "type": "interval_flash",
+    "intervals": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "cards": 20,
+    "min_pct": 85
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w04d4",
+   "week": 4,
+   "day": 4,
+   "title": "When the Saints in F: one hand at a time",
+   "goal": "Play a tune you know in a new key.",
+   "warmup": "F major, each hand.",
+   "main": "Learn When the Saints one hand at a time. Tap 'Right' at the top and play the tune, then tap 'Left' and play the left-hand part. Say the note names aloud the first time. Every B is B flat. Bars 1, 3 and 5 start with a silent beat: count it.",
+   "check": "Each hand alone, 2 good runs.",
+   "exercises": [
+    "g1_saints_f"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w04d5",
+   "week": 4,
+   "day": 5,
+   "title": "When the Saints in F: hands together",
+   "goal": "Join the hands and count the rests.",
+   "warmup": "Each hand once.",
+   "main": "Tap 'Both' and play When the Saints hands together, very slowly. If a bar goes wrong, play just that bar three times, then carry on. The left hand only plays under the long notes.",
+   "check": "Hands together, 2 good runs at 85% or better.",
+   "exercises": [
+    "g1_saints_f"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 72
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w04d6",
+   "week": 4,
+   "day": 6,
+   "title": "Week 4 review: new sight-reading",
+   "goal": "Sight-read in G, F and A minor positions.",
+   "warmup": "C, G and F major scales, right hand.",
+   "main": "Sight-reading at Grade 1 uses new hand positions and dotted rhythms. Use the routine every time: 1) which position, and are there sharps or flats? 2) how many beats in a bar? 3) tap the rhythm once, 4) play slowly and do not stop.",
+   "check": "4 sight-reading tunes, average 80%.",
+   "exercises": [
+    "sr_level4"
+   ],
+   "criteria": {
+    "type": "sight_read",
+    "cards": 4,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w05d1",
+   "week": 5,
+   "day": 1,
+   "title": "A minor: natural and harmonic",
+   "goal": "Play two kinds of A minor scale.",
+   "warmup": "C major hands together.",
+   "main": "A minor uses the same notes as C major but starts on A, so it sounds darker. That is the natural minor. In the harmonic minor, G becomes G sharp, which pulls strongly back to A. Play the natural minor with each hand, then the harmonic minor. Listen for the difference.",
+   "check": "Harmonic minor, each hand, 2 good runs.",
+   "exercises": [
+    "g1_am",
+    "g1_am_h"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 54
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w05d2",
+   "week": 5,
+   "day": 2,
+   "title": "D minor and the A minor arpeggio",
+   "goal": "Add D harmonic minor and a minor arpeggio.",
+   "warmup": "A harmonic minor, each hand.",
+   "main": "D harmonic minor has B flat and C sharp. Find both black keys before you start. Then learn the A minor arpeggio: A, C, E, A, with the same fingers as the G major arpeggio.",
+   "check": "Scale and arpeggio, each hand, 2 good runs.",
+   "exercises": [
+    "g1_dm_h",
+    "g1_arp_am"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2,
+    "min_bpm": 52
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w05d3",
+   "week": 5,
+   "day": 3,
+   "title": "Major or minor by ear",
+   "goal": "Hear the difference between major and minor.",
+   "warmup": "Play C major then A minor, right hand. Which sounds brighter?",
+   "main": "Examiners ask you to listen, not only play. Major chords sound bright. Minor chords sound darker. Do the listening quiz. If unsure, hum the middle note of the chord: in minor it is lower.",
+   "check": "Listening quiz: 10 questions, 80% correct.",
+   "exercises": [],
+   "criteria": {
+    "type": "ear_quiz",
+    "quiz": "major_minor",
+    "questions": 10,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w05d4",
+   "week": 5,
+   "day": 4,
+   "title": "Night Walk: one hand at a time",
+   "goal": "Learn a piece in a minor key.",
+   "warmup": "A harmonic minor, each hand.",
+   "main": "Learn Night Walk one hand at a time. Tap 'Right' at the top and play the tune, then tap 'Left' and play the left-hand part. Say the note names aloud the first time. Bar 7 has a G sharp. The left hand jumps between A and E: find them without looking down for long.",
+   "check": "Each hand alone, 2 good runs.",
+   "exercises": [
+    "g1_night"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w05d5",
+   "week": 5,
+   "day": 5,
+   "title": "Night Walk: hands together",
+   "goal": "Play it together and make it sound mysterious.",
+   "warmup": "Each hand once.",
+   "main": "Tap 'Both' and play Night Walk hands together, very slowly. If a bar goes wrong, play just that bar three times, then carry on. On your last try, play it quietly, as if walking at night.",
+   "check": "Hands together, 2 good runs at 85% or better.",
+   "exercises": [
+    "g1_night"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w05d6",
+   "week": 5,
+   "day": 6,
+   "title": "Scales check",
+   "goal": "See how secure your Grade 1 scales are.",
+   "warmup": "Shake out your hands. Play C major hands together once, slowly.",
+   "main": "Play each scale below once, at your steadiest speed. Do not rush: even notes matter more than speed. Your best score for each is saved.",
+   "check": "Average of 80% or better across the scales.",
+   "exercises": [
+    "g1_c_ht",
+    "g1_g_2oct",
+    "g1_f_2oct",
+    "g1_am_h"
+   ],
+   "criteria": {
+    "type": "progress_check",
+    "min_avg_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w06d1",
+   "week": 6,
+   "day": 1,
+   "title": "Slurs: drop and lift",
+   "goal": "Join two notes, then lift.",
+   "warmup": "Five-finger walk in C, each hand.",
+   "main": "A slur is a curved line over notes. It means join them smoothly. For a two-note slur: drop the wrist into the first note, roll to the second, and lift off lightly, like saying 'hap-py'. The second note is softer and shorter.",
+   "check": "Play it twice, then tick the boxes.",
+   "exercises": [
+    "g1_slur2"
+   ],
+   "criteria": {
+    "type": "articulation",
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w06d2",
+   "week": 6,
+   "day": 2,
+   "title": "Getting louder and softer",
+   "goal": "Control loud, soft and the in-between.",
+   "warmup": "Two-note slurs, once.",
+   "main": "mf (mezzo forte) means medium loud. mp (mezzo piano) means medium soft. A crescendo gets gradually louder; a diminuendo gets gradually softer. Play the five-finger walk softly and record it, then loudly and record it. Then try growing louder going up and softer coming down.",
+   "check": "Clear difference between soft and loud.",
+   "exercises": [
+    "rh_c_5finger"
+   ],
+   "criteria": {
+    "type": "dynamics",
+    "min_db_difference": 6,
+    "clean_runs": 1
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w06d3",
+   "week": 6,
+   "day": 3,
+   "title": "Dotted notes in 3/4",
+   "goal": "Tap dotted rhythms in waltz time.",
+   "warmup": "Count 1 2 3 aloud and clap on 1.",
+   "main": "In 3/4 there are three beats in a bar. Tap the exercise. The dotted quarter note takes one and a half beats, and a dotted half note fills the whole bar.",
+   "check": "3/4 rhythm at 85% on time, 2 good runs.",
+   "exercises": [
+    "g1_rhythm_34d"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w06d4",
+   "week": 6,
+   "day": 4,
+   "title": "Lakeside Waltz: one hand at a time",
+   "goal": "Learn a waltz in G major.",
+   "warmup": "G major scale and arpeggio, each hand.",
+   "main": "Learn Lakeside Waltz one hand at a time. Tap 'Right' at the top and play the tune, then tap 'Left' and play the left-hand part. Say the note names aloud the first time. Bar 3 has an F sharp. The left hand holds one note for the whole bar.",
+   "check": "Each hand alone, 2 good runs.",
+   "exercises": [
+    "g1_waltz"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w06d5",
+   "week": 6,
+   "day": 5,
+   "title": "Lakeside Waltz: together, with shape",
+   "goal": "Play it together and add loud and soft.",
+   "warmup": "Each hand once.",
+   "main": "Tap 'Both' and play Lakeside Waltz hands together, very slowly. If a bar goes wrong, play just that bar three times, then carry on. Then add shape: bars 1 to 4 medium soft, grow louder through bars 5 and 6, and get softer to the end.",
+   "check": "Hands together, 2 good runs at 85% or better.",
+   "exercises": [
+    "g1_waltz"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 72
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w06d6",
+   "week": 6,
+   "day": 6,
+   "title": "Week 6 review: watch and listen",
+   "goal": "Check your touch and your sound.",
+   "warmup": "Slurs exercise, once.",
+   "main": "Film yourself playing Lakeside Waltz and Night Walk. Watch it back with the sound on. Can you hear the loud and soft? Do the wrists stay loose in the slurs?",
+   "check": "Tick the boxes after watching.",
+   "exercises": [
+    "g1_waltz",
+    "g1_night"
+   ],
+   "criteria": {
+    "type": "video_review",
+    "what": "Film 30-60 s from the side and watch it back."
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w07d1",
+   "week": 7,
+   "day": 1,
+   "title": "The left hand walks",
+   "goal": "Hold a long right-hand note while the left hand moves.",
+   "warmup": "D harmonic minor, each hand.",
+   "main": "So far the left hand held long notes. Now they swap. In bars 1 to 4 of The Old Castle the right hand holds one note for four beats while the left hand walks. Tap 'Left' and learn the walking part first. Then tap 'Both': keep the right-hand key held down.",
+   "check": "Each hand alone, 2 good runs.",
+   "exercises": [
+    "g1_castle"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w07d2",
+   "week": 7,
+   "day": 2,
+   "title": "The Old Castle: hands together",
+   "goal": "Play the whole piece with both hands.",
+   "warmup": "Left hand of bars 1 to 4, twice.",
+   "main": "Tap 'Both' and play The Old Castle hands together, very slowly. If a bar goes wrong, play just that bar three times, then carry on. Bar 4 has a C sharp in the left hand and bar 7 has one in the right hand.",
+   "check": "Hands together, 2 good runs at 85% or better.",
+   "exercises": [
+    "g1_castle"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 56
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w07d3",
+   "week": 7,
+   "day": 3,
+   "title": "Both clefs at speed",
+   "goal": "Name any note in either clef quickly.",
+   "warmup": "Play and name every C on the keyboard, then every G.",
+   "main": "The quiz now mixes treble and bass notes. Look at the clef first, then the note. Aim to answer quickly, but right matters more than fast.",
+   "check": "Note quiz: 20 cards, 85% correct.",
+   "exercises": [],
+   "criteria": {
+    "type": "note_flash",
+    "notes": "C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5 G2 A2 B2 C3 D3 E3 F3 G3 A3 B3 C4",
+    "cards": 20,
+    "min_pct": 85,
+    "max_seconds": 4
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w07d4",
+   "week": 7,
+   "day": 4,
+   "title": "Sight-reading routine",
+   "goal": "Read new music calmly, the way the exam asks.",
+   "warmup": "Scale of your choice, each hand.",
+   "main": "In the exam you get half a minute to look before you play. Use it: 1) sharps or flats? 2) beats in a bar? 3) first note and finger, 4) tap the rhythm, 5) spot the highest and lowest note. Then play slowly and keep going whatever happens.",
+   "check": "4 sight-reading tunes, average 80%.",
+   "exercises": [
+    "sr_level4"
+   ],
+   "criteria": {
+    "type": "sight_read",
+    "cards": 4,
+    "min_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w07d5",
+   "week": 7,
+   "day": 5,
+   "title": "Listening and clapping back",
+   "goal": "Remember a rhythm and clap it back.",
+   "warmup": "Clap a steady beat while counting to 8.",
+   "main": "Examiners clap or play a short rhythm and ask you to copy it. Open the rhythm exercise, tap 'Hear it', look away from the screen, then tap it back from memory. Also try: play any piece and tap your foot on beat 1 of every bar.",
+   "check": "2/4 rhythm at 85% on time, 2 good runs.",
+   "exercises": [
+    "g1_rhythm_24",
+    "g1_rhythm_34d"
+   ],
+   "criteria": {
+    "type": "rhythm",
+    "min_timing_accuracy_pct": 85,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w07d6",
+   "week": 7,
+   "day": 6,
+   "title": "Week 7 review: keep going",
+   "goal": "Play three pieces in a row without stopping.",
+   "warmup": "C major hands together, then one scale of your choice.",
+   "main": "Choose three pieces from these lessons. Play them one after another. If you slip, keep the beat going and carry on: do not go back. Tap 'I stopped' honestly each time you stop.",
+   "check": "Run-through finished; aim for no stops.",
+   "exercises": [
+    "g1_night",
+    "g1_waltz",
+    "g1_castle"
+   ],
+   "criteria": {
+    "type": "no_stop",
+    "max_stops": 0
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w08d1",
+   "week": 8,
+   "day": 1,
+   "title": "Minuet in G: right hand",
+   "goal": "Learn the tune of a famous dance.",
+   "warmup": "G major scale and arpeggio, right hand.",
+   "main": "This minuet is about 300 years old. Tap 'Right' and learn the tune in two halves: bars 1 to 4, then bars 5 to 8. The hand has to move, so follow the red keys and the note names. The quick notes come in pairs: keep them even.",
+   "check": "Right hand, 2 good runs.",
+   "exercises": [
+    "g1_minuet"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w08d2",
+   "week": 8,
+   "day": 2,
+   "title": "Minuet in G: left hand and first half",
+   "goal": "Add the left hand to bars 1 to 4.",
+   "warmup": "Right hand of the minuet, once.",
+   "main": "Tap 'Left' and learn the left-hand part: mostly one long note in each bar. Then tap 'Both' and play bars 1 to 4 only, very slowly. Use Restart to go back to the beginning.",
+   "check": "Left hand alone, 2 good runs.",
+   "exercises": [
+    "g1_minuet"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 90,
+    "clean_runs": 2
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w08d3",
+   "week": 8,
+   "day": 3,
+   "title": "Minuet in G: all together",
+   "goal": "Play all 8 bars with both hands.",
+   "warmup": "Bars 1 to 4 hands together.",
+   "main": "Tap 'Both' and play the Minuet in G hands together, very slowly. If a bar goes wrong, play just that bar three times, then carry on. Bar 7 is the hardest: the left hand moves on every beat. Practise it alone five times.",
+   "check": "Hands together, 2 good runs at 85% or better.",
+   "exercises": [
+    "g1_minuet"
+   ],
+   "criteria": {
+    "type": "accuracy",
+    "min_note_accuracy_pct": 85,
+    "clean_runs": 2,
+    "min_bpm": 60
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w08d4",
+   "week": 8,
+   "day": 4,
+   "title": "Technique checkpoint",
+   "goal": "Measure every scale and arpeggio you have learned.",
+   "warmup": "Shake out your hands and sit tall.",
+   "main": "Play each item below once at a steady speed. Your best scores are saved for your weekly report. Anything under 80% goes on next week's warm-up list.",
+   "check": "Average of 80% or better.",
+   "exercises": [
+    "g1_c_ht",
+    "g1_g_2oct",
+    "g1_f_2oct",
+    "g1_am_h",
+    "g1_dm_h",
+    "g1_arp_g",
+    "g1_arp_am"
+   ],
+   "criteria": {
+    "type": "progress_check",
+    "min_avg_pct": 80
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w08d5",
+   "week": 8,
+   "day": 5,
+   "title": "Mini recital",
+   "goal": "Perform three pieces in one go.",
+   "warmup": "One scale, then two deep breaths.",
+   "main": "Pick your three best pieces. Decide the order: start with the one you feel safest with. Start the timer, say each title aloud, and play all three without stopping. If you can, film it and watch it back.",
+   "check": "Run-through finished and timed.",
+   "exercises": [
+    "g1_minuet",
+    "g1_castle",
+    "g1_waltz"
+   ],
+   "criteria": {
+    "type": "run_through",
+    "max_minutes": 5
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  },
+  {
+   "id": "g1w08d6",
+   "week": 8,
+   "day": 6,
+   "title": "What comes next",
+   "goal": "Choose your exam pieces and plan the next part.",
+   "warmup": "Play your favourite piece from these lessons.",
+   "main": "You have finished part 1 of Grade 1: the technique and reading. Part 2 is the exam pieces, which come from the ABRSM Grade 1 piano book (the app cannot include them). Get the book, listen to the recordings, and pick one piece from each list. Open the Grade 1 plan in the Course tab to see the weeks ahead.",
+   "check": "Answer the three questions.",
+   "exercises": [],
+   "criteria": {
+    "type": "self_check",
+    "questions": [
+     "Which three or four pieces from the ABRSM book will you learn?",
+     "Which scale still needs the most work?",
+     "When would you like to take the exam?"
+    ]
+   },
+   "minutes": {
+    "warmup": 4,
+    "main": 14,
+    "check": 4
+   }
+  }
+ ],
+ "exercises": {
+  "g1_c_ht": {
+   "title": "C major scale, hands together, 1 octave",
+   "kind": "scale",
+   "hand": "B",
+   "bpm": 50,
+   "notes": "C4+C3 D4+D3 E4+E3 F4+F3 G4+G3 A4+A3 B4+B3 C5+lC4 and back",
+   "fingering": "RH 1 2 3 1 2 3 4 5 / LH 5 4 3 2 1 3 2 1",
+   "note": "Both hands play the same letter names. The thumbs do not cross at the same moment, so go slowly.",
+   "source": "original"
+  },
+  "g1_g_2oct": {
+   "title": "G major scale, each hand, 2 octaves",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "G3 A3 B3 C4 D4 E4 F#4 G4 A4 B4 C5 D5 E5 F#5 G5 and back",
+   "fingering": "RH 1 2 3 1 2 3 4 1 2 3 1 2 3 4 5 / LH 5 4 3 2 1 3 2 1 4 3 2 1 3 2 1",
+   "note": "G major has one sharp: every F is F sharp (the black key just right of F).",
+   "source": "original"
+  },
+  "g1_f_2oct": {
+   "title": "F major scale, each hand, 2 octaves",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "F3 G3 A3 Bb3 C4 D4 E4 F4 G4 A4 Bb4 C5 D5 E5 F5 and back",
+   "fingering": "RH 1 2 3 4 1 2 3 1 2 3 4 1 2 3 4 / LH 5 4 3 2 1 3 2 1 4 3 2 1 3 2 1",
+   "note": "F major has one flat: every B is B flat (the black key just left of B). Right hand: finger 4 plays B flat.",
+   "source": "original"
+  },
+  "g1_am": {
+   "title": "A natural minor scale, each hand, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "A3 B3 C4 D4 E4 F4 G4 A4 and back",
+   "fingering": "RH 1 2 3 1 2 3 4 5 / LH 5 4 3 2 1 3 2 1",
+   "note": "All white keys, starting on A.",
+   "source": "original"
+  },
+  "g1_am_h": {
+   "title": "A harmonic minor scale, each hand, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "A3 B3 C4 D4 E4 F4 G#4 A4 and back",
+   "fingering": "RH 1 2 3 1 2 3 4 5 / LH 5 4 3 2 1 3 2 1",
+   "note": "Like A natural minor, but G becomes G sharp. Listen for the bigger step from F to G sharp.",
+   "source": "original"
+  },
+  "g1_dm_h": {
+   "title": "D harmonic minor scale, each hand, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 54,
+   "notes": "D4 E4 F4 G4 A4 Bb4 C#5 D5 and back",
+   "fingering": "RH 1 2 3 1 2 3 4 5 / LH 5 4 3 2 1 3 2 1",
+   "note": "B is flat and C is sharp.",
+   "source": "original"
+  },
+  "g1_arp_g": {
+   "title": "G major arpeggio, each hand, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 52,
+   "notes": "G3 B3 D4 G4 D4 B3 G3",
+   "fingering": "RH 1 2 3 5 3 2 1 / LH 5 4 2 1 2 4 5",
+   "note": "An arpeggio is a chord played one note at a time. Open the hand; do not stretch stiffly.",
+   "source": "original"
+  },
+  "g1_arp_am": {
+   "title": "A minor arpeggio, each hand, 1 octave",
+   "kind": "scale",
+   "hand": "R",
+   "bpm": 52,
+   "notes": "A3 C4 E4 A4 E4 C4 A3",
+   "fingering": "RH 1 2 3 5 3 2 1 / LH 5 4 2 1 2 4 5",
+   "source": "original"
+  },
+  "g1_slur2": {
+   "title": "Two-note slurs: drop and lift",
+   "kind": "play_along",
+   "hand": "R",
+   "bpm": 60,
+   "notes": "C4:1 D4:1s E4:1 F4:1s G4:1 F4:1s E4:1 D4:1s C4:4",
+   "note": "Play in pairs. Drop into the first note, join it to the second, then lift off lightly. The dot marks the light, short note.",
+   "source": "original"
+  },
+  "g1_rhythm_24": {
+   "title": "Rhythm: 2/4 time",
+   "kind": "rhythm_tap",
+   "bpm": 66,
+   "time": "2/4",
+   "pattern": "1 1 | 0.5 0.5 1 | 1 0.5 0.5 | 2 | 0.5 0.5 0.5 0.5 | 1 1 | 0.5 0.5 1 | 2",
+   "source": "original"
+  },
+  "g1_rhythm_mix": {
+   "title": "Rhythm: eighths, dots and rests",
+   "kind": "rhythm_tap",
+   "bpm": 66,
+   "time": "4/4",
+   "pattern": "0.5 0.5 1 1.5 0.5 | 1 R1 0.5 0.5 1 | 1.5 0.5 0.5 0.5 1 | 4",
+   "source": "original"
+  },
+  "g1_rhythm_34d": {
+   "title": "Rhythm: dotted notes in 3/4",
+   "kind": "rhythm_tap",
+   "bpm": 72,
+   "time": "3/4",
+   "pattern": "1.5 0.5 1 | 2 1 | 1 0.5 0.5 1 | 3 | 1.5 0.5 1 | 1 1 1 | 2 1 | 3",
+   "source": "original"
+  },
+  "sr_level4": {
+   "title": "Sight-reading card set 4",
+   "kind": "sight_read",
+   "rules": "4 bars; 4/4, 3/4 or 2/4; G, F or A minor position; one hand; dotted rhythms",
+   "source": "original"
+  },
+  "g1_twinkle": {
+   "title": "Twinkle, Twinkle with a left-hand part",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 80,
+   "time": "4/4",
+   "source": "traditional (public domain), arranged for this course",
+   "notes": "C4+C3:1 C4:1 G4:1 G4:1 A4+F3:1 A4:1 G4+C3:2 F4+F3:1 F4:1 E4+C3:1 E4:1 D4+G3:1 D4:1 C4+C3:2 G4+C3:1 G4:1 F4+F3:1 F4:1 E4+C3:1 E4:1 D4+G3:2 G4+C3:1 G4:1 F4+F3:1 F4:1 E4+C3:1 E4:1 D4+G3:2 C4+C3:1 C4:1 G4:1 G4:1 A4+F3:1 A4:1 G4+C3:2 F4+F3:1 F4:1 E4+C3:1 E4:1 D4+G3:1 D4:1 C4+C3:2",
+   "note": "The left hand plays long notes while the right hand plays the tune. Hold each left-hand note until the next one."
+  },
+  "g1_jacques": {
+   "title": "Frère Jacques with a left-hand part",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 84,
+   "time": "4/4",
+   "source": "traditional (public domain), arranged for this course",
+   "notes": "C4+C3:1 D4:1 E4:1 C4:1 C4+C3:1 D4:1 E4:1 C4:1 E4+C3:1 F4:1 G4:2 E4+C3:1 F4:1 G4:2 G4+C3:0.5 A4:0.5 G4:0.5 F4:0.5 E4+G3:1 C4:1 G4+C3:0.5 A4:0.5 G4:0.5 F4:0.5 E4+G3:1 C4:1 C4+C3:1 G3:1 C4+C3:2 C4+C3:1 G3:1 C4+C3:2",
+   "note": "Watch for the quick pairs (eighth notes) in bars 5 and 6. In the last two bars the left hand answers with the low G."
+  },
+  "g1_london": {
+   "title": "London Bridge in G major",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 88,
+   "time": "4/4",
+   "source": "traditional (public domain), arranged for this course",
+   "notes": "D5+G3:1.5 E5:0.5 D5:1 C5:1 B4+G3:1 C5:1 D5:2 A4+D3:1 B4:1 C5:2 B4+G3:1 C5:1 D5:2 D5+G3:1.5 E5:0.5 D5:1 C5:1 B4+G3:1 C5:1 D5:2 A4+D3:2 D5:2 B4+G3:2 G4:2",
+   "note": "Right hand: finger 5 starts on the D above. The first note of bars 1 and 5 is dotted: long, then a quick note."
+  },
+  "g1_saints_f": {
+   "title": "When the Saints in F major",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 88,
+   "time": "4/4",
+   "source": "traditional (public domain), arranged for this course",
+   "notes": "R:1 F4:1 A4:1 Bb4:1 C5+F3:4 R:1 F4:1 A4:1 Bb4:1 C5+F3:4 R:1 F4:1 A4:1 Bb4:1 C5+F3:2 A4:2 F4+F3:2 A4:2 G4+C3:4",
+   "note": "F major: B is flat. Count the silent first beat of bars 1, 3 and 5. The piece stops on G, as if asking a question."
+  },
+  "g1_night": {
+   "title": "Night Walk (original, A minor)",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 76,
+   "time": "4/4",
+   "notes": "A4+A3:1 B4:1 C5:1 B4:1 A4+A3:2 E4+E3:2 A4+A3:1 B4:1 C5:1 D5:1 E5+E3:4 E5+A3:1 D5:1 C5:1 B4:1 C5+A3:2 A4+F3:2 B4+E3:1 A4:1 G#4:1 B4:1 A4+A3:4",
+   "note": "A minor sounds darker than C major. Look out for G sharp in bar 7.",
+   "source": "original"
+  },
+  "g1_waltz": {
+   "title": "Lakeside Waltz (original, G major)",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 96,
+   "time": "3/4",
+   "notes": "B4+G3:2 C5:1 D5+G3:2 B4:1 A4+D3:2 F#4:1 G4+G3:3 B4+G3:2 C5:1 D5+C3:2 E5:1 D5+D3:1 C5:1 A4:1 G4+G3:3",
+   "note": "Three beats in a bar: feel ONE two three. The left hand holds one note for the whole bar.",
+   "source": "original"
+  },
+  "g1_castle": {
+   "title": "The Old Castle (original, D minor)",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 72,
+   "time": "4/4",
+   "notes": "A4+D3:1 F3:1 A3:1 F3:1 G4+C3:1 E3:1 G3:1 E3:1 F4+Bb2:1 D3:1 F3:1 D3:1 E4+A2:1 C#3:1 E3:2 D4+D3:1 E4:1 F4:1 G4:1 A4+F3:2 G4:1 F4:1 E4+A2:1 F4:1 E4:1 C#4:1 D4+D3:4",
+   "note": "In bars 1 to 4 the right hand holds one long note while the left hand walks. In bars 5 to 8 they swap jobs.",
+   "source": "original"
+  },
+  "g1_minuet": {
+   "title": "Minuet in G, first 8 bars (Petzold, simplified left hand)",
+   "kind": "song",
+   "hand": "B",
+   "bpm": 84,
+   "time": "3/4",
+   "source": "Christian Petzold, from the Anna Magdalena notebook (public domain), left hand simplified",
+   "notes": "D5+G3:1 G4:0.5 A4:0.5 B4:0.5 C5:0.5 D5+B3:1 G4:1 G4:1 E5+lC4:1 C5:0.5 D5:0.5 E5:0.5 F#5:0.5 G5+B3:1 G4:1 G4:1 C5+A3:1 D5:0.5 C5:0.5 B4:0.5 A4:0.5 B4+G3:1 C5:0.5 B4:0.5 A4:0.5 G4:0.5 F#4+lD4:1 G4+B3:0.5 A4:0.5 B4+G3:0.5 G4:0.5 B4+D3:1 A4:2",
+   "note": "A famous dance from about 300 years ago. Learn the right hand alone first: the hand moves, so follow the red keys."
+  }
+ }
+}
