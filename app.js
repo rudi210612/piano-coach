@@ -1,7 +1,7 @@
 /* Piano Coach v1 — original code for Rudi's piano course. No external libraries. */
 {
 'use strict';
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -172,7 +172,7 @@ function renderTabs() {
   $('#tabs').innerHTML = [['today','Today'],['course','Course'],['practice','Practice'],['progress','Progress']]
     .map(([k,t]) => `<button data-tab="${k}" class="${tab===k?'on':''}" aria-label="${t}">${ICONS[k]}${t}</button>`).join('');
 }
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; stack = []; show(); scrollTo(0,0); });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (Mic.on && !$('#layer').innerHTML) { Mic.subs.clear(); Mic.stop(); } tab = b.dataset.tab; stack = []; show(); scrollTo(0,0); });
 function show() {
   renderTabs();
   const top = stack[stack.length-1];
@@ -190,7 +190,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const fn = ACTIONS[b.dataset.act]; if (fn) { e.preventDefault(); fn(b.dataset.arg, b); }
 });
-ACTIONS.back = () => pop();
+ACTIONS.back = () => { if (Mic.on && !$('#layer').innerHTML) { Mic.subs.clear(); Mic.stop(); } pop(); };
 ACTIONS.tab = t => { tab = t; stack = []; show(); scrollTo(0,0); };
 
 /* modal dialog */
@@ -232,7 +232,7 @@ function viewToday() {
   <h1>Hello, ready to play?</h1>
   <p class="muted">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</p>
   ${isIOS && !standalone ? `<div class="card" style="background:var(--warnsoft)"><h3>Add me to your Home Screen</h3><p class="small">Tap the Share button <b>⬆︎</b> in Safari, then <b>Add to Home Screen</b>. Always open Piano Coach from that icon so your progress stays in one place.</p></div>` : ''}
-  ${!S.micOk ? `<div class="card"><h3>First time? Let the app hear your piano</h3><p class="small muted">Takes one minute. Put your phone on the music stand, then test it.</p><button class="btn sm" data-act="mictest">Set up listening</button></div>` : ''}
+  ${!S.micOk ? `<div class="card"><h3>First time? Let the app hear your piano</h3><p class="small muted">Takes one minute. Put your phone on the music stand, then test it.</p><button class="btn sm" data-act="mictest">Set up listening</button> <button class="btn sm ghost" data-act="keymap">🎹 Keyboard map</button></div>` : ''}
   ${S.beyond ? `<div class="hero"><h1 style="color:#fff">Today\u2019s practice</h1><p>Your level is past the starter course. Try a fresh sight-reading tune, then your own pieces with the speed ladder.</p>${currentLevel() ? `<button class="btn white big" data-act="level" data-arg="${currentLevel().id}">Open my ${esc(currentLevel().title)} plan</button><div style="height:8px"></div>` : ''}<button class="btn white big" data-act="sight" data-arg="3">New sight-reading tune</button><button class="btn white big" style="margin-top:8px" data-act="tab" data-arg="practice">More practice tools</button></div>` : ''}
   <div class="hero" ${S.beyond ? 'hidden' : ''}>
     <div class="small muted">Week ${l.week} · Day ${l.day}${isDone(l.id)?' · done':''}</div>
@@ -287,7 +287,7 @@ function viewLesson(id) {
     : `<button class="btn ok big" data-act="finish" data-arg="${l.id}">I finished this lesson</button><p class="small muted" style="text-align:center">You can finish even if the check isn\u2019t perfect yet. Claude will look at your results in the weekly check-in.</p>`}</div>
   </div>`;
 }
-function aidsFor(id) { const ids = window.AIDS?.byLesson[id] || []; return ids.length ? `<div class="card" style="padding:10px"><h3 style="margin:4px 6px 0">Picture guide</h3>${ids.map(a => AIDS.get(a)).join('')}</div>` : ''; }
+function aidsFor(id) { const km = ['w01d2','w01d3','w01d4','w02d1'].includes(id) ? `<button class="btn sm" data-act="keymap" style="margin:8px 0">🎹 Open the keyboard map</button>` : ''; const ids = window.AIDS?.byLesson[id] || []; if (!ids.length) return km; return `${km}<div class="card" style="padding:10px"><h3 style="margin:4px 6px 0">Picture guide</h3>${ids.map(a => AIDS.get(a)).join('')}</div>`; }
 function bestStars(e) { const b = S.best[e]; return b ? ` · ${'★'.repeat(b)}${'☆'.repeat(3-b)}` : ''; }
 function timerBtn(min) { return `<button class="btn sm ghost" data-act="timer" data-arg="${min}">⏱ Start ${min}-minute timer</button>`; }
 ACTIONS.timer = (min, b) => {
@@ -597,40 +597,50 @@ function rhythmStrip(pat, marks = []) {
 function renderRhythm(result) {
   $('#layer').innerHTML = `<div class="player"><div class="wrap">
   <div class="top"><button class="back" data-act="close">✕ Close</button></div>
-  <h2>${esc(P.ex.title)}</h2><p class="small muted">Each box is one tap; the number is how many beats it lasts. Grey boxes are rests: stay silent.</p>
+  <h2>${esc(P.ex.title)}</h2>
+  <div class="seg" style="margin:6px 0 10px"><button class="${P.clapMode?'':'on'}" data-act="rmode" data-arg="tap">Tap the screen</button><button class="${P.clapMode?'on':''}" data-act="rmode" data-arg="clap">Clap (app listens)</button></div>
+  <p class="small muted">${P.clapMode ? 'Clap your hands near the phone. After the count-in the clicks stop and the dot flashes the beat, so the app only hears you. Clapping is scored a little less precisely than tapping.' : 'Each box is one tap; the number is how many beats it lasts. Grey boxes are rests: stay silent.'}</p>
   ${rhythmStrip(P.pat, result?.marks)}
   <div class="say" id="rsay">${result ? `${result.pct}% on time` : 'Listen to 1 bar of clicks, then tap'}</div>
-  <button class="tap" id="tapbtn">TAP</button>
+  ${P.clapMode ? `<div class="tap" id="tapbtn" style="display:grid;place-items:center;background:var(--card);color:var(--ink)"><span id="beatdot" style="width:70px;height:70px;border-radius:50%;background:var(--line);display:block"></span></div>` : `<button class="tap" id="tapbtn">TAP</button>`}
   <div class="row" style="margin-top:12px"><button class="btn grow" data-act="rgo">${result ? 'Try again' : 'Start'}</button><button class="btn ghost grow" data-act="rdemo">▶︎ Hear it</button></div>
   <label class="small muted" style="display:block;margin-top:12px">Speed: <b id="bpmv">${P.tempo}</b> beats a minute<input type="range" min="40" max="120" step="2" value="${P.tempo}" id="bpm"></label>
   <p class="small muted">Tap the red button with one finger, right on each beat.</p>
   </div></div>`;
   $('#bpm').oninput = e => { P.tempo = +e.target.value; $('#bpmv').textContent = P.tempo; };
   const tb = $('#tapbtn');
-  tb.addEventListener('pointerdown', e => { e.preventDefault(); if (P.taps) { P.taps.push(ac().currentTime); clap(); } });
+  if (!P.clapMode) tb.addEventListener('pointerdown', e => { e.preventDefault(); if (P.taps) { P.taps.push(ac().currentTime); clap(); } });
 }
-function schedulePattern(withClaps) {
+ACTIONS.rmode = m => { P.clapMode = m === 'clap'; renderRhythm(); };
+function schedulePattern(withClaps, quiet) {
   const a = ac(), spb = 60 / P.tempo, t0 = a.currentTime + 0.2;
   for (let b = 0; b < P.bpb; b++) click(t0 + b*spb, b === 0);
   const start = t0 + P.bpb*spb; let t = start; const on = [];
   const total = P.pat.reduce((x,s)=>x+s.dur,0);
-  for (let b = 0; b < Math.ceil(total); b++) click(start + b*spb, b % P.bpb === 0);
+  if (!quiet) for (let b = 0; b < Math.ceil(total); b++) click(start + b*spb, b % P.bpb === 0);
   P.pat.forEach(s => { if (!s.rest) { on.push(t); if (withClaps) clap(t); } else on.push(null); t += s.dur*spb; });
   return { on, end: t, spb, start };
 }
 ACTIONS.rdemo = () => { schedulePattern(true); };
-ACTIONS.rgo = () => {
-  const sch = schedulePattern(false); P.taps = [];
+ACTIONS.rgo = async () => {
+  const clapMode = P.clapMode;
+  if (clapMode) { const ok = await Mic.start(); if (!ok) { await micHelp(); return; } }
+  const sch = schedulePattern(false, clapMode); P.taps = [];
+  if (clapMode) {
+    Mic.subs.clear(); Mic.subs.add(f => { if (!P.taps || !f.onset) return; const t = ac().currentTime - 0.045; if (t > sch.start - 0.25) P.taps.push(t); });
+    const total = P.pat.reduce((x,s)=>x+s.dur,0);
+    for (let b = 0; b < Math.ceil(total); b++) setTimeout(() => { const d = $('#beatdot'); if (!d) return; d.style.background = 'var(--red)'; setTimeout(() => d.style.background = 'var(--line)', 120); }, (sch.start + b*sch.spb - ac().currentTime) * 1000);
+  }
   $('#rsay').textContent = 'Count in: 1, 2, 3' + (P.bpb===4?', 4':'') + '…';
-  setTimeout(() => { const r = $('#rsay'); if (r) r.textContent = 'Tap now!'; }, (sch.start - ac().currentTime) * 1000);
+  setTimeout(() => { const r = $('#rsay'); if (r) r.textContent = clapMode ? 'Clap now!' : 'Tap now!'; }, (sch.start - ac().currentTime) * 1000);
   setTimeout(() => {
     if (!P || !P.taps) return;
     const win = Math.min(0.15, sch.spb * 0.3), used = new Set(); let hits = 0, expected = 0; const marks = [];
     sch.on.forEach((t, i) => { if (t == null) { marks.push(null); return; } expected++;
       let best = -1, bd = 9; P.taps.forEach((x, j) => { const d = Math.abs(x - t); if (!used.has(j) && d < bd) { bd = d; best = j; } });
-      if (best >= 0 && bd <= win) { used.add(best); hits++; marks.push(true); } else marks.push(false); });
+      if (best >= 0 && bd <= (clapMode ? win * 1.3 : win)) { used.add(best); hits++; marks.push(true); } else marks.push(false); });
     const extra = P.taps.length - used.size, pct = Math.max(0, Math.round(hits / (expected + extra) * 100));
-    P.taps = null; logRun(P.id, P.lesson, pct, { bpm: P.tempo }); chime();
+    P.taps = null; if (clapMode) { Mic.subs.clear(); Mic.stop(); } logRun(P.id, P.lesson, pct, { bpm: P.tempo, clap: clapMode || undefined }); chime();
     renderRhythm({ pct, marks });
   }, (sch.end - ac().currentTime + 0.5) * 1000);
 };
@@ -818,7 +828,7 @@ function viewPractice() {
   const groups = [['Songs', 'song'], ['Hand positions & chords', 'play_along'], ['Scales & broken chords', 'scale'], ['Rhythm', 'rhythm_tap']];
   return `<div class="wrap"><h1>Free practice</h1><p class="muted">Play anything, any time. Lessons stay where you left them.</p>
   <h2>Quick tools</h2><div class="list">
-   ${[['sight','1','New sight-reading tune','A fresh 4-bar tune, made up for you'],['flash','','Note quiz','Name notes on the stave'],['interval','','Interval quiz','Steps, skips, 4ths and 5ths'],['ear','','Major or minor?','Train your ear'],['mictest','','Microphone check','See which note the app hears']]
+   ${[['keymap','','Keyboard map','Note names, black-key groups, middle C'],['sight','1','New sight-reading tune','A fresh 4-bar tune, made up for you'],['flash','','Note quiz','Name notes on the stave'],['interval','','Interval quiz','Steps, skips, 4ths and 5ths'],['ear','','Major or minor?','Train your ear'],['mictest','','Microphone check','See which note the app hears']]
      .map(([a,g,t,s]) => `<button class="item" data-act="${a}" data-arg="${g}"><span class="ic">•</span><span class="t">${t}<small>${s}</small></span><span class="chev">›</span></button>`).join('')}
   </div>
   ${groups.map(([t,k]) => `<h2>${t}</h2><div class="list">${Object.entries(EX).filter(([id,e]) => e.kind === k && !id.startsWith('@')).map(([id,e]) => `<button class="item" data-act="ex" data-arg="${id}|"><span class="ic">♪</span><span class="t">${esc(e.title)}<small>${e.bpm ? e.bpm + ' beats a minute' : ''}${bestStars(id)}</small></span><span class="chev">›</span></button>`).join('')}</div>`).join('')}
@@ -828,6 +838,51 @@ function viewPractice() {
 }
 
 ACTIONS.aid = a => push(() => `<div class="wrap">${backBtn()}${AIDS.get(a)}</div>`);
+
+/* ---------------- Keyboard map ---------------- */
+const KM_STEPS = [
+  ['Black keys come in groups', 'Look at the black keys: a group of TWO, then a group of THREE, again and again. These groups are your map.', m => [1,3].includes(m%12) ? 'two' : [6,8,10].includes(m%12) ? 'three' : null],
+  ['C sits left of the TWO', 'Every white key just to the left of a two-black-key group is C. There is one C in every set.', m => m%12 === 0 ? 'c' : [1,3].includes(m%12) ? 'two' : null],
+  ['Middle C', 'Middle C is the C nearest the middle of your piano, usually in front of the brand name. Most first tunes start here.', m => m === 60 ? 'mid' : null],
+  ['The musical alphabet', 'White keys go C D E F G A B, then start again at C. Going right sounds higher, going left sounds lower.', m => 'name'],
+  ['F sits left of the THREE', 'F is the white key just to the left of each three-black-key group. C and F are your two landmarks.', m => m%12 === 5 ? 'f' : [6,8,10].includes(m%12) ? 'three' : m%12 === 0 ? 'c' : null]
+];
+let KM = { step: 0, heard: null, tapped: null };
+function keyMapSVG() {
+  const lo = 36, hi = 84, ww = 34, H = 170; const whites = []; for (let m = lo; m <= hi; m++) if (SEMI.includes(m%12)) whites.push(m);
+  const role = KM_STEPS[KM.step][2], col = { two: '#2457c5', three: '#7a3fb8', c: '#b3262e', mid: '#b3262e', f: '#1f7a4a' };
+  let s = '';
+  whites.forEach((m, i) => { const r = role(m), hl = KM.heard === m ? '#1f7a4a' : KM.tapped === m ? '#e0a200' : (r && r !== 'name' && col[r]) || '#fff';
+    s += `<rect data-km="${m}" x="${i*ww}" y="0" width="${ww}" height="${H}" rx="3" fill="${hl}" stroke="#7c7470"/>`;
+    const lab = LET[SEMI.indexOf(m%12)], show = r === 'name' || r || m === 60 || KM.heard === m || KM.tapped === m || m%12 === 0;
+    if (show) s += `<text x="${i*ww+ww/2}" y="${H-12}" text-anchor="middle" font-size="15" font-weight="800" fill="${hl==='#fff'?'#1b1a19':'#fff'}" pointer-events="none">${lab}</text>`;
+    if (m%12 === 0) s += `<text x="${i*ww+ww/2}" y="${H+16}" text-anchor="middle" font-size="12" fill="#6b6460" pointer-events="none">${m===60?'middle C':'C'+(m/12-1)}</text>`;
+  });
+  for (let m = lo; m <= hi; m++) { if (SEMI.includes(m%12)) continue; const wi = whites.indexOf(m-1), r = role(m), x = (wi+1)*ww - 11;
+    s += `<rect data-km="${m}" x="${x}" y="0" width="22" height="${H*0.6}" rx="2" fill="${KM.heard===m?'#1f7a4a':KM.tapped===m?'#e0a200':(r && col[r]) || '#1b1a19'}"/>`; }
+  return `<svg width="${whites.length*ww}" height="${H+24}" viewBox="0 0 ${whites.length*ww} ${H+24}" aria-label="Keyboard map">${s}</svg>`;
+}
+function viewKeyMap() {
+  const st = KM_STEPS[KM.step];
+  return `<div class="wrap">${backBtn()}<h1>Map the keyboard</h1><p class="muted">Five quick steps. Tap any key to hear it, or turn on listening and play your piano: the key you play lights up green.</p>
+  <div class="seg" style="margin:10px 0">${KM_STEPS.map((x,i) => `<button class="${KM.step===i?'on':''}" data-act="kmstep" data-arg="${i}">${i+1}</button>`).join('')}</div>
+  <div class="card"><h3>${KM.step+1}. ${esc(st[0])}</h3><p>${esc(st[1])}</p></div>
+  <div class="staffbox" id="kmbox" style="background:#fff;padding:6px">${keyMapSVG()}</div>
+  <p class="small muted" style="margin-top:4px">Swipe the keyboard sideways to see more. Real pianos have 88 keys; this shows the middle four octaves.</p>
+  <div class="say" id="kmsay" style="min-height:40px">${KM.heard ? 'You played ' + midiName(KM.heard) : KM.tapped ? midiName(KM.tapped) : ''}</div>
+  <div class="row"><button class="btn grow" data-act="kmmic">${Mic.on ? '🎤 Stop listening' : '🎤 Listen'}</button>${KM.step < KM_STEPS.length-1 ? `<button class="btn ghost grow" data-act="kmstep" data-arg="${KM.step+1}">Next step ›</button>` : ''}</div>
+  </div>`;
+}
+function kmRedraw(scroll) { const b = $('#kmbox'); if (!b) return; const left = b.scrollLeft; b.innerHTML = keyMapSVG(); b.scrollLeft = scroll ? 34*14 + 17 - b.clientWidth/2 : left; const say = $('#kmsay'); if (say) say.textContent = KM.heard ? 'You played ' + midiName(KM.heard) : KM.tapped ? midiName(KM.tapped) : ''; }
+ACTIONS.keymap = () => { KM = { step: 0, heard: null, tapped: null }; push(viewKeyMap); setTimeout(() => kmRedraw(true), 30); };
+ACTIONS.kmstep = i => { KM.step = +i; show(); setTimeout(() => kmRedraw(true), 30); };
+ACTIONS.kmmic = async () => {
+  if (Mic.on) { Mic.subs.clear(); Mic.stop(); KM.heard = null; show(); setTimeout(() => kmRedraw(true), 30); return; }
+  const ok = await Mic.start(); if (!ok) return micHelp();
+  Mic.subs.clear(); Mic.subs.add(f => { if (f.midi > 0 && f.stable >= 3 && f.midi !== KM.heard && $('#kmbox')) { KM.heard = f.midi; kmRedraw(false); } });
+  show(); setTimeout(() => kmRedraw(true), 30);
+};
+document.addEventListener('pointerdown', e => { const k = e.target.closest?.('[data-km]'); if (!k) return; const m = +k.dataset.km; KM.tapped = m; KM.heard = null; tone(m, undefined, 0.8); kmRedraw(false); });
 
 /* ---------------- Level outlines (Grades 1-8, diploma) ---------------- */
 function pathLevels() {
