@@ -1,7 +1,7 @@
 /* Piano Coach v1 — original code for Rudi's piano course. No external libraries. */
 {
 'use strict';
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -12,9 +12,20 @@ const pick = a => a[rnd(a.length)];
 /* ---------------- Saved progress (on this device only) ---------------- */
 const KEY = 'pianoCoach.v1';
 const blank = () => ({ created: Date.now(), done: {}, runs: [], minutes: {}, best: {}, notes: {}, ladder: {}, settings: { names: true, sens: 2, metro: false, goalMin: 15 }, onboarded: false, micOk: false });
+/* learners: each has their own saved progress. The first learner keeps the original storage key. */
+const PKEY = 'pianoCoach.profiles';
+let PROF = null;
+try { PROF = JSON.parse(localStorage.getItem(PKEY) || 'null'); } catch {}
+if (!PROF || !Array.isArray(PROF.list) || !PROF.list.length) PROF = { list: [{ id: 'p1', name: '', kid: false }], cur: 'p1' };
+if (!PROF.list.some(x => x.id === PROF.cur)) PROF.cur = PROF.list[0].id;
+const keyOf = id => id === 'p1' ? KEY : KEY + '.' + id;
+const me = () => PROF.list.find(x => x.id === PROF.cur) || PROF.list[0];
+const kid = () => !!me().kid;
+const saveProf = () => { try { localStorage.setItem(PKEY, JSON.stringify(PROF)); } catch {} document.body.classList.toggle('kid', kid()); };
 let S;
-try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); S.settings = Object.assign(blank().settings, S.settings); } catch { S = blank(); }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+function loadS() { try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(keyOf(PROF.cur)) || '{}')); S.settings = Object.assign(blank().settings, S.settings); } catch { S = blank(); } }
+loadS(); document.body.classList.toggle('kid', kid());
+const save = () => { try { localStorage.setItem(keyOf(PROF.cur), JSON.stringify(S)); } catch {} };
 try { navigator.storage?.persist?.(); } catch {}
 
 /* practice time: counts seconds while a lesson or exercise is open and the app is visible */
@@ -30,6 +41,7 @@ function nameToNote(n) {
   const li = LET.indexOf(m[1]), acc = m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0, oct = +m[3];
   return { name: m[1] + (m[2]||'') + oct, letter: m[1], acc, oct, midi: (oct+1)*12 + SEMI[li] + acc, step: oct*7 + li };
 }
+const inBass = n => n.lh || n.midi < 60;
 const midiName = m => PCN[((m%12)+12)%12] + (Math.floor(m/12) - 1);
 const pcName = m => PCN[((m%12)+12)%12];
 const prettyName = n => n.letter + (n.acc>0 ? '♯' : n.acc<0 ? '♭' : '');
@@ -43,7 +55,7 @@ function parseNotes(str) {
     let [p, d] = tok.split(':'); let stacc = false, dur = 1;
     if (d) { if (/s$/.test(d)) { stacc = true; d = d.slice(0,-1); } dur = parseFloat(d) || 1; }
     if (p === 'R') { out.push({ rest: true, dur, notes: [] }); continue; }
-    const notes = p.split('+').map(nameToNote).filter(Boolean);
+    const notes = p.split('+').map(x => { const lh = x[0] === 'l', n = nameToNote(lh ? x.slice(1) : x); if (n && lh) n.lh = true; return n; }).filter(Boolean); // a leading 'l' marks a left-hand note at or above middle C
     if (notes.length) out.push({ rest: false, dur, stacc, notes });
   }
   if (back) { const up = out.slice(); for (let i = up.length-2; i >= 0; i--) out.push(Object.assign({}, up[i], { back: true })); }
@@ -138,6 +150,18 @@ const Mic = {
     this.raf = requestAnimationFrame(() => this.loop());
   }
 };
+/* MIDI keyboard over a USB cable: exact notes, octaves and chords. Only some browsers allow it. */
+const Midi = {
+  ok: false, name: '', subs: new Set(), supported: typeof navigator.requestMIDIAccess === 'function', acc: null,
+  async start() {
+    if (!this.supported) return false;
+    try {
+      const a = this.acc || (this.acc = await navigator.requestMIDIAccess());
+      const hook = () => { let nm = ''; a.inputs.forEach(i => { if (i.state === 'disconnected') return; nm = nm || i.name || 'MIDI keyboard'; i.onmidimessage = e => { const d = e.data; if (d && (d[0] & 0xf0) === 0x90 && d[2] > 0) this.subs.forEach(f => f(d[1], d[2])); }; }); const was = this.ok; this.name = nm; this.ok = !!nm; if (was !== this.ok && typeof show === 'function' && C && !$('#layer').innerHTML) show(); };
+      hook(); a.onstatechange = hook; return this.ok;
+    } catch (e) { console.warn(e); return false; }
+  }
+};
 function rms(b) { let s = 0; for (let i = 0; i < b.length; i++) s += b[i]*b[i]; return Math.sqrt(s / b.length); }
 function yin(buf, sr) {
   const W = Math.floor(buf.length / 2), tMin = Math.floor(sr / 1500), tMax = Math.min(W - 1, Math.floor(sr / 55));
@@ -173,11 +197,29 @@ const START = [
 ];
 const goalOf = () => GOALS.find(g => g[0] === S.goal) || GOALS[1];
 const goalRank = id => GOALS.findIndex(g => g[0] === id);
-const hasCourse = () => !S.beyond;   // starter course covers 'fun' and 'initial', and is the base for every higher goal
+/* courses: the 12-week starter course, then Grade 1 lessons. Lesson ids are unique across courses. */
+let ALL = {}, CUR = 'starter';
+const starterDone = () => S.beyond || (ALL.starter ? ALL.starter.lessons.every(l => isDone(l.id)) : false);
+function courseId() {
+  if (S.course && ALL[S.course]) return S.course;
+  if (ALL.g1 && goalRank(goalOf()[0]) >= goalRank('g1') && S.start !== 'adv' && starterDone()) return 'g1';
+  return 'starter';
+}
+function useCourse() { if (!ALL.starter) return; CUR = courseId(); C = ALL[CUR]; LESSONS = C.lessons; }
+const courseTitle = () => C.meta.title || 'the 12-week starter course';
 function nextLesson() { return LESSONS.find(l => !isDone(l.id)) || LESSONS[LESSONS.length-1]; }
 function unlocked(l) { const i = lessonIdx(l.id); return i === 0 || isDone(l.id) || isDone(LESSONS[i-1].id) || S.done['skip:'+l.id]; }
 const playable = id => EX[id] && ['play_along','scale','song'].includes(EX[id].kind);
 
+/* child mode: shorter lessons and gentler targets */
+const kMin = x => kid() ? Math.max(2, Math.round(x * 0.6)) : x;
+const kRuns = n => kid() ? 1 : (n || 1);
+const kPct = x => kid() ? Math.max(70, x - 10) : x;
+const kCards = n => kid() ? Math.max(5, Math.ceil(n / 2)) : n;
+/* read aloud with the device's own voice */
+const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const sayBtn = t => canSpeak ? `<button class="btn sm ghost" data-act="say" data-arg="${plain(t)}" style="margin:4px 8px 4px 0">🔊 Read to me</button>` : '';
+function hushVoice() { try { if (canSpeak) speechSynthesis.cancel(); } catch {} document.querySelectorAll('[data-act="say"]').forEach(b => { b._on = 0; b.textContent = '🔊 Read to me'; }); }
 /* lesson text is written in teacher shorthand; show it in plain words */
 function plain(t) {
   return esc(t).replace(/\bRH\b/g, 'right hand').replace(/\bLH\b/g, 'left hand').replace(/\bHT\b/g, 'hands together')
@@ -199,6 +241,7 @@ function renderTabs() {
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; if (Mic.on && !$('#layer').innerHTML) { Mic.subs.clear(); Mic.stop(); } tab = b.dataset.tab; stack = []; show(); scrollTo(0,0); });
 function show() {
+  hushVoice(); useCourse();
   renderTabs();
   const top = stack[stack.length-1];
   const html = top ? top() : ({ today: viewToday, course: viewCourse, practice: viewPractice, progress: viewProgress })[tab]();
@@ -211,6 +254,12 @@ const backBtn = (label='Back') => `<div class="top"><button class="back" data-ac
 
 /* generic click routing */
 const ACTIONS = {};
+ACTIONS.say = (t, b) => {
+  const was = b._on; hushVoice(); if (was) return;
+  const u = new SpeechSynthesisUtterance(t.replace(/\bf \(forte\)/g, 'forte').replace(/\bp \(piano\)/g, 'piano').replace(/([A-G])\+([A-G])/g, '$1 and $2').replace(/\//g, ' or '));
+  u.lang = 'en-GB'; u.rate = kid() ? 0.85 : 0.95; u.onend = u.onerror = () => { b._on = 0; b.textContent = '🔊 Read to me'; };
+  b._on = 1; b.textContent = '■ Stop reading'; speechSynthesis.speak(u);
+};
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const fn = ACTIONS[b.dataset.act]; if (fn) { e.preventDefault(); fn(b.dataset.arg, b); }
@@ -224,7 +273,7 @@ function dialog(html, buttons = [['OK', null]]) {
     const L = $('#layer'); const id = 'm' + Date.now();
     L.insertAdjacentHTML('beforeend', `<div class="modal" id="${id}" role="dialog" aria-modal="true"><div class="box">${html}<div class="row" style="margin-top:16px">${buttons.map((b,i)=>`<button class="btn ${b[2]||''} grow" data-i="${i}">${esc(b[0])}</button>`).join('')}</div></div></div>`);
     const m = document.getElementById(id); m._res = res;
-    m.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; m.remove(); res(buttons[+b.dataset.i][1]); });
+    m.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; dialog.field = m.querySelector('[data-field]')?.value ?? null; m.remove(); res(buttons[+b.dataset.i][1]); });
   });
 }
 
@@ -259,6 +308,7 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 
 function goalNote() {
   const r = goalRank(goalOf()[0]);
+  if (CUR === 'g1') return 'You are on the Grade 1 lessons (part 1: new technique and reading). The full Grade 1 plan is in the Course tab.';
   if (S.beyond) return 'You are past the starter course. Your grade-by-grade plan is in the Course tab.';
   if (r <= 1) return 'Your course: the 12-week starter course, which leads to the Initial Grade exam.';
   return `Step 1: the 12-week starter course builds the basics. Then one grade at a time up to ${esc(goalOf()[1])}: see the plan in the Course tab.`;
@@ -266,12 +316,12 @@ function goalNote() {
 function viewToday() {
   const l = nextLesson(), wk = C.weeks.find(w => w.week === l.week), doneN = LESSONS.filter(x => isDone(x.id)).length;
   const todayMin = Math.round(S.minutes[todayKey()] || 0);
-  const mins = Object.values(l.minutes||{}).reduce((a,b)=>a+b,0);
+  const mins = Object.values(l.minutes||{}).reduce((a,b)=>a+kMin(b),0);
   return `<div class="wrap">
-  <h1>Hello, ready to play?</h1>
+  <div class="row" style="flex-wrap:nowrap"><h1 class="grow">${me().name ? `Hello, ${esc(me().name)}!` : 'Hello, ready to play?'}</h1><button class="btn sm ghost" data-act="who" aria-label="Switch learner">👤 ${esc(me().name || 'Learner')} ▾</button></div>
   <p class="muted">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</p>
-  ${S.beyond ? `<div class="hero"><h1 style="color:#fff">Today\u2019s practice</h1><p>Your level is past the starter course. Try a fresh sight-reading tune, then your own pieces with the speed ladder.</p>${currentLevel() ? `<button class="btn white big" data-act="level" data-arg="${currentLevel().id}">Open my ${esc(currentLevel().title)} plan</button><div style="height:8px"></div>` : ''}<button class="btn white big" data-act="sight" data-arg="3">New sight-reading tune</button><button class="btn white big" style="margin-top:8px" data-act="tab" data-arg="practice">More practice tools</button></div>` : ''}
-  <div class="hero" ${S.beyond ? 'hidden' : ''}>
+  ${S.beyond && CUR === 'starter' ? `<div class="hero"><h1 style="color:#fff">Today\u2019s practice</h1><p>Your level is past the starter course. Try a fresh sight-reading tune, then your own pieces with the speed ladder.</p>${currentLevel() ? `<button class="btn white big" data-act="level" data-arg="${currentLevel().id}">Open my ${esc(currentLevel().title)} plan</button><div style="height:8px"></div>` : ''}<button class="btn white big" data-act="sight" data-arg="3">New sight-reading tune</button><button class="btn white big" style="margin-top:8px" data-act="tab" data-arg="practice">More practice tools</button></div>` : ''}
+  <div class="hero" ${S.beyond && CUR === 'starter' ? 'hidden' : ''}>
     <div class="small muted">Week ${l.week} · Day ${l.day}${isDone(l.id)?' · done':''}</div>
     <h1 style="color:#fff;margin-top:4px">${plain(l.title)}</h1>
     <p>${plain(l.goal)}</p>
@@ -286,7 +336,7 @@ function viewToday() {
   ${isIOS && !standalone ? `<div class="card" style="background:var(--warnsoft)"><h3>Add me to your Home Screen</h3><p class="small">Tap the Share button <b>⬆︎</b> in Safari, then <b>Add to Home Screen</b>. Always open Piano Coach from that icon so your progress stays in one place.</p></div>` : ''}
   ${!S.micOk ? `<div class="card"><h3>First time? Let the app hear your piano</h3><p class="small muted">Takes one minute. Put your phone on the music stand, then test it.</p><button class="btn sm" data-act="mictest">Set up listening</button> <button class="btn sm ghost" data-act="keymap">🎹 Keyboard map</button></div>` : ''}
   <div class="card"><div class="row"><h3 class="grow">Your goal: ${esc(goalOf()[1])}</h3><button class="btn sm ghost" data-act="goal">Change</button></div><p class="small">${goalNote()} Aim for ${dailyGoal()} minutes or more, 6 days a week. Day 7 is rest or free play.</p>
-  <div class="bar" style="margin-top:8px"><i style="width:${Math.round(doneN/LESSONS.length*100)}%"></i></div><p class="small muted">${Math.round(doneN/LESSONS.length*100)}% of the 12-week starter course</p></div>
+  <div class="bar" style="margin-top:8px"><i style="width:${Math.round(doneN/LESSONS.length*100)}%"></i></div><p class="small muted">${Math.round(doneN/LESSONS.length*100)}% of ${esc(courseTitle())}</p></div>
   <div class="card"><h3>Weekly check-in</h3><p class="small">Once a week, tap the button, then paste the report into your Claude chat (or send it to your teacher or parent) for feedback and next steps.</p><button class="btn sm ghost" data-act="report">Copy my weekly report</button></div>
   </div>`;
 }
@@ -294,22 +344,23 @@ function viewToday() {
 /* ---------------- Course map ---------------- */
 function journeySVG() {
   const W = 340, rowH = 58, pts = [];
-  for (let i = 0; i < 12; i++) { const row = Math.floor(i / 4), col = i % 4, x = 40 + (row % 2 ? 3 - col : col) * 87, y = 48 + row * rowH * 1.4; pts.push([x, y]); }
-  const ex = [W - 40 + (pts[11][0] > 170 ? 0 : -260), pts[11][1] + rowH * 1.4]; const flag = [pts[11][0], ex[1]];
-  let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < 12; i++) { const [x0,y0] = pts[i-1], [x,y] = pts[i]; d += y === y0 ? ` L${x} ${y}` : ` C${x0 + (x0 > 170 ? 50 : -50)} ${y0} ${x + (x > 170 ? 50 : -50)} ${y} ${x} ${y}`; }
-  d += ` C${pts[11][0] + (pts[11][0] > 170 ? 50 : -50)} ${pts[11][1]} ${flag[0] + (flag[0] > 170 ? 50 : -50)} ${flag[1]} ${flag[0]} ${flag[1]}`;
+  const NW = C.weeks.length, LAST = NW - 1;
+  for (let i = 0; i < NW; i++) { const row = Math.floor(i / 4), col = i % 4, x = 40 + (row % 2 ? 3 - col : col) * 87, y = 48 + row * rowH * 1.4; pts.push([x, y]); }
+  const ex = [W - 40 + (pts[LAST][0] > 170 ? 0 : -260), pts[LAST][1] + rowH * 1.4]; const flag = [pts[LAST][0], ex[1]];
+  let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < NW; i++) { const [x0,y0] = pts[i-1], [x,y] = pts[i]; d += y === y0 ? ` L${x} ${y}` : ` C${x0 + (x0 > 170 ? 50 : -50)} ${y0} ${x + (x > 170 ? 50 : -50)} ${y} ${x} ${y}`; }
+  d += ` C${pts[LAST][0] + (pts[LAST][0] > 170 ? 50 : -50)} ${pts[LAST][1]} ${flag[0] + (flag[0] > 170 ? 50 : -50)} ${flag[1]} ${flag[0]} ${flag[1]}`;
   const cur = nextLesson().week; let s = `<path d="${d}" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 12"/>`;
   pts.forEach(([x,y], i) => { const w = i + 1, ls = LESSONS.filter(l => l.week === w), dn = ls.filter(l => isDone(l.id)).length, full = dn === ls.length, here = w === cur && !full;
     s += `<a href="#week-${w}" aria-label="Week ${w}"><circle cx="${x}" cy="${y}" r="${here ? 21 : 18}" fill="${full ? '#1f7a4a' : here ? '#b3262e' : 'var(--bg)'}" stroke="${full ? '#1f7a4a' : here ? '#b3262e' : 'var(--line)'}" stroke-width="3"/>
       ${dn && !full ? `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#1f7a4a" stroke-width="4" stroke-dasharray="${113*dn/ls.length} 113" transform="rotate(-90 ${x} ${y})"/>` : ''}
       <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${full || here ? '#fff' : 'currentColor'}">${full ? '✓' : w}</text></a>`;
     if (here) s += `<text x="${x}" y="${y - 28}" text-anchor="middle" font-size="12" font-weight="700" fill="#b3262e">you are here</text>`; });
-  s += `<g transform="translate(${flag[0]} ${flag[1]})"><line x1="0" y1="14" x2="0" y2="-22" stroke="currentColor" stroke-width="3"/><path d="M0 -22 L26 -14 L0 -6Z" fill="#b3262e"/><text x="${flag[0] > 170 ? -10 : 34}" y="8" text-anchor="${flag[0] > 170 ? 'end' : 'start'}" font-size="14" font-weight="800" fill="currentColor">Initial Grade exam</text></g>`;
-  return `<div class="card" style="padding:8px"><svg viewBox="0 0 ${W} ${flag[1] + 30}" style="width:100%;height:auto;color:var(--ink)" role="img" aria-label="Journey map: 12 weeks to the Initial Grade exam">${s}</svg></div>`;
+  s += `<g transform="translate(${flag[0]} ${flag[1]})"><line x1="0" y1="14" x2="0" y2="-22" stroke="currentColor" stroke-width="3"/><path d="M0 -22 L26 -14 L0 -6Z" fill="#b3262e"/><text x="${flag[0] > 170 ? -10 : 34}" y="8" text-anchor="${flag[0] > 170 ? 'end' : 'start'}" font-size="14" font-weight="800" fill="currentColor">${esc(C.meta.flag || 'Initial Grade exam')}</text></g>`;
+  return `<div class="card" style="padding:8px"><svg viewBox="0 0 ${W} ${flag[1] + 30}" style="width:100%;height:auto;color:var(--ink)" role="img" aria-label="Journey map: ${NW} weeks to ${esc(C.meta.flag || 'the Initial Grade exam')}">${s}</svg></div>`;
 }
 function viewCourse() {
   const nl = nextLesson();
-  return `<div class="wrap"><h1>Your course</h1><p class="muted">12 weeks, 6 short lessons a week. Finish a lesson to open the next one.</p>${journeySVG()}${pathHtml()}${pathLevels().length ? '<h2>Starter course</h2>' : ''}
+  return `<div class="wrap"><h1>Your course</h1>${ALL.g1 ? `<div class="seg" style="margin:8px 0"><button class="${CUR==='starter'?'on':''}" data-act="course" data-arg="starter">Starter course</button><button class="${CUR==='g1'?'on':''}" data-act="course" data-arg="g1">Grade 1 lessons</button></div>` : ''}<p class="muted">${C.weeks.length} weeks, 6 short lessons a week. Finish a lesson to open the next one.${CUR === 'g1' ? ' These lessons cover the first part of Grade 1: scales, reading and eight pieces. The exam pieces come from the ABRSM book.' : ''}</p>${journeySVG()}${pathHtml()}<h2>${esc(C.meta.title ? C.meta.title[0].toUpperCase() + C.meta.title.slice(1) : 'Starter course')}</h2>
   ${C.weeks.map(w => {
     const ls = LESSONS.filter(l => l.week === w.week), d = ls.filter(l => isDone(l.id)).length;
     return `<h2 id="week-${w.week}">Week ${w.week}: ${esc(w.theme)}</h2><div class="bar ${d===ls.length?'ok':''}" style="margin-bottom:8px"><i style="width:${d/ls.length*100}%"></i></div>
@@ -317,6 +368,7 @@ function viewCourse() {
       return `<button class="item ${dn?'done':nx?'next':lk?'locked':''}" data-act="lesson" data-arg="${l.id}"><span class="ic">${dn?'✓':lk?'🔒︎':l.day}</span><span class="t">${plain(l.title)}<small>${dn && S.done[l.id] !== -1 ? starRow(lessonStars(l)) + ' · ' : ''}${plain(l.goal)}</small></span><span class="chev">›</span></button>`; }).join('')}</div>`;
   }).join('')}</div>`;
 }
+ACTIONS.course = id => { S.course = id; save(); show(); scrollTo(0, 0); };
 ACTIONS.lesson = async id => {
   const l = LESSONS[lessonIdx(id)];
   if (!unlocked(l)) {
@@ -334,9 +386,9 @@ function viewLesson(id) {
   const exList = exs.length ? `<div class="list" style="margin-top:10px">${exs.map(e => `<button class="item" data-act="ex" data-arg="${e}|${l.id}"><span class="ic">♪</span><span class="t">${plain(EX[e].title)}<small>${KIND_LABEL[EX[e].kind]||''}${bestStars(e)}</small></span><span class="chev">›</span></button>`).join('')}</div>` : '';
   return `<div class="wrap">${backBtn()}
   <div class="small muted">Week ${l.week} · Day ${l.day}</div><h1>${plain(l.title)}</h1><p>${plain(l.goal)}</p>
-  <div class="step on"><h3><span class="pill">1</span> Warm-up <span class="muted small">${m.warmup||3} min</span></h3><p>${plain(l.warmup)}</p>${timerBtn(m.warmup||3)}</div>
-  <div class="step on"><h3><span class="pill">2</span> Learn <span class="muted small">${m.main||10} min</span></h3><p>${plain(l.main)}</p>${aidsFor(l.id)}${exList}</div>
-  <div class="step on"><h3><span class="pill">3</span> Check <span class="muted small">${m.check||3} min</span></h3><p>${plain(l.check)}</p>${checkWidget(l)}</div>
+  <div class="step on"><h3><span class="pill">1</span> Warm-up <span class="muted small">${kMin(m.warmup||3)} min</span></h3><p>${plain(l.warmup)}</p>${sayBtn(l.warmup)}${timerBtn(kMin(m.warmup||3))}</div>
+  <div class="step on"><h3><span class="pill">2</span> Learn <span class="muted small">${kMin(m.main||10)} min</span></h3><p>${plain(l.main)}</p>${sayBtn(l.main)}${aidsFor(l.id)}${exList}</div>
+  <div class="step on"><h3><span class="pill">3</span> Check <span class="muted small">${kMin(m.check||3)} min</span></h3><p>${plain(l.check)}</p>${sayBtn(l.check)}${kid() ? '<p class="small muted">Child mode: one good run is enough, and the pass marks are a little lower.</p>' : ''}${checkWidget(l)}</div>
   <div style="margin:22px 0">${isDone(l.id) ? `<p class="pill ok">Lesson done ✓</p> <span style="font-size:22px">${starRow(lessonStars(l))}</span><button class="btn ghost big" style="margin-top:10px" data-act="undone" data-arg="${l.id}">Mark as not done</button>`
     : `<button class="btn ok big" data-act="finish" data-arg="${l.id}">I finished this lesson</button><p class="small muted" style="text-align:center">You can finish even if the check isn\u2019t perfect yet. Your results are saved for your weekly check-in.</p>`}</div>
   </div>`;
@@ -379,15 +431,15 @@ function checkWidget(l) {
   const c = l.criteria || {}, t = c.type;
   const playEx = l.exercises.filter(e => EX[e] && EX[e].kind !== 'sight_read');
   if ((t === 'accuracy' || t === 'rhythm') && playEx.length) {
-    const need = c.clean_runs || 1;
-    const lines = playEx.map(e => { const pct = EX[e].kind === 'rhythm_tap' ? (c.min_timing_accuracy_pct || 85) : (c.min_note_accuracy_pct || 85);
+    const need = kRuns(c.clean_runs);
+    const lines = playEx.map(e => { const pct = kPct(EX[e].kind === 'rhythm_tap' ? (c.min_timing_accuracy_pct || 85) : (c.min_note_accuracy_pct || 85));
       const n = Math.min(need, cleanRuns(e, l.id, pct));
       return `<button class="item ${n>=need?'done':''}" data-act="ex" data-arg="${e}|${l.id}"><span class="ic">${n>=need?'✓':n}</span><span class="t">${plain(EX[e].title)}<small>${n}/${need} runs at ${pct}% or better${c.min_bpm ? ` · speed goal ${c.min_bpm} beats a minute` : ''}</small></span><span class="chev">›</span></button>`; }).join('');
     return `<p class="small muted">The app counts your good runs here:</p><div class="list">${lines}</div>`;
   }
-  if (t === 'note_flash') return `<button class="btn sm" data-act="flash" data-arg="${l.id}">Start note quiz (${c.cards} cards)</button>${quizResult(l.id)}`;
-  if (t === 'interval_flash') return `<button class="btn sm" data-act="interval" data-arg="${l.id}">Start interval quiz (${c.cards} cards)</button>${quizResult(l.id)}`;
-  if (t === 'ear_quiz') return `<button class="btn sm" data-act="ear" data-arg="${l.id}">Start listening quiz (${c.questions} questions)</button>${quizResult(l.id)}`;
+  if (t === 'note_flash') return `<button class="btn sm" data-act="flash" data-arg="${l.id}">Start note quiz (${kCards(c.cards)} cards)</button>${quizResult(l.id)}`;
+  if (t === 'interval_flash') return `<button class="btn sm" data-act="interval" data-arg="${l.id}">Start interval quiz (${kCards(c.cards)} cards)</button>${quizResult(l.id)}`;
+  if (t === 'ear_quiz') return `<button class="btn sm" data-act="ear" data-arg="${l.id}">Start listening quiz (${kCards(c.questions)} questions)</button>${quizResult(l.id)}`;
   if (t === 'sight_read') return `<button class="btn sm" data-act="sight" data-arg="${sightLevel(l)}|${l.id}">Start sight-reading (${c.cards} new tunes)</button>${quizResult(l.id)}`;
   if (t === 'dynamics') return `<button class="btn sm" data-act="dyn" data-arg="${l.id}">Open loud/soft meter</button>${quizResult(l.id)}`;
   if (t === 'tempo_ladder') return `<button class="btn sm" data-act="ladder" data-arg="${l.id}">Open speed ladder</button>`;
@@ -426,7 +478,7 @@ const TREB_TOP = 38, BASS_TOP = 26; // F5 and A3 as diatonic steps
 /* On a grand staff a hand that plays one note while the other hand moves really holds that note: work out how long (up to the bar line). */
 const STD_DUR = [0.5, 0.75, 1, 1.5, 2, 3, 4];
 function holdDurs(steps, clefs, bpb) {
-  const clefOf = n => clefs === 'grand' ? (n.midi >= 60 ? 'treble' : 'bass') : clefs;
+  const clefOf = n => clefs === 'grand' ? (inBass(n) ? 'bass' : 'treble') : clefs;
   let beat = 0; const starts = steps.map(s => { const b = beat; beat += s.dur; return b; });
   return steps.map((s, i) => {
     const o = {}; if (s.rest) return o;
@@ -442,9 +494,12 @@ function holdDurs(steps, clefs, bpb) {
 }
 function staffSVG(steps, opt = {}) {
   const sp = 5, clefs = opt.clefs, cur = opt.cur ?? -1, names = S.settings.names;
-  const trebY = 40, bassY = clefs === 'grand' ? 130 : 40, H = clefs === 'grand' ? 230 : 140;
+  const clefOf = n => clefs === 'grand' ? (inBass(n) ? 'bass' : 'treble') : clefs;
+  const topClef = clefs === 'bass' ? 'bass' : 'treble', topSteps = steps.flatMap(s => s.notes.filter(n => clefOf(n) === topClef).map(n => n.step));
+  const pad = Math.max(0, 34 - (40 + ((topClef === 'bass' ? BASS_TOP : TREB_TOP) - Math.max(...topSteps, 0)) * sp)) + (clefs === 'treble' ? 0 : 0);
+  const lowSteps = clefs === 'grand' ? [] : steps.flatMap(s => s.notes.map(n => n.step)), lowPad = lowSteps.length ? Math.max(0, (40 + ((topClef === 'bass' ? BASS_TOP : TREB_TOP) - Math.min(...lowSteps)) * sp) - 108) : 0;
+  const trebY = 40 + pad, bassY = (clefs === 'grand' ? 130 : 40) + pad, H = (clefs === 'grand' ? 230 : 140) + pad + lowPad;
   const yOf = (step, clef) => clef === 'bass' ? bassY + (BASS_TOP - step)*sp : trebY + (TREB_TOP - step)*sp;
-  const clefOf = n => clefs === 'grand' ? (n.midi >= 60 ? 'treble' : 'bass') : clefs;
   const bpb = opt.beatsPerBar || 0, hold = holdDurs(steps, clefs, bpb);
   let x = bpb ? 84 : 62; const xs = [];
   let beat = 0, body = '', barX0 = x - 16, bar = { t: false, b: false, rest: false }; const bars = [];
@@ -551,7 +606,7 @@ function buildSteps() {
   if (P.twoHand && h === 'L') { let sh = 12; const lo0 = Math.min(...all.flatMap(s => s.notes.map(n => n.midi))); if (lo0 - 12 >= 53) sh = 24; all = all.map(s => Object.assign({}, s, { notes: s.notes.map(n => Object.assign({}, n, { midi: n.midi - sh, oct: n.oct - sh/12, step: n.step - 7*sh/12, name: n.letter + (n.acc > 0 ? '#' : n.acc < 0 ? 'b' : '') + (n.oct - sh/12) })) })); }
   let steps = all.map(s => {
     if (s.rest || P.ex.hand !== 'B' || h === 'B') return s;
-    const ns = s.notes.filter(n => h === 'R' ? n.midi >= 60 : n.midi < 60);
+    const ns = s.notes.filter(n => h === 'R' ? !inBass(n) : inBass(n));
     return ns.length ? Object.assign({}, s, { notes: ns }) : Object.assign({}, s, { rest: true, notes: [], held: true });
   });
   if (P.ex.hand === 'B' && h !== 'B') { // merge rests created by filtering into the previous note so the music reads well
@@ -562,8 +617,8 @@ function buildSteps() {
   const midis = steps.flatMap(s => s.notes.map(n => n.midi));
   P.range = kbRange(midis.length ? midis : [60]);
   const lo = Math.min(...midis), hi = Math.max(...midis);
-  P.clefs = P.ex.hand === 'B' && h === 'B' ? 'grand' : (P.ex.hand === 'L' || h === 'L' || hi < 60) ? 'bass' : (lo < 57 ? 'grand' : 'treble');
-  P.fingers = fingersFor(P.ex, steps, h);
+  P.clefs = P.ex.hand === 'B' && h === 'B' ? 'grand' : (P.ex.hand === 'L' || h === 'L' || hi < 60) ? (hi <= 67 ? 'bass' : 'grand') : (lo < 53 ? 'grand' : 'treble');
+  P.fingers = fingersFor(P.ex, steps, h); P.fingersL = h === 'B' ? fingersFor(P.ex, steps, 'L') : null;
   P.bpb = /3\/4/.test(P.ex.time||'') ? 3 : /2\/4/.test(P.ex.time||'') ? 2 : P.ex.kind === 'scale' ? 0 : 4;
   P.idx = 0; P.right = 0; P.wrong = 0; P.times = []; P.lastWrong = null; P.finished = false;
 }
@@ -573,7 +628,7 @@ function renderPlayer() {
   const ex = P.ex, s = curStep(), done = P.idx >= P.play.length;
   const st = staffSVG(P.steps, { clefs: P.clefs, cur: done ? P.steps.length : P.play[P.idx], fingers: P.fingers, beatsPerBar: P.bpb });
   const marks = {};
-  if (s && !done) s.notes.forEach(n => marks[n.midi] = { fill: '#b3262e', label: P.fingers?.[P.play[P.idx]] || '' });
+  if (s && !done) s.notes.forEach(n => marks[n.midi] = { fill: '#b3262e', label: (P.fingersL && inBass(n) ? P.fingersL : P.fingers)?.[P.play[P.idx]] || '' });
   if (P.heard != null) marks[P.heard.m] = Object.assign({}, marks[P.heard.m] || {}, { fill: P.heard.ok ? '#1f7a4a' : '#d97a00' });
   const name = s ? s.notes.map(prettyName).join(' + ') : '';
   const finger = P.fingers?.[P.play[P.idx]];
@@ -586,7 +641,7 @@ function renderPlayer() {
     <div class="staffbox" id="staffbox">${st.svg}</div>
     <div class="kbbox">${keyboardSVG(P.range[0], P.range[1], marks)}</div>
     <div class="row" style="margin:10px 0"><span class="pill ok">Right ${P.right}</span><span class="pill warn">Try again ${P.wrong}</span><span class="pill">Note ${Math.min(P.idx+1, P.play.length)} of ${P.play.length}</span><span class="muted small" id="heard"></span></div>
-    <div class="row small muted" style="gap:8px"><span>🎤 Sound level</span><div class="meter grow"><i id="lvl"></i></div></div>
+    ${Midi.ok ? `<p class="small" style="margin:0"><span class="pill ok">🎹 MIDI keyboard connected</span> Every note and both hands are checked.</p>` : `<div class="row small muted" style="gap:8px"><span>🎤 Sound level</span><div class="meter grow"><i id="lvl"></i></div></div>`}
     <div class="row" style="margin-top:12px">
       ${P.listening ? `<button class="btn grow" data-act="pstop">Pause</button>` : `<button class="btn grow" data-act="pstart">${P.idx ? 'Continue' : 'Start'}</button>`}
       <button class="btn ghost grow" data-act="demo">▶︎ Hear it</button>
@@ -598,7 +653,7 @@ function renderPlayer() {
     </div>
     <label class="small muted" style="display:block;margin-top:12px">Speed for Hear it and metronome: <b id="bpmv">${P.tempo}</b> beats a minute
       <input type="range" min="40" max="120" step="2" value="${P.tempo}" id="bpm"></label>
-    <p class="small muted">Tip: the app checks the note name, so it is fine if it hears the note an octave off. For chords it listens for any one of the notes. No sound from the app? Turn off silent mode and turn the volume up.</p>
+    <p class="small muted" ${Midi.ok ? 'hidden' : ''}>Tip: the app checks the note name, so it is fine if it hears the note an octave off. For chords it listens for any one of the notes. No sound from the app? Turn off silent mode and turn the volume up.</p>
   </div></div>`;
   const box = $('#staffbox'), i = P.play[P.idx];
   if (box && st.xs[i] != null) box.scrollLeft = Math.max(0, st.xs[i] - box.clientWidth / 3);
@@ -607,10 +662,11 @@ function renderPlayer() {
 ACTIONS.hand = h => { P.hand = h; buildSteps(); renderPlayer(); };
 ACTIONS.prestart = () => { buildSteps(); renderPlayer(); };
 ACTIONS.pnext = () => { if (P.idx < P.play.length) { P.idx++; P.skipped = (P.skipped||0)+1; P.wrong++; if (P.idx >= P.play.length) finishRun(); else renderPlayer(); } };
-ACTIONS.pstop = () => { P.listening = false; Mic.subs.clear(); Mic.stop(); renderPlayer(); };
+ACTIONS.pstop = () => { P.listening = false; P.midi = false; Mic.subs.clear(); Mic.stop(); renderPlayer(); };
 ACTIONS.pstart = async () => {
   if (P.demoTimers) P.demoTimers.forEach(clearTimeout);
   ac();
+  if (Midi.ok) { P.listening = true; P.midi = true; P.hit = new Set(); renderPlayer(); return; }
   const ok = await Mic.start();
   if (!ok) { await micHelp(); return; }
   P.listening = true; P.judgedOnset = Mic.onsetCount; P.judgedPc = -1; renderPlayer();
@@ -637,6 +693,31 @@ function onFrame(f) {
     const sy = $('#say'); if (sy) sy.innerHTML = `That was ${esc(pcName(f.midi))}. Try <span style="color:var(--red)">${esc(s.notes.map(prettyName).join(' + '))}</span><small>Look for the red key below</small>`;
   }
 }
+function onMidiNote(n) {
+  ac();
+  if ($('#kmbox')) { KM.heard = n; KM.tapped = null; kmRedraw(false); return; }
+  if ($('#tapbtn') && P && P.taps && !P.clapMode) { P.taps.push(ac().currentTime); return; }
+  if (Q && !Q.answered && Q.next === flashNext && $('.choices')) { const i = SEMI.indexOf(n % 12); ACTIONS.fans(i >= 0 ? LET[i] : pcName(n), null, true); return; }
+  if (!P || !P.listening || !P.midi || !P.steps || P.idx >= P.play.length) return;
+  const s = curStep(), want = s.notes.map(x => x.midi), nm = s.notes.map(prettyName).join(' + ');
+  if (want.includes(n)) {
+    P.hit.add(n); P.heard = { m: n, ok: true };
+    if (want.every(w => P.hit.has(w))) { P.hit = new Set(); P.right++; P.times.push(performance.now()); P.idx++; if (S.settings.ding !== false) ding(); P.glow = Date.now(); if (P.idx >= P.play.length) { finishRun(); return; } }
+    renderPlayer(); return;
+  }
+  const prev = P.idx > 0 ? P.steps[P.play[P.idx-1]].notes.map(x => x.midi) : [];
+  if (prev.includes(n)) return; // repeating the note just played: no penalty
+  P.wrong++; P.hit = new Set(); P.heard = { m: n, ok: false }; renderPlayer();
+  const sy = $('#say'), sameName = want.some(w => (w - n) % 12 === 0);
+  if (sy) sy.innerHTML = sameName ? `Right note name, wrong place. Try the ${esc(nm)} ${want[0] > n ? 'higher up (to the right)' : 'lower down (to the left)'}<small>Look for the red key below</small>` : `That was ${esc(pcName(n))}. Try <span style="color:var(--red)">${esc(nm)}</span><small>Look for the red key below</small>`;
+}
+Midi.subs.add(onMidiNote);
+ACTIONS.midi = async () => {
+  if (!Midi.supported) return dialog(`<h3>MIDI is not available in this browser</h3><p>iPhone and iPad browsers do not allow web apps to use a MIDI keyboard, so on those the app listens with the microphone instead.</p><p><b>Where MIDI works:</b> the Chrome or Edge browser on a Mac, Windows PC, Chromebook or Android phone or tablet. Plug the keyboard in with a USB cable, open Piano Coach there, and come back to this screen.</p><p class="small muted">With MIDI the app checks every note, the exact octave and both hands together.</p>`);
+  const ok = await Midi.start(); S.settings.midi = true; save();
+  await dialog(ok ? `<h3>Connected ✓</h3><p><b>${esc(Midi.name)}</b> is ready. In any exercise, tap <b>Start</b> and play: the app now checks every note, the exact octave and both hands together. The microphone is not needed.</p>` : `<h3>No MIDI keyboard found</h3><ol class="small"><li>Plug the keyboard into this device with a USB cable (or a USB-MIDI cable if it only has round MIDI sockets).</li><li>Switch the keyboard on.</li><li>If the browser asks to use MIDI devices, choose <b>Allow</b>.</li><li>Open this screen again.</li></ol>`);
+  show();
+};
 function steadiness() {
   // how even the beat was: compares the gap before each note with how long that note should last
   if (P.times.length < 5) return null;
@@ -653,12 +734,12 @@ function measuredBpm() {
   return Math.round(beats / min);
 }
 async function finishRun() {
-  P.listening = false; Mic.subs.clear(); Mic.stop(); P.finished = true;
+  P.listening = false; P.midi = false; Mic.subs.clear(); Mic.stop(); P.finished = true;
   const pct = P.right + P.wrong ? P.right / (P.right + P.wrong) * 100 : 0, bpm = measuredBpm(), st = starsFor(pct);
   const steady = steadiness(); logRun(P.id, P.lesson, pct, { bpm, hand: P.hand, steady });
   chime(); renderPlayer();
   const L = P.lesson ? LESSONS[lessonIdx(P.lesson)] : null, c = L?.criteria || {};
-  const goal = c.min_note_accuracy_pct;
+  const goal = c.min_note_accuracy_pct ? kPct(c.min_note_accuracy_pct) : 0;
   const msg = pct >= 95 ? 'Excellent! Clean run.' : pct >= 85 ? 'Great work.' : pct >= 60 ? 'Good start. Try it once more, slowly.' : 'Keep going. Slow and steady wins.';
   if (st === 3) confetti();
   const go = await dialog(`${starsHtml(st)}<h3>${msg}</h3><p>Accuracy <b>${Math.round(pct)}%</b>${goal ? ` (goal ${goal}%)` : ''}.${bpm ? ` Your speed was about <b>${bpm}</b> beats a minute${c.min_bpm ? ` (goal ${c.min_bpm})` : ''}.` : ''}${steadiness() != null ? ` Steady beat: <b>${steadiness()}%</b>.` : ''}</p>${goal && pct >= goal ? '<p class="pill ok">Counts as a clean run ✓</p>' : ''}`, [['Done', 'close', 'ghost'], ['Play again', 'again']]);
@@ -675,7 +756,7 @@ ACTIONS.demo = () => {
   if (P.listening) ACTIONS.pstop();
   if (P.demoTimers) P.demoTimers.forEach(clearTimeout);
   const a = ac(), spb = 60 / P.tempo; let t = a.currentTime + 0.15, ms = 150; P.demoTimers = [];
-  const hd = holdDurs(P.steps, P.clefs, P.bpb), clefOf = n => P.clefs === 'grand' ? (n.midi >= 60 ? 'treble' : 'bass') : P.clefs;
+  const hd = holdDurs(P.steps, P.clefs, P.bpb), clefOf = n => P.clefs === 'grand' ? (inBass(n) ? 'bass' : 'treble') : P.clefs;
   P.steps.forEach((s, i) => {
     if (!s.rest) s.notes.forEach(n => tone(n.midi, t, s.stacc ? 0.15 : (hd[i][clefOf(n)] ?? s.dur) * spb * 0.95));
     const k = P.play.indexOf(i);
@@ -693,7 +774,7 @@ ACTIONS.metro = () => { if (P.metro) stopMetro(); else startMetro(); renderPlaye
 function parsePattern(p) { return p.replace(/\|/g, ' ').split(/\s+/).filter(Boolean).map(t => t.startsWith('R') ? { rest: true, dur: parseFloat(t.slice(1)) } : { rest: false, dur: parseFloat(t) }); }
 function openRhythm(id, lesson) {
   const ex = EX[id]; practising++;
-  P = { id, lesson, ex, tempo: ex.bpm || 60, pat: parsePattern(ex.pattern), bpb: /3\/4/.test(ex.time) ? 3 : 4 };
+  P = { id, lesson, ex, tempo: ex.bpm || 60, pat: parsePattern(ex.pattern), bpb: /3\/4/.test(ex.time) ? 3 : /2\/4/.test(ex.time) ? 2 : 4 };
   renderRhythm();
 }
 const fmtBeat = d => ({0.5:'½',1.5:'1½',0.25:'¼'})[d] || String(d);
@@ -775,7 +856,7 @@ ACTIONS.qagain = () => { const o = Q; startQuiz({ title: o.title, total: o.total
 ACTIONS.flash = id => {
   const l = id ? LESSONS[lessonIdx(id)] : null, c = l?.criteria || { notes: 'C4 D4 E4 F4 G4 C3 D3 E3 F3 G3', cards: 20, min_pct: 85, max_seconds: 4 };
   const pool = c.notes.split(/\s+/).map(nameToNote);
-  startQuiz({ title: 'Note quiz', total: c.cards, key: '@flash', lesson: id || null, goal: c.min_pct, maxS: c.max_seconds, pool, next: flashNext });
+  startQuiz({ title: 'Note quiz', total: kCards(c.cards), key: '@flash', lesson: id || null, goal: kPct(c.min_pct), maxS: c.max_seconds + (kid() ? 2 : 0), pool, next: flashNext });
 };
 function flashNext() {
   if (Q.i >= Q.total) return endQuiz();
@@ -804,7 +885,7 @@ ACTIONS.fans = (L, b, fromMic) => {
 
 ACTIONS.interval = id => {
   const l = id ? LESSONS[lessonIdx(id)] : null, c = l?.criteria || { intervals: [2,3,4,5], cards: 20, min_pct: 80 };
-  startQuiz({ title: 'Interval quiz', total: c.cards, key: '@interval', lesson: id || null, goal: c.min_pct, pool: c.intervals, next: intNext });
+  startQuiz({ title: 'Interval quiz', total: kCards(c.cards), key: '@interval', lesson: id || null, goal: kPct(c.min_pct), pool: c.intervals, next: intNext });
 };
 const NAMES_INT = { 2: '2nd (step)', 3: '3rd (skip)', 4: '4th', 5: '5th' };
 function intNext() {
@@ -830,7 +911,7 @@ ACTIONS.ians = k => {
 
 ACTIONS.ear = id => {
   const l = id ? LESSONS[lessonIdx(id)] : null, c = l?.criteria || { questions: 10, min_pct: 80 };
-  startQuiz({ title: 'Major or minor?', total: c.questions, key: '@ear', lesson: id || null, goal: c.min_pct, next: earNext });
+  startQuiz({ title: 'Major or minor?', total: kCards(c.questions), key: '@ear', lesson: id || null, goal: kPct(c.min_pct), next: earNext });
 };
 function earNext() {
   if (Q.i >= Q.total) return endQuiz();
@@ -852,10 +933,10 @@ ACTIONS.eans = k => {
 
 /* ---------------- Sight-reading generator (original 4-bar tunes) ---------------- */
 function genTune(level) {
-  const pos = level === 1 ? 'C' : level === 2 ? pick(['C','G']) : pick(['C','Dm']);
-  const scale = { C: ['C4','D4','E4','F4','G4'], G: ['G4','A4','B4','C5','D5'], Dm: ['D4','E4','F4','G4','A4'] }[pos];
-  const bpb = level === 1 ? 4 : level === 2 ? pick([4,3]) : pick([4,2]);
-  const rhythms = { 4: level === 1 ? [[1,1,1,1],[2,1,1],[1,1,2],[2,2],[4]] : [[1,1,1,1],[2,1,1],[1,1,2],[2,2],[1,'R1',1,1],[3,1]], 3: [[1,1,1],[2,1],[3],[1,2]], 2: [[1,1],[2]] }[bpb];
+  const pos = level === 1 ? 'C' : level === 2 ? pick(['C','G']) : level === 3 ? pick(['C','Dm']) : pick(['G','F','Am']);
+  const scale = { C: ['C4','D4','E4','F4','G4'], G: ['G4','A4','B4','C5','D5'], Dm: ['D4','E4','F4','G4','A4'], F: ['F4','G4','A4','Bb4','C5'], Am: ['A4','B4','C5','D5','E5'] }[pos];
+  const bpb = level === 1 ? 4 : level === 2 ? pick([4,3]) : level === 3 ? pick([4,2]) : pick([4,3,2]);
+  const rhythms = { 4: level === 1 ? [[1,1,1,1],[2,1,1],[1,1,2],[2,2],[4]] : [[1,1,1,1],[2,1,1],[1,1,2],[2,2],[1,'R1',1,1],[3,1]].concat(level === 4 ? [[1.5,0.5,1,1],[1,1,1.5,0.5]] : []), 3: [[1,1,1],[2,1],[3],[1,2]], 2: [[1,1],[2]] }[bpb];
   let i = 0, steps = []; const maxLeap = level === 1 ? 1 : 2;
   for (let bar = 0; bar < 4; bar++) {
     const r = bar === 3 ? (bpb === 4 ? pick([[2,2],[4],[1,1,2]]) : bpb === 3 ? [3] : [2]) : pick(rhythms);
@@ -866,7 +947,7 @@ function genTune(level) {
       steps.push(`${scale[i]}:${d}${level === 3 && d === 1 && Math.random() < .2 ? 's' : ''}`);
     });
   }
-  const posName = { C: 'C position', G: 'G position', Dm: 'D minor position' }[pos];
+  const posName = { C: 'C position', G: 'G position', Dm: 'D minor position', F: 'F position (B is flat)', Am: 'A minor position' }[pos];
   return { title: `New tune · ${posName} · ${bpb}/4`, kind: 'song', hand: 'R', bpm: 60, time: `${bpb}/4`, notes: steps.join(' '), note: `Before you play: find your hand position (${posName}), tap the beat, then play slowly without stopping.` };
 }
 ACTIONS.sight = arg => {
@@ -948,7 +1029,7 @@ function viewPractice() {
   </div>
   ${groups.map(([t,k]) => `<h2>${t}</h2><div class="list">${Object.entries(EX).filter(([id,e]) => e.kind === k && !id.startsWith('@')).map(([id,e]) => `<button class="item" data-act="ex" data-arg="${id}|"><span class="ic">♪</span><span class="t">${plain(e.title)}<small>${e.bpm ? e.bpm + ' beats a minute' : ''}${bestStars(id)}</small></span><span class="chev">›</span></button>`).join('')}</div>`).join('')}
   <h2>Picture guides</h2><div class="list">${[['posture','How to sit'],['handShape','Hand shape'],['fingers','Finger numbers'],['findC','Finding C and middle C'],['cRH','Right hand C position'],['cLH','Left hand C position'],['gRH','G position'],['thumbRH','Thumb under (right hand scale)'],['thumbLH','Finger over (left hand scale)']].map(([a,t]) => `<button class="item" data-act="aid" data-arg="${a}"><span class="ic">◐</span><span class="t">${t}</span><span class="chev">›</span></button>`).join('')}</div>
-  <h2>Sight-reading levels</h2><div class="list">${[1,2,3].map(n => `<button class="item" data-act="sight" data-arg="${n}"><span class="ic">${n}</span><span class="t">Level ${n}<small>${esc(EX['sr_level'+n]?.rules||'')}</small></span><span class="chev">›</span></button>`).join('')}</div>
+  <h2>Sight-reading levels</h2><div class="list">${[1,2,3,4].filter(n => EX['sr_level'+n]).map(n => `<button class="item" data-act="sight" data-arg="${n}"><span class="ic">${n}</span><span class="t">Level ${n}<small>${esc(EX['sr_level'+n]?.rules||'')}</small></span><span class="chev">›</span></button>`).join('')}</div>
   </div>`;
 }
 
@@ -1012,7 +1093,7 @@ function currentLevel() {
 function viewLevel(id) {
   const L = LEVELS.levels.find(x => x.id === id); if (!L) return '';
   const li = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  return `<div class="wrap">${backBtn()}<h1>${esc(L.title)}</h1><p class="muted">About ${L.weeks} weeks at ${esc(L.minutes_per_day)} minutes a day. This is an outline; Claude adds detailed daily lessons as you get close.</p>
+  return `<div class="wrap">${backBtn()}<h1>${esc(L.title)}</h1><p class="muted">About ${L.weeks} weeks at ${esc(L.minutes_per_day)} minutes a day. ${L.id === 'g1' && ALL.g1 ? 'Part 1 has interactive daily lessons.' : 'This is an outline; detailed daily lessons are added grade by grade.'}</p>${L.id === 'g1' && ALL.g1 ? `<button class="btn big" data-act="opencourse" data-arg="g1">Open the Grade 1 lessons</button>` : ''}
   <div class="card"><h3>The exam</h3><p class="small">${esc(L.exam)}</p>${L.prerequisite ? `<p class="small"><b>Before you can book:</b> ${esc(L.prerequisite)}</p>` : ''}</div>
   <h2>Your plan</h2>${L.blocks.map((b,i) => `<div class="step on"><h3><span class="pill">Weeks ${esc(b.weeks)}</span> ${esc(b.theme)}</h3>${li(b.focus)}<label class="tick"><input type="checkbox" data-tick="blk-${L.id}:${i}" ${S.notes['blk-'+L.id+':t'+i]?'checked':''}><span>This part is done</span></label></div>`).join('')}
   <h2>Scales and arpeggios</h2>${li(L.technique)}<p class="small muted">Target speeds: ${esc(L.speeds)}.</p>
@@ -1025,13 +1106,14 @@ function viewLevel(id) {
 }
 document.addEventListener('change', e => { const v = e.target.dataset.lvl; if (v) { S.notes['lvl:' + v] = e.target.checked; save(); } });
 ACTIONS.level = id => push(() => viewLevel(id));
+ACTIONS.opencourse = id => { S.course = id; save(); tab = 'course'; stack = []; show(); scrollTo(0, 0); };
 function pathHtml() {
   const path = pathLevels(); if (!path.length) return '';
   const cur = currentLevel();
   return `<h2>Your path to ${esc(goalOf()[1])}</h2><div class="list">
-   <div class="item ${S.beyond || LESSONS.every(l => isDone(l.id)) ? 'done' : 'next'}"><span class="ic">${S.beyond || LESSONS.every(l => isDone(l.id)) ? '✓' : '1'}</span><span class="t">Starter course (12 weeks)<small>Leads to ABRSM Initial Grade</small></span></div>
-   ${path.map((L,i) => { const d = S.notes['lvl:'+L.id], c = cur && cur.id === L.id && (S.beyond || LESSONS.every(l => isDone(l.id)));
-     return `<button class="item ${d?'done':c?'next':''}" data-act="level" data-arg="${L.id}"><span class="ic">${d?'✓':i+2}</span><span class="t">${esc(L.title)}<small>About ${L.weeks} weeks · ${esc(L.minutes_per_day)} min a day</small></span><span class="chev">›</span></button>`; }).join('')}
+   <div class="item ${starterDone() ? 'done' : 'next'}"><span class="ic">${starterDone() ? '✓' : '1'}</span><span class="t">Starter course (12 weeks)<small>Leads to ABRSM Initial Grade</small></span></div>
+   ${path.map((L,i) => { const d = S.notes['lvl:'+L.id], c = cur && cur.id === L.id && starterDone();
+     return `<button class="item ${d?'done':c?'next':''}" data-act="level" data-arg="${L.id}"><span class="ic">${d?'✓':i+2}</span><span class="t">${esc(L.title)}<small>About ${L.weeks} weeks · ${esc(L.minutes_per_day)} min a day${L.id === 'g1' && ALL.g1 ? ' · interactive lessons ready' : ' · outline'}</small></span><span class="chev">›</span></button>`; }).join('')}
   </div>`;
 }
 
@@ -1051,11 +1133,15 @@ function viewProgress() {
   <h2>Settings</h2>
   <label class="tick"><input type="checkbox" id="setnames" ${S.settings.names?'checked':''}><span>Show note names under the music and on the keys (turn off when you can read notes)</span></label>
   <label class="tick"><input type="checkbox" id="setding" ${S.settings.ding !== false ? 'checked' : ''}><span>Soft “ding” when you play a right note</span></label>
+  <p style="margin:14px 0 6px"><b>Learner</b> <span class="small muted">${esc(me().name || 'no name yet')}</span></p><div class="seg"><button class="${kid()?'on':''}" data-act="kidmode" data-arg="1">Child mode</button><button class="${kid()?'':'on'}" data-act="kidmode" data-arg="0">Teenager or adult</button></div><p class="small muted">Child mode: shorter lessons, one good run to pass, gentler pass marks, bigger text.</p>
   <p style="margin:14px 0 6px"><b>Daily practice goal</b> <span class="small muted">(10 minutes suits young children)</span></p><div class="seg">${[5,10,15,20,30].map(n => `<button class="${dailyGoal()===n?'on':''}" data-act="goalmin" data-arg="${n}">${n} min</button>`).join('')}</div>
   <div class="list" style="margin-top:8px"><button class="item" data-act="goal"><span class="t">My goal and starting level<small>${esc(goalOf()[1])}</small></span><span class="chev">›</span></button>
+  <button class="item" data-act="who"><span class="t">Switch or add a learner<small>${PROF.list.length} on this device</small></span><span class="chev">›</span></button>
+  <button class="item" data-act="rename"><span class="t">Change this learner\u2019s name</span><span class="chev">›</span></button>
   <button class="item" data-act="mictest"><span class="t">Microphone check and sensitivity</span><span class="chev">›</span></button>
+  <button class="item" data-act="midi"><span class="t">MIDI keyboard (USB cable)<small>${Midi.ok ? 'Connected: ' + esc(Midi.name) : Midi.supported ? 'Not connected' : 'Not available in this browser'}</small></span><span class="chev">›</span></button>
   <button class="item" data-act="backup"><span class="t">Back up or move progress<small>For moving between iPhone and iPad</small></span><span class="chev">›</span></button>
-  <button class="item" data-act="reset"><span class="t">Start again from zero</span><span class="chev">›</span></button></div>
+  <button class="item" data-act="reset"><span class="t">Start again from zero<small>This learner only</small></span><span class="chev">›</span></button>${PROF.list.length > 1 ? `<button class="item" data-act="delprof"><span class="t">Remove this learner</span><span class="chev">›</span></button>` : ''}</div>
   <p class="small muted" style="margin-top:20px">Piano Coach ${APP_VERSION} · Course ${esc(C.meta.version)} · Made with Claude. Your progress and sound stay on this device.</p></div>`;
 }
 ACTIONS.goalmin = n => { S.settings.goalMin = +n; save(); show(); };
@@ -1068,7 +1154,7 @@ function weeklyReport() {
   const d = new Date(), mins = []; for (let i = 6; i >= 0; i--) { const x = new Date(d); x.setDate(d.getDate()-i); mins.push(`${x.toLocaleDateString('en-GB',{weekday:'short'})} ${Math.round(S.minutes[todayKey(x)]||0)}`); }
   const nl = nextLesson();
   const notes = Object.entries(S.notes).filter(([k,v]) => typeof v === 'string' && v.trim()).slice(-6).map(([k,v]) => `- ${k}: ${v.trim()}`);
-  return [`Piano Coach weekly report (${todayKey()})`, `Minutes per day: ${mins.join(', ')} (total ${weekMinutes()})`, `Streak: ${streak()} days`, `Goal: ${goalOf()[1]}${S.start ? ` (started as: ${START.find(x=>x[0]===S.start)?.[1]})` : ''}`,
+  return [`Piano Coach weekly report (${todayKey()})${me().name ? ' for ' + me().name : ''}${kid() ? ' (child mode)' : ''}`, `Minutes per day: ${mins.join(', ')} (total ${weekMinutes()})`, `Streak: ${streak()} days`, `Course: ${courseTitle()}`, `Goal: ${goalOf()[1]}${S.start ? ` (started as: ${START.find(x=>x[0]===S.start)?.[1]})` : ''}`,
     `Lessons finished this week: ${lessons.map(l => `${l.id} ${l.title}`).join('; ') || 'none'}`, `Next lesson: ${nl.id} ${nl.title}`,
     `Results (best / runs):`, ...Object.entries(by).map(([k,rs]) => `- ${runTitle(k)}: best ${Math.max(...rs.map(r=>r.pct))}%, ${rs.length} runs${rs.some(r=>r.bpm)?`, top speed ${Math.max(...rs.map(r=>r.bpm||0))} bpm`:''}`),
     ...(notes.length ? ['My notes:', ...notes] : []), `How I feel / questions for Claude: (type here)`].join('\n');
@@ -1090,7 +1176,7 @@ document.addEventListener('click', async e => {
   try { const obj = JSON.parse(decodeURIComponent(escape(atob(ta.value.trim())))); if (!obj || !obj.done) throw 0; S = Object.assign(blank(), obj); save(); setTimeout(() => { dialog('<h3>Restored ✓</h3>'); show(); }, 50); }
   catch { setTimeout(() => dialog('<h3>That code didn\u2019t work</h3><p>Copy the whole backup code and try again.</p>'), 50); }
 }, true);
-ACTIONS.reset = async () => { const ok = await dialog('<h3>Start again from zero?</h3><p>This clears all lessons, scores and minutes on this device. It cannot be undone.</p>', [['Cancel', false, 'ghost'], ['Clear everything', true]]); if (ok) { S = blank(); S.onboarded = true; save(); show(); } };
+ACTIONS.reset = async () => { const ok = await dialog('<h3>Start again from zero?</h3><p>This clears all lessons, scores and minutes for this learner on this device. It cannot be undone.</p>', [['Cancel', false, 'ghost'], ['Clear everything', true]]); if (ok) { S = blank(); S.onboarded = true; S.who = true; save(); show(); } };
 
 /* ---------------- Welcome ---------------- */
 async function pickGoal(first) {
@@ -1106,24 +1192,55 @@ async function pickStart() {
 function applyStart(id) {
   const st = START.find(x => x[0] === id); if (!st) return;
   S.start = id; S.beyond = !st[3];
-  const upto = st[3] ? lessonIdx(st[3]) : LESSONS.length;
-  LESSONS.forEach((l, i) => { if (i < upto && !S.done[l.id]) S.done[l.id] = -1; if (i >= upto && S.done[l.id] === -1) delete S.done[l.id]; });
+  const SL = ALL.starter.lessons, upto = st[3] ? SL.findIndex(l => l.id === st[3]) : SL.length; S.course = null;
+  SL.forEach((l, i) => { if (i < upto && !S.done[l.id]) S.done[l.id] = -1; if (i >= upto && S.done[l.id] === -1) delete S.done[l.id]; });
   save();
 }
 ACTIONS.goal = async () => { const g = await pickGoal(false); if (g) { S.goal = g; save(); } const st = g ? await pickStart() : null; if (st) applyStart(st); show(); };
+async function askWho(title) {
+  const r = await dialog(`<h2 style="margin-top:0">${title}</h2><label class="small"><b>First name</b> (so the app knows whose progress this is)<input type="text" data-field maxlength="20" autocomplete="off" value="${esc(me().name || '')}" style="margin-top:6px"></label><p style="margin:14px 0 4px"><b>Who is learning?</b></p><p class="small muted">Child mode gives shorter lessons, gentler pass marks and bigger text. You can change it later in Progress.</p>`, [['A child (about 5 to 10)', 'kid'], ['A teenager or adult', 'adult']]);
+  return { name: String(dialog.field || '').trim().slice(0, 20), kid: r === 'kid' };
+}
 async function welcome() {
-  await dialog(`<h1>Welcome to Piano Coach</h1><p>Your own piano teacher in your pocket.</p><ul><li><b>One short lesson a day</b>, 15 to 20 minutes.</li><li><b>The app listens</b> to your piano and waits for the right note.</li><li><b>Everything saves</b> on this device. Nothing you play is recorded or sent anywhere.</li><li><b>For young children:</b> a grown-up should sit alongside and read the steps aloud.</li></ul><p class="small muted">Tip: put your phone or iPad on the piano\u2019s music stand.</p>`, [['Let\u2019s start', true]]);
+  await dialog(`<h1>Welcome to Piano Coach</h1><p>Your own piano teacher in your pocket.</p><ul><li><b>One short lesson a day</b>, 10 to 20 minutes.</li><li><b>The app listens</b> to your piano and waits for the right note.</li><li><b>Read to me:</b> every lesson step can be read aloud.</li><li><b>Everything saves</b> on this device. Nothing you play is recorded or sent anywhere.</li></ul><p class="small muted">Tip: put your phone or iPad on the piano\u2019s music stand. A grown-up should sit with a young child for the first lessons.</p>`, [['Let\u2019s start', true]]);
+  if (!S.who) { const w = await askWho('Who is this for?'); Object.assign(me(), w); S.who = true; if (w.kid && S.settings.goalMin === 15) S.settings.goalMin = 10; saveProf(); save(); }
   const g = await pickGoal(true); if (g) S.goal = g;
   const st = await pickStart(); if (st) applyStart(st);
   S.onboarded = true; save(); show();
-  if (S.goal && goalRank(S.goal) >= goalRank('g4')) dialog(`<h3>A big goal. Great!</h3><p>Everyone builds on the same basics, so the app gives you the starter course first. Then you follow a grade-by-grade plan, shown in the Course tab.</p><p class="small muted">From about Grade 4, a USB-MIDI cable (so the app hears every note exactly) and some lessons with a human teacher will help a lot.</p>`);
+  if (S.goal && goalRank(S.goal) >= goalRank('g4')) dialog(`<h3>A big goal. Great!</h3><p>Everyone builds on the same basics, so the app gives you the starter course first, then Grade 1 lessons. After that you follow a grade-by-grade plan, shown in the Course tab.</p><p class="small muted">From about Grade 4, a USB-MIDI cable (so the app hears every note exactly) and some lessons with a human teacher will help a lot.</p>`);
 }
+function switchProfile(id) { save(); stopAll(); $('#layer').innerHTML = ''; PROF.cur = id; saveProf(); loadS(); tab = 'today'; stack = []; show(); scrollTo(0, 0); if (!S.onboarded) welcome(); }
+ACTIONS.who = async () => {
+  const r = await dialog(`<h2 style="margin-top:0">Who is playing?</h2><p class="small muted">Each learner has their own lessons, stars and streak on this device.</p><div class="list">${PROF.list.map(x => `<button class="item ${x.id === PROF.cur ? 'next' : ''}" data-prof="${x.id}"><span class="ic">${x.kid ? '🧒' : '🙂'}</span><span class="t">${esc(x.name || 'Learner')}<small>${x.kid ? 'Child mode' : 'Teenager or adult'}${x.id === PROF.cur ? ' · playing now' : ''}</small></span></button>`).join('')}</div>`, [['Close', null, 'ghost'], ['Add a learner', 'add']]);
+  if (r === 'add') {
+    if (PROF.list.length >= 6) return dialog('<h3>Six learners is the limit</h3><p>Remove one in Progress, under Settings, to add another.</p>');
+    save(); const id = 'p' + Date.now(); PROF.list.push({ id, name: '', kid: false }); PROF.cur = id; loadS();
+    const w = await askWho('New learner'); Object.assign(me(), w); S.who = true; if (w.kid) S.settings.goalMin = 10; saveProf(); save(); tab = 'today'; stack = []; show(); scrollTo(0, 0); welcome();
+  } else if (r && r !== PROF.cur) switchProfile(r);
+};
+document.addEventListener('click', e => { const b = e.target.closest('.modal [data-prof]'); if (!b) return; const m = b.closest('.modal'); m.remove(); m._res?.(b.dataset.prof); }, true);
+ACTIONS.kidmode = v => { me().kid = v === '1'; saveProf(); show(); };
+ACTIONS.rename = async () => { const r = await dialog(`<h3>Learner name</h3><input type="text" data-field maxlength="20" value="${esc(me().name || '')}">`, [['Cancel', false, 'ghost'], ['Save', true]]); if (r) { me().name = String(dialog.field || '').trim().slice(0, 20); saveProf(); show(); } };
+ACTIONS.delprof = async () => {
+  if (PROF.list.length < 2) return;
+  const ok = await dialog(`<h3>Remove ${esc(me().name || 'this learner')}?</h3><p>This clears this learner\u2019s lessons, scores and minutes on this device. Other learners are not touched. It cannot be undone.</p>`, [['Cancel', false, 'ghost'], ['Remove learner', true]]);
+  if (!ok) return; const id = PROF.cur;
+  PROF.list = PROF.list.filter(x => x.id !== id);
+  try {
+    localStorage.removeItem(keyOf(id));
+    if (id === 'p1') { const keep = PROF.list[0]; localStorage.setItem(KEY, localStorage.getItem(keyOf(keep.id)) || '{}'); localStorage.removeItem(keyOf(keep.id)); keep.id = 'p1'; } // the first slot uses the original storage key
+  } catch {}
+  PROF.cur = PROF.list[0].id; saveProf(); loadS(); tab = 'today'; stack = []; show();
+};
 
 /* ---------------- Start ---------------- */
-Promise.all([fetch('course.json').then(r => r.json()), fetch('levels.json').then(r => r.json()).catch(() => ({ levels: [] }))]).then(([data, lv]) => {
-  C = data; LESSONS = data.lessons; EX = data.exercises; LEVELS = lv; show();
+Promise.all([fetch('course.json').then(r => r.json()), fetch('levels.json').then(r => r.json()).catch(() => ({ levels: [] })), fetch('grade1.json').then(r => r.json()).catch(() => null)]).then(([data, lv, g1]) => {
+  ALL = { starter: data }; EX = Object.assign({}, data.exercises);
+  if (g1 && g1.lessons) { ALL.g1 = g1; Object.assign(EX, g1.exercises); }
+  LEVELS = lv; useCourse(); show();
+  if (S.settings.midi) Midi.start();
   if (!S.onboarded) welcome();
-}).catch(() => { $('#app').innerHTML = '<div class="wrap"><h1>Piano Coach</h1><p>Could not load lessons. Check your internet connection and reopen the app.</p></div>'; });
+}).catch(e => { console.error(e); $('#app').innerHTML = '<div class="wrap"><h1>Piano Coach</h1><p>Could not load lessons. Check your internet connection and reopen the app.</p></div>'; });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 window.__pc = { parseNotes, yin, genTune, S: () => S, Mic };
 }
