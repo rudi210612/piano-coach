@@ -1,7 +1,7 @@
 /* Piano Coach v1 — original code for Rudi's piano course. No external libraries. */
 {
 'use strict';
-const APP_VERSION = '1.7.1';
+const APP_VERSION = '1.8.0';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -197,16 +197,22 @@ const START = [
 ];
 const goalOf = () => GOALS.find(g => g[0] === S.goal) || GOALS[1];
 const goalRank = id => GOALS.findIndex(g => g[0] === id);
-/* courses: the 12-week starter course, then Grade 1 lessons. Lesson ids are unique across courses. */
-let ALL = {}, CUR = 'starter';
+/* One path, easiest first: the 12-week starter course (weeks 1-12, leads to Initial Grade),
+   then Grade 1 lessons part 1 (shown as weeks 13-20). Lesson ids are unique across stages, so saved progress is unchanged. */
+let ALL = {};
 const starterDone = () => S.beyond || (ALL.starter ? ALL.starter.lessons.every(l => isDone(l.id)) : false);
-function courseId() {
-  if (S.course && ALL[S.course]) return S.course;
-  if (ALL.g1 && goalRank(goalOf()[0]) >= goalRank('g1') && S.start !== 'adv' && starterDone()) return 'g1';
-  return 'starter';
+function joinCourses(st, g1) {
+  const stages = [{ id: 'starter', title: 'Starter course', from: 1, to: st.weeks.length, flag: st.meta.flag || 'Initial Grade exam' }];
+  if (!g1) return Object.assign({}, st, { stages, meta: Object.assign({}, st.meta, { title: 'the starter course' }) });
+  const off = st.weeks.length;
+  stages.push({ id: 'g1', title: 'Grade 1 lessons, part 1', from: off + 1, to: off + g1.weeks.length, flag: g1.meta.flag || 'Grade 1' });
+  return { meta: Object.assign({}, st.meta, { title: 'the starter course to Grade 1', flag: g1.meta.flag || 'Grade 1' }), stages,
+    weeks: st.weeks.concat(g1.weeks.map(w => Object.assign({}, w, { week: w.week + off }))),
+    lessons: st.lessons.concat(g1.lessons.map(l => Object.assign({}, l, { week: l.week + off }))) };
 }
-function useCourse() { if (!ALL.starter) return; CUR = courseId(); C = ALL[CUR]; LESSONS = C.lessons; }
-const courseTitle = () => C.meta.title || 'the 12-week starter course';
+function useCourse() { if (!ALL.starter) return; C = joinCourses(ALL.starter, ALL.g1); LESSONS = C.lessons; }
+const stageOf = week => C.stages.find(g => week >= g.from && week <= g.to) || C.stages[0];
+const courseTitle = () => C.meta.title;
 function nextLesson() { return LESSONS.find(l => !isDone(l.id)) || LESSONS[LESSONS.length-1]; }
 function unlocked(l) { const i = lessonIdx(l.id); return i === 0 || isDone(l.id) || isDone(LESSONS[i-1].id) || S.done['skip:'+l.id]; }
 const playable = id => EX[id] && ['play_along','scale','song'].includes(EX[id].kind);
@@ -310,7 +316,7 @@ function viewToday() {
   const l = nextLesson(), doneN = LESSONS.filter(x => isDone(x.id)).length;
   const todayMin = Math.round(S.minutes[todayKey()] || 0);
   const mins = Object.values(l.minutes||{}).reduce((a,b)=>a+kMin(b),0);
-  const pct = Math.round(doneN/LESSONS.length*100), beyond = S.beyond && CUR === 'starter';
+  const pct = Math.round(doneN/LESSONS.length*100), beyond = S.beyond && LESSONS.every(l => isDone(l.id));
   const stave = `<div class="stave" aria-hidden="true"><span class="clef">\u{1D11E}</span><span class="notes">\u2669 \u266A</span></div>`;
   return `<div class="wrap">
   <div class="row" style="flex-wrap:nowrap"><h1 class="grow">${me().name ? `Hello, <em>${esc(me().name)}.</em>` : 'Hello, <em>ready to play?</em>'}</h1><button class="chip" data-act="who" aria-label="Switch learner"><i>${esc((me().name || 'L')[0].toUpperCase())}</i>${esc(me().name || 'Learner')} \u25BE</button></div>
@@ -348,7 +354,9 @@ function journeySVG() {
     s += `<a href="#week-${w}" aria-label="Week ${w}"><circle cx="${x}" cy="${y}" r="${here ? 21 : 18}" fill="${full ? '#1f7a4a' : here ? 'var(--red)' : 'var(--bg)'}" stroke="${full ? '#1f7a4a' : here ? 'var(--red)' : 'var(--line)'}" stroke-width="3"/>
       ${dn && !full ? `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#1f7a4a" stroke-width="4" stroke-dasharray="${113*dn/ls.length} 113" transform="rotate(-90 ${x} ${y})"/>` : ''}
       <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${full || here ? '#fff' : 'currentColor'}">${full ? '✓' : w}</text></a>`;
-    if (here) s += `<text x="${x}" y="${y - 28}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">you are here</text>`; });
+    if (here) s += `<text x="${x}" y="${y - 28}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">you are here</text>`;
+    const mile = C.stages.find(g => g.to === w && i < LAST);
+    if (mile && !here) s += `<text x="${x}" y="${y - 27}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">\u2605 ${esc(mile.flag.replace(' exam', ''))}</text>`; });
   s += `<g transform="translate(${flag[0]} ${flag[1]})"><line x1="0" y1="14" x2="0" y2="-22" stroke="currentColor" stroke-width="3"/><path d="M0 -22 L26 -14 L0 -6Z" fill="var(--red)"/><text x="${flag[0] > 170 ? -10 : 34}" y="8" text-anchor="${flag[0] > 170 ? 'end' : 'start'}" font-size="14" font-weight="800" fill="currentColor">${esc(C.meta.flag || 'Initial Grade exam')}</text></g>`;
   return `<div class="card" style="padding:8px"><svg viewBox="0 0 ${W} ${flag[1] + 30}" style="width:100%;height:auto;color:var(--ink)" role="img" aria-label="Journey map: ${NW} weeks to ${esc(C.meta.flag || 'the Initial Grade exam')}">${s}</svg></div>`;
 }
@@ -358,17 +366,19 @@ function viewCourse() {
       return `<button class="item ${dn?'done':nx?'next':lk?'locked':''}" data-act="lesson" data-arg="${l.id}"><span class="ic">${dn?'\u2713':lk?'\u{1F512}\uFE0E':l.day}</span><span class="t">${plain(l.title)}<small>${dn && S.done[l.id] !== -1 ? starRow(lessonStars(l)) + ' \u00B7 ' : ''}${plain(l.goal)}</small></span><span class="chev">\u203A</span></button>`; }).join('')}</div>`;
   const wkInfo = w => { const ls = LESSONS.filter(l => l.week === w.week); return [ls, ls.filter(l => isDone(l.id)).length]; };
   const cw = C.weeks.find(w => w.week === cur) || C.weeks[0], [cls, cd] = wkInfo(cw);
-  return `<div class="wrap"><h1>Your course</h1>${ALL.g1 ? `<div class="seg" style="margin:8px 0"><button class="${CUR==='starter'?'on':''}" data-act="course" data-arg="starter">Starter course</button><button class="${CUR==='g1'?'on':''}" data-act="course" data-arg="g1">Grade 1 lessons</button></div>` : ''}
-  <p class="muted">${C.weeks.length} weeks \u00B7 6 short lessons a week \u00B7 finish a lesson to open the next${CUR === 'g1' ? '. Part 1 of Grade 1: scales, reading and eight pieces. The exam pieces come from the ABRSM book.' : ''}</p>
-  <div class="eyebrow" style="margin-top:20px">This week \u00B7 ${cd} of ${cls.length} done</div>
+  const stageList = C.stages.map((g, gi) => { const wks = C.weeks.filter(w => w.week >= g.from && w.week <= g.to), ls = LESSONS.filter(l => l.week >= g.from && l.week <= g.to), dn = ls.filter(l => isDone(l.id)).length;
+    return `<div class="stage"><span class="eyebrow">Stage ${gi + 1} \u00B7 weeks ${g.from}\u2013${g.to} \u00B7 ${dn} of ${ls.length} done</span><h3>${esc(g.title)}</h3><p class="small muted">Ends with: ${esc(g.flag)}${g.id === 'g1' && LEVELS.levels.some(L => L.id === 'g1') ? ` \u00B7 <button class="link small" data-act="level" data-arg="g1" style="min-height:auto">Grade 1 exam details</button>` : ''}</p></div>
+    <div class="list">${wks.filter(w => w.week !== cw.week).map(w => { const [wl, d] = wkInfo(w);
+      return `<details class="wk" id="week-${w.week}"><summary><span class="ic ${d===wl.length?'done':''}">${d===wl.length?'\u2713':w.week}</span><span class="t">${esc(w.theme)}<small>Week ${w.week} \u00B7 ${d} of ${wl.length} done</small></span><span class="chev">\u203A</span></summary>${lessonList(wl)}</details>`; }).join('')}${cw.week >= g.from && cw.week <= g.to ? `<p class="small muted" style="margin:0 4px">Week ${cw.week} is this week, shown at the top.</p>` : ''}</div>`; }).join('');
+  return `<div class="wrap"><h1>Your course</h1>
+  <p class="muted">${C.stages.length > 1 ? `One path from your first lesson to Grade 1, easiest first. ` : ''}${C.weeks.length} weeks \u00B7 6 short lessons a week \u00B7 finish a lesson to open the next.</p>
+  <div class="eyebrow" style="margin-top:20px">This week \u00B7 ${esc(stageOf(cw.week).title)} \u00B7 ${cd} of ${cls.length} done</div>
   <h2 id="week-${cw.week}" style="margin-top:2px">Week ${cw.week}: ${esc(cw.theme)}</h2>${lessonList(cls)}
   <h2>Your journey</h2>${journeySVG()}
-  <h2>All weeks</h2><div class="list">${C.weeks.filter(w => w.week !== cw.week).map(w => { const [ls, d] = wkInfo(w);
-    return `<details class="wk" id="week-${w.week}"><summary><span class="ic ${d===ls.length?'done':''}">${d===ls.length?'\u2713':w.week}</span><span class="t">${esc(w.theme)}<small>Week ${w.week} \u00B7 ${d} of ${ls.length} done</small></span><span class="chev">\u203A</span></summary>${lessonList(ls)}</details>`; }).join('')}</div>
+  <h2>All weeks</h2>${stageList}
   ${pathHtml()}</div>`;
 }
 document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#week-"]'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return; if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-ACTIONS.course = id => { S.course = id; save(); show(); scrollTo(0, 0); };
 ACTIONS.lesson = async id => {
   const l = LESSONS[lessonIdx(id)];
   if (!unlocked(l)) {
@@ -1093,7 +1103,7 @@ function currentLevel() {
 function viewLevel(id) {
   const L = LEVELS.levels.find(x => x.id === id); if (!L) return '';
   const li = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
-  return `<div class="wrap">${backBtn()}<h1>${esc(L.title)}</h1><p class="muted">About ${L.weeks} weeks at ${esc(L.minutes_per_day)} minutes a day. ${L.id === 'g1' && ALL.g1 ? 'Part 1 has interactive daily lessons.' : 'This is an outline; detailed daily lessons are added grade by grade.'}</p>${L.id === 'g1' && ALL.g1 ? `<button class="btn big" data-act="opencourse" data-arg="g1">Open the Grade 1 lessons</button>` : ''}
+  return `<div class="wrap">${backBtn()}<h1>${esc(L.title)}</h1><p class="muted">About ${L.weeks} weeks at ${esc(L.minutes_per_day)} minutes a day. ${L.id === 'g1' && ALL.g1 ? 'Part 1 is in your course as weeks 13 to 20, with daily lessons.' : 'This is an outline; detailed daily lessons are added grade by grade.'}</p>${L.id === 'g1' && ALL.g1 ? `<button class="btn big" data-act="opencourse" data-arg="g1">Open the Grade 1 lessons</button>` : ''}
   <div class="card"><h3>The exam</h3><p class="small">${esc(L.exam)}</p>${L.prerequisite ? `<p class="small"><b>Before you can book:</b> ${esc(L.prerequisite)}</p>` : ''}</div>
   <h2>Your plan</h2>${L.blocks.map((b,i) => `<div class="step on"><h3><span class="pill">Weeks ${esc(b.weeks)}</span> ${esc(b.theme)}</h3>${li(b.focus)}<label class="tick"><input type="checkbox" data-tick="blk-${L.id}:${i}" ${S.notes['blk-'+L.id+':t'+i]?'checked':''}><span>This part is done</span></label></div>`).join('')}
   <h2>Scales and arpeggios</h2>${li(L.technique)}<p class="small muted">Target speeds: ${esc(L.speeds)}.</p>
@@ -1106,14 +1116,13 @@ function viewLevel(id) {
 }
 document.addEventListener('change', e => { const v = e.target.dataset.lvl; if (v) { S.notes['lvl:' + v] = e.target.checked; save(); } });
 ACTIONS.level = id => push(() => viewLevel(id));
-ACTIONS.opencourse = id => { S.course = id; save(); tab = 'course'; stack = []; show(); scrollTo(0, 0); };
+ACTIONS.opencourse = () => { tab = 'course'; stack = []; show(); scrollTo(0, 0); };
 function pathHtml() {
-  const path = pathLevels(); if (!path.length) return '';
+  const path = pathLevels().filter(L => goalRank(L.id) > goalRank('g1')); if (!path.length) return '';
   const cur = currentLevel();
-  return `<h2>Your path to ${esc(goalOf()[1])}</h2><div class="list">
-   <div class="item ${starterDone() ? 'done' : 'next'}"><span class="ic">${starterDone() ? '✓' : '1'}</span><span class="t">Starter course (12 weeks)<small>Leads to ABRSM Initial Grade</small></span></div>
-   ${path.map((L,i) => { const d = S.notes['lvl:'+L.id], c = cur && cur.id === L.id && starterDone();
-     return `<button class="item ${d?'done':c?'next':''}" data-act="level" data-arg="${L.id}"><span class="ic">${d?'✓':i+2}</span><span class="t">${esc(L.title)}<small>About ${L.weeks} weeks · ${esc(L.minutes_per_day)} min a day${L.id === 'g1' && ALL.g1 ? ' · interactive lessons ready' : ' · outline'}</small></span><span class="chev">›</span></button>`; }).join('')}
+  return `<h2>After Grade 1: your plan to ${esc(goalOf()[1])}</h2><p class="small muted">Outlines for now. Daily lessons are added grade by grade.</p><div class="list">
+   ${path.map(L => { const d = S.notes['lvl:'+L.id], c = cur && cur.id === L.id && starterDone();
+     return `<button class="item ${d?'done':c?'next':''}" data-act="level" data-arg="${L.id}"><span class="ic">${d?'\u2713':(L.id === 'dip' ? '\u2605' : L.id.slice(1))}</span><span class="t">${esc(L.title)}<small>About ${L.weeks} weeks \u00B7 ${esc(L.minutes_per_day)} min a day</small></span><span class="chev">\u203A</span></button>`; }).join('')}
   </div>`;
 }
 
@@ -1192,7 +1201,7 @@ async function pickStart() {
 function applyStart(id) {
   const st = START.find(x => x[0] === id); if (!st) return;
   S.start = id; S.beyond = !st[3];
-  const SL = ALL.starter.lessons, upto = st[3] ? SL.findIndex(l => l.id === st[3]) : SL.length; S.course = null;
+  const SL = LESSONS, upto = st[3] ? SL.findIndex(l => l.id === st[3]) : id === 'adv' ? SL.length : ALL.starter.lessons.length; delete S.course;
   SL.forEach((l, i) => { if (i < upto && !S.done[l.id]) S.done[l.id] = -1; if (i >= upto && S.done[l.id] === -1) delete S.done[l.id]; });
   save();
 }
