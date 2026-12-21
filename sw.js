@@ -1,5 +1,5 @@
 // Piano Coach offline cache: network first, fall back to the saved copy.
-const CACHE = 'piano-coach-v5';
+const CACHE = 'piano-coach-v6';
 const FILES = ['./', 'index.html', 'app.js', 'aids.js', 'levels.json', 'course.json', 'grade1.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', 'fonts/inter-latin.woff2', 'fonts/playfair-800-latin.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
