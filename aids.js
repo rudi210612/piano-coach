@@ -1,6 +1,6 @@
 /* Piano Coach picture guides: original animated drawings (SVG + CSS). */
 window.AIDS = (() => {
-  const SK = '#f1c8a8', SKD = '#c98f6c', INK = '#1b1a19', RED = '#b3262e', OK = '#1f7a4a', BLUE = '#2457c5';
+  const SK = '#f1c8a8', SKD = '#c98f6c', INK = '#1b1a19', RED = '#C8321C', OK = '#1f7a4a', BLUE = '#2457c5';
   const css = `<style>
   .aid{width:100%;height:auto;display:block;background:#fff;border-radius:16px}
   .ab{animation:abA 6s infinite}.ag{animation:agA 6s infinite}

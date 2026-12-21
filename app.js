@@ -1,7 +1,7 @@
 /* Piano Coach v1 — original code for Rudi's piano course. No external libraries. */
 {
 'use strict';
-const APP_VERSION = '1.6.0';
+const APP_VERSION = '1.7.0';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -105,7 +105,7 @@ function ding() { const a = ac(), t = a.currentTime, o = a.createOscillator(), g
 function confetti() {
   const L = document.createElement('div'); L.setAttribute('aria-hidden', 'true'); L.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const cols = ['#b3262e','#e0a200','#1f7a4a','#2457c5','#ff7a8a'];
+  const cols = ['#C8321C','#e0a200','#1f7a4a','#2457c5','#ff7a8a'];
   for (let i = 0; i < 60; i++) { const d = document.createElement('i'), x = Math.random()*100, dx = (Math.random()-.5)*40, r = Math.random()*720;
     d.style.cssText = `position:absolute;left:${x}%;top:-12px;width:8px;height:12px;border-radius:2px;background:${cols[i%5]};transition:transform ${1.6+Math.random()}s cubic-bezier(.2,.6,.4,1),opacity 2.4s`;
     L.appendChild(d); requestAnimationFrame(() => requestAnimationFrame(() => { d.style.transform = `translate(${dx}vw,${105}vh) rotate(${r}deg)`; d.style.opacity = '.2'; })); }
@@ -299,47 +299,41 @@ function streak() { return streakInfo().n; }
 const dailyGoal = () => +S.settings.goalMin || 15;
 function ring(min) {
   const DAILY_GOAL = dailyGoal(), p = clamp(min / DAILY_GOAL, 0, 1), r = 26, c = 2 * Math.PI * r;
-  return `<svg width="64" height="64" viewBox="0 0 64 64" aria-label="${Math.round(min)} of ${DAILY_GOAL} minutes"><circle cx="32" cy="32" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p >= 1 ? '#1f7a4a' : '#b3262e'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">${Math.round(min)}</text></svg>`;
+  return `<svg width="64" height="64" viewBox="0 0 64 64" aria-label="${Math.round(min)} of ${DAILY_GOAL} minutes"><circle cx="32" cy="32" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="${p >= 1 ? '#1f7a4a' : 'var(--red)'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 32 32)"/><text x="32" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">${Math.round(min)}</text></svg>`;
 }
 const FLAME = on => `<svg width="34" height="40" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 1c1 5 7 7 7 15a7 7 0 0 1-14 0c0-4 2-6 3-8 0 3 1 4 2 4 0-4-1-7 2-11z" fill="${on ? '#ff7a1a' : '#cfc8c2'}"/><path d="M12 13c.5 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1.5.6 2 1 2 0-2-.5-4 1-6z" fill="${on ? '#ffd23f' : '#e9e4df'}"/></svg>`;
 function weekMinutes() { let t = 0; const d = new Date(); for (let i = 0; i < 7; i++) { t += S.minutes[todayKey(d)] || 0; d.setDate(d.getDate()-1); } return Math.round(t); }
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 
-function goalNote() {
-  const r = goalRank(goalOf()[0]);
-  if (CUR === 'g1') return 'You are on the Grade 1 lessons (part 1: new technique and reading). The full Grade 1 plan is in the Course tab.';
-  if (S.beyond) return 'You are past the starter course. Your grade-by-grade plan is in the Course tab.';
-  if (r <= 1) return 'Your course: the 12-week starter course, which leads to the Initial Grade exam.';
-  return `Step 1: the 12-week starter course builds the basics. Then one grade at a time up to ${esc(goalOf()[1])}: see the plan in the Course tab.`;
-}
 function viewToday() {
-  const l = nextLesson(), wk = C.weeks.find(w => w.week === l.week), doneN = LESSONS.filter(x => isDone(x.id)).length;
+  const l = nextLesson(), doneN = LESSONS.filter(x => isDone(x.id)).length;
   const todayMin = Math.round(S.minutes[todayKey()] || 0);
   const mins = Object.values(l.minutes||{}).reduce((a,b)=>a+kMin(b),0);
+  const pct = Math.round(doneN/LESSONS.length*100), beyond = S.beyond && CUR === 'starter';
+  const stave = `<div class="stave" aria-hidden="true"><span class="clef">\u{1D11E}</span><span class="notes">\u2669 \u266A</span></div>`;
   return `<div class="wrap">
-  <div class="row" style="flex-wrap:nowrap"><h1 class="grow">${me().name ? `Hello, ${esc(me().name)}!` : 'Hello, ready to play?'}</h1><button class="btn sm ghost" data-act="who" aria-label="Switch learner">👤 ${esc(me().name || 'Learner')} ▾</button></div>
-  <p class="muted">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</p>
-  ${S.beyond && CUR === 'starter' ? `<div class="hero"><h1 style="color:#fff">Today\u2019s practice</h1><p>Your level is past the starter course. Try a fresh sight-reading tune, then your own pieces with the speed ladder.</p>${currentLevel() ? `<button class="btn white big" data-act="level" data-arg="${currentLevel().id}">Open my ${esc(currentLevel().title)} plan</button><div style="height:8px"></div>` : ''}<button class="btn white big" data-act="sight" data-arg="3">New sight-reading tune</button><button class="btn white big" style="margin-top:8px" data-act="tab" data-arg="practice">More practice tools</button></div>` : ''}
-  <div class="hero" ${S.beyond && CUR === 'starter' ? 'hidden' : ''}>
-    <div class="small muted">Week ${l.week} · Day ${l.day}${isDone(l.id)?' · done':''}</div>
-    <h1 style="color:#fff;margin-top:4px">${plain(l.title)}</h1>
+  <div class="row" style="flex-wrap:nowrap"><h1 class="grow">${me().name ? `Hello, <em>${esc(me().name)}.</em>` : 'Hello, <em>ready to play?</em>'}</h1><button class="chip" data-act="who" aria-label="Switch learner"><i>${esc((me().name || 'L')[0].toUpperCase())}</i>${esc(me().name || 'Learner')} \u25BE</button></div>
+  <p class="muted" style="margin-top:2px">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</p>
+  ${beyond ? `<div class="hero">${stave}<div class="eyebrow">Today\u2019s practice</div><h2 class="title">Past the starter course</h2><p>Try a fresh sight-reading tune, then your own pieces with the speed ladder.</p><button class="btn big" data-act="sight" data-arg="3">New sight-reading tune</button><div class="row" style="margin-top:8px;gap:20px">${currentLevel() ? `<button class="link" data-act="level" data-arg="${currentLevel().id}">My ${esc(currentLevel().title)} plan</button>` : ''}<button class="link" data-act="tab" data-arg="practice">More practice tools</button></div></div>` : ''}
+  <div class="hero" ${beyond ? 'hidden' : ''}>${stave}
+    <div class="eyebrow">Week ${l.week} \u00B7 Day ${l.day} \u00B7 ${isDone(l.id) ? 'done' : `about ${mins} min`}</div>
+    <h2 class="title">${plain(l.title)}</h2>
     <p>${plain(l.goal)}</p>
-    <p class="small muted">About ${mins} minutes · This week: ${esc(wk?.theme||'')}</p>
-    <button class="btn white big" data-act="lesson" data-arg="${l.id}" style="margin-top:8px">${isDone(l.id) ? 'Review lesson' : 'Start today\u2019s lesson'}</button>
+    <button class="btn big" data-act="lesson" data-arg="${l.id}">${isDone(l.id) ? 'Review lesson' : 'Start today\u2019s lesson'}</button>
   </div>
   <div class="stats">
-    <div class="stat">${FLAME(streak() > 0)}<b>${streak()}</b><span>day streak${streak() > 0 && streakInfo().freezeLeft ? ' · 1 rest day spare' : ''}</span></div>
-    <div class="stat" style="display:grid;place-items:center">${ring(S.minutes[todayKey()] || 0)}<span>${todayMin >= dailyGoal() ? 'goal reached!' : `of ${dailyGoal()} min today`}</span></div>
-    <div class="stat"><b>${doneN}<small style="font-size:15px">/${LESSONS.length}</small></b><span>lessons done</span></div>
+    <div class="stat">${FLAME(streak() > 0)}<b>${streak()}</b><span>day streak${streak() > 0 && streakInfo().freezeLeft ? ' \u00B7 1 rest day spare' : ''}</span></div>
+    <div class="stat">${ring(S.minutes[todayKey()] || 0)}<span>${todayMin >= dailyGoal() ? 'goal reached!' : `of ${dailyGoal()} min today`}</span></div>
+    <div class="stat"><b>${doneN}<small>/${LESSONS.length}</small></b><span>lessons done</span></div>
   </div>
-  ${isIOS && !standalone ? `<div class="card" style="background:var(--warnsoft)"><h3>Add me to your Home Screen</h3><p class="small">Tap the Share button <b>⬆︎</b> in Safari, then <b>Add to Home Screen</b>. Always open Piano Coach from that icon so your progress stays in one place.</p></div>` : ''}
-  ${!S.micOk ? `<div class="card"><h3>First time? Let the app hear your piano</h3><p class="small muted">Takes one minute. Put your phone on the music stand, then test it.</p><button class="btn sm" data-act="mictest">Set up listening</button> <button class="btn sm ghost" data-act="keymap">🎹 Keyboard map</button></div>` : ''}
-  <div class="card"><div class="row"><h3 class="grow">Your goal: ${esc(goalOf()[1])}</h3><button class="btn sm ghost" data-act="goal">Change</button></div><p class="small">${goalNote()} Aim for ${dailyGoal()} minutes or more, 6 days a week. Day 7 is rest or free play.</p>
-  <div class="bar" style="margin-top:8px"><i style="width:${Math.round(doneN/LESSONS.length*100)}%"></i></div><p class="small muted">${Math.round(doneN/LESSONS.length*100)}% of ${esc(courseTitle())}</p></div>
-  <div class="card"><h3>Weekly check-in</h3><p class="small">Once a week, tap the button, then paste the report into your Claude chat (or send it to your teacher or parent) for feedback and next steps.</p><button class="btn sm ghost" data-act="report">Copy my weekly report</button></div>
+  ${isIOS && !standalone ? `<div class="tip"><span class="grow">Add Piano Coach to your Home Screen so your progress stays in one place.</span><button class="link" data-act="a2hs">How</button></div>` : ''}
+  ${!S.micOk ? `<div class="card"><h3>First time? Let the app hear your piano</h3><p class="small muted">One minute. Put your phone on the music stand, then test it.</p><div class="row" style="margin-top:10px;gap:18px"><button class="btn sm ghost" data-act="mictest">Set up listening</button><button class="link" data-act="keymap">Keyboard map</button></div></div>` : ''}
+  <div class="card"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="grow"><h3>Goal: ${esc(goalOf()[1])}</h3><p class="small muted">${esc(courseTitle()[0].toUpperCase() + courseTitle().slice(1))} \u00B7 ${dailyGoal()} min a day, 6 days a week</p></div><button class="link" data-act="goal">Change</button></div>
+  <div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div><p class="small muted">${pct}% done</p></div>
   </div>`;
 }
+ACTIONS.a2hs = () => dialog(`<h3>Add to your Home Screen</h3><p>In Safari, tap the Share button <b>\u2B06\uFE0E</b>, then <b>Add to Home Screen</b>.</p><p class="small muted">Always open Piano Coach from that icon so your progress stays in one place.</p>`);
 
 /* ---------------- Course map ---------------- */
 function journeySVG() {
@@ -351,11 +345,11 @@ function journeySVG() {
   d += ` C${pts[LAST][0] + (pts[LAST][0] > 170 ? 50 : -50)} ${pts[LAST][1]} ${flag[0] + (flag[0] > 170 ? 50 : -50)} ${flag[1]} ${flag[0]} ${flag[1]}`;
   const cur = nextLesson().week; let s = `<path d="${d}" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 12"/>`;
   pts.forEach(([x,y], i) => { const w = i + 1, ls = LESSONS.filter(l => l.week === w), dn = ls.filter(l => isDone(l.id)).length, full = dn === ls.length, here = w === cur && !full;
-    s += `<a href="#week-${w}" aria-label="Week ${w}"><circle cx="${x}" cy="${y}" r="${here ? 21 : 18}" fill="${full ? '#1f7a4a' : here ? '#b3262e' : 'var(--bg)'}" stroke="${full ? '#1f7a4a' : here ? '#b3262e' : 'var(--line)'}" stroke-width="3"/>
+    s += `<a href="#week-${w}" aria-label="Week ${w}"><circle cx="${x}" cy="${y}" r="${here ? 21 : 18}" fill="${full ? '#1f7a4a' : here ? 'var(--red)' : 'var(--bg)'}" stroke="${full ? '#1f7a4a' : here ? 'var(--red)' : 'var(--line)'}" stroke-width="3"/>
       ${dn && !full ? `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#1f7a4a" stroke-width="4" stroke-dasharray="${113*dn/ls.length} 113" transform="rotate(-90 ${x} ${y})"/>` : ''}
       <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${full || here ? '#fff' : 'currentColor'}">${full ? '✓' : w}</text></a>`;
-    if (here) s += `<text x="${x}" y="${y - 28}" text-anchor="middle" font-size="12" font-weight="700" fill="#b3262e">you are here</text>`; });
-  s += `<g transform="translate(${flag[0]} ${flag[1]})"><line x1="0" y1="14" x2="0" y2="-22" stroke="currentColor" stroke-width="3"/><path d="M0 -22 L26 -14 L0 -6Z" fill="#b3262e"/><text x="${flag[0] > 170 ? -10 : 34}" y="8" text-anchor="${flag[0] > 170 ? 'end' : 'start'}" font-size="14" font-weight="800" fill="currentColor">${esc(C.meta.flag || 'Initial Grade exam')}</text></g>`;
+    if (here) s += `<text x="${x}" y="${y - 28}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">you are here</text>`; });
+  s += `<g transform="translate(${flag[0]} ${flag[1]})"><line x1="0" y1="14" x2="0" y2="-22" stroke="currentColor" stroke-width="3"/><path d="M0 -22 L26 -14 L0 -6Z" fill="var(--red)"/><text x="${flag[0] > 170 ? -10 : 34}" y="8" text-anchor="${flag[0] > 170 ? 'end' : 'start'}" font-size="14" font-weight="800" fill="currentColor">${esc(C.meta.flag || 'Initial Grade exam')}</text></g>`;
   return `<div class="card" style="padding:8px"><svg viewBox="0 0 ${W} ${flag[1] + 30}" style="width:100%;height:auto;color:var(--ink)" role="img" aria-label="Journey map: ${NW} weeks to ${esc(C.meta.flag || 'the Initial Grade exam')}">${s}</svg></div>`;
 }
 function viewCourse() {
@@ -506,7 +500,7 @@ function staffSVG(steps, opt = {}) {
   const wholeRest = (cx, y0, col) => `<rect x="${cx-6}" y="${y0+10}" width="12" height="5" fill="${col}"/>`;
   steps.forEach((s, i) => {
     xs.push(x);
-    const col = i < cur ? '#9aa39e' : i === cur ? '#b3262e' : '#1b1a19';
+    const col = i < cur ? '#9aa39e' : i === cur ? '#C8321C' : '#1b1a19';
     if (i === cur) body += `<rect x="${x-14}" y="8" width="28" height="${H-16}" rx="8" fill="#fbe4e5"/>`;
     if (s.rest) {
       const ry = clefs === 'bass' ? bassY : trebY, fullBar = bpb && s.dur === bpb && Math.abs(beat % bpb) < 1e-6;
@@ -537,7 +531,7 @@ function staffSVG(steps, opt = {}) {
         }
       });
       if (opt.fingers?.[i]) body += `<text x="${x}" y="20" font-size="13" text-anchor="middle" fill="#2457c5" font-weight="700">${opt.fingers[i]}</text>`;
-      if (names) body += `<text x="${x}" y="${H-8}" font-size="12" text-anchor="middle" fill="${i===cur?'#b3262e':'#6b6460'}" font-weight="${i===cur?700:500}">${s.notes.map(prettyName).join('·')}</text>`;
+      if (names) body += `<text x="${x}" y="${H-8}" font-size="12" text-anchor="middle" fill="${i===cur?'#C8321C':'#6b6460'}" font-weight="${i===cur?700:500}">${s.notes.map(prettyName).join('·')}</text>`;
     }
     beat += s.dur;
     const w = 40 + Math.min(s.dur, 2) * 9;
@@ -572,7 +566,7 @@ function keyboardSVG(lo, hi, marks = {}) {
     const mk = marks[m];
     s += `<rect x="${i*ww}" y="0" width="${ww}" height="${H}" rx="3" fill="${mk ? mk.fill : '#fff'}" stroke="#7c7470"/>`;
     if (S.settings.names || m === 60) s += `<text x="${i*ww+ww/2}" y="${H-10}" text-anchor="middle" font-size="12" fill="${mk?'#fff':'#6b6460'}" font-weight="600">${LET[SEMI.indexOf(m%12)]}${m===60?'':''}</text>`;
-    if (m === 60) s += `<circle cx="${i*ww+ww/2}" cy="${H-30}" r="3.5" fill="${mk?'#fff':'#b3262e'}"/>`;
+    if (m === 60) s += `<circle cx="${i*ww+ww/2}" cy="${H-30}" r="3.5" fill="${mk?'#fff':'#C8321C'}"/>`;
     if (mk?.label) s += `<text x="${i*ww+ww/2}" y="${H-44}" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">${mk.label}</text>`;
   });
   for (let m = lo; m <= hi; m++) {
@@ -628,7 +622,7 @@ function renderPlayer() {
   const ex = P.ex, s = curStep(), done = P.idx >= P.play.length;
   const st = staffSVG(P.steps, { clefs: P.clefs, cur: done ? P.steps.length : P.play[P.idx], fingers: P.fingers, beatsPerBar: P.bpb });
   const marks = {};
-  if (s && !done) s.notes.forEach(n => marks[n.midi] = { fill: '#b3262e', label: (P.fingersL && inBass(n) ? P.fingersL : P.fingers)?.[P.play[P.idx]] || '' });
+  if (s && !done) s.notes.forEach(n => marks[n.midi] = { fill: '#C8321C', label: (P.fingersL && inBass(n) ? P.fingersL : P.fingers)?.[P.play[P.idx]] || '' });
   if (P.heard != null) marks[P.heard.m] = Object.assign({}, marks[P.heard.m] || {}, { fill: P.heard.ok ? '#1f7a4a' : '#d97a00' });
   const name = s ? s.notes.map(prettyName).join(' + ') : '';
   const finger = P.fingers?.[P.play[P.idx]];
@@ -1046,7 +1040,7 @@ const KM_STEPS = [
 let KM = { step: 0, heard: null, tapped: null };
 function keyMapSVG() {
   const lo = 36, hi = 84, ww = 34, H = 170; const whites = []; for (let m = lo; m <= hi; m++) if (SEMI.includes(m%12)) whites.push(m);
-  const role = KM_STEPS[KM.step][2], col = { two: '#2457c5', three: '#7a3fb8', c: '#b3262e', mid: '#b3262e', f: '#1f7a4a' };
+  const role = KM_STEPS[KM.step][2], col = { two: '#2457c5', three: '#7a3fb8', c: '#C8321C', mid: '#C8321C', f: '#1f7a4a' };
   let s = '';
   whites.forEach((m, i) => { const r = role(m), hl = KM.heard === m ? '#1f7a4a' : KM.tapped === m ? '#e0a200' : (r && r !== 'name' && col[r]) || '#fff';
     s += `<rect data-km="${m}" x="${i*ww}" y="0" width="${ww}" height="${H}" rx="3" fill="${hl}" stroke="#7c7470"/>`;
