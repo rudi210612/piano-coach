@@ -74,6 +74,14 @@ p{margin:6px 0}
 .item.locked{opacity:.55}
 .item .t{flex:1}.item .t small{display:block;color:var(--soft);font-size:14px}
 .chev{color:var(--soft);font-size:22px}
+details.wk>summary{list-style:none;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:12px 14px;min-height:60px;cursor:pointer}
+details.wk>summary::-webkit-details-marker{display:none}
+details.wk>summary .t{flex:1;font-weight:600}details.wk>summary .t small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+details.wk>summary .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--bg);border:2px solid var(--line);font-size:15px}
+details.wk>summary .ic.done{background:var(--ok);border-color:var(--ok);color:#fff}
+details.wk>summary .chev{transition:transform .2s}details.wk[open]>summary .chev{transform:rotate(90deg)}
+details.wk[open]>.list{margin:8px 0 8px 12px}
+[id^="week-"]{scroll-margin-top:12px}
 .pill{display:inline-block;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:600;background:var(--bluesoft);color:var(--blue)}
 .pill.ok{background:var(--oksoft);color:var(--ok)}.pill.red{background:var(--redsoft);color:var(--redtext)}.pill.warn{background:var(--warnsoft);color:var(--warn)}
 .step{border-left:4px solid var(--line);padding:4px 0 4px 14px;margin:16px 0}

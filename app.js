@@ -1,7 +1,7 @@
 /* Piano Coach v1 — original code for Rudi's piano course. No external libraries. */
 {
 'use strict';
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.7.1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -353,15 +353,21 @@ function journeySVG() {
   return `<div class="card" style="padding:8px"><svg viewBox="0 0 ${W} ${flag[1] + 30}" style="width:100%;height:auto;color:var(--ink)" role="img" aria-label="Journey map: ${NW} weeks to ${esc(C.meta.flag || 'the Initial Grade exam')}">${s}</svg></div>`;
 }
 function viewCourse() {
-  const nl = nextLesson();
-  return `<div class="wrap"><h1>Your course</h1>${ALL.g1 ? `<div class="seg" style="margin:8px 0"><button class="${CUR==='starter'?'on':''}" data-act="course" data-arg="starter">Starter course</button><button class="${CUR==='g1'?'on':''}" data-act="course" data-arg="g1">Grade 1 lessons</button></div>` : ''}<p class="muted">${C.weeks.length} weeks, 6 short lessons a week. Finish a lesson to open the next one.${CUR === 'g1' ? ' These lessons cover the first part of Grade 1: scales, reading and eight pieces. The exam pieces come from the ABRSM book.' : ''}</p>${journeySVG()}${pathHtml()}<h2>${esc(C.meta.title ? C.meta.title[0].toUpperCase() + C.meta.title.slice(1) : 'Starter course')}</h2>
-  ${C.weeks.map(w => {
-    const ls = LESSONS.filter(l => l.week === w.week), d = ls.filter(l => isDone(l.id)).length;
-    return `<h2 id="week-${w.week}">Week ${w.week}: ${esc(w.theme)}</h2><div class="bar ${d===ls.length?'ok':''}" style="margin-bottom:8px"><i style="width:${d/ls.length*100}%"></i></div>
-    <div class="list">${ls.map(l => { const dn = isDone(l.id), nx = l.id === nl.id && !dn, lk = !unlocked(l);
-      return `<button class="item ${dn?'done':nx?'next':lk?'locked':''}" data-act="lesson" data-arg="${l.id}"><span class="ic">${dn?'✓':lk?'🔒︎':l.day}</span><span class="t">${plain(l.title)}<small>${dn && S.done[l.id] !== -1 ? starRow(lessonStars(l)) + ' · ' : ''}${plain(l.goal)}</small></span><span class="chev">›</span></button>`; }).join('')}</div>`;
-  }).join('')}</div>`;
+  const nl = nextLesson(), cur = nl.week;
+  const lessonList = ls => `<div class="list">${ls.map(l => { const dn = isDone(l.id), nx = l.id === nl.id && !dn, lk = !unlocked(l);
+      return `<button class="item ${dn?'done':nx?'next':lk?'locked':''}" data-act="lesson" data-arg="${l.id}"><span class="ic">${dn?'\u2713':lk?'\u{1F512}\uFE0E':l.day}</span><span class="t">${plain(l.title)}<small>${dn && S.done[l.id] !== -1 ? starRow(lessonStars(l)) + ' \u00B7 ' : ''}${plain(l.goal)}</small></span><span class="chev">\u203A</span></button>`; }).join('')}</div>`;
+  const wkInfo = w => { const ls = LESSONS.filter(l => l.week === w.week); return [ls, ls.filter(l => isDone(l.id)).length]; };
+  const cw = C.weeks.find(w => w.week === cur) || C.weeks[0], [cls, cd] = wkInfo(cw);
+  return `<div class="wrap"><h1>Your course</h1>${ALL.g1 ? `<div class="seg" style="margin:8px 0"><button class="${CUR==='starter'?'on':''}" data-act="course" data-arg="starter">Starter course</button><button class="${CUR==='g1'?'on':''}" data-act="course" data-arg="g1">Grade 1 lessons</button></div>` : ''}
+  <p class="muted">${C.weeks.length} weeks \u00B7 6 short lessons a week \u00B7 finish a lesson to open the next${CUR === 'g1' ? '. Part 1 of Grade 1: scales, reading and eight pieces. The exam pieces come from the ABRSM book.' : ''}</p>
+  <div class="eyebrow" style="margin-top:20px">This week \u00B7 ${cd} of ${cls.length} done</div>
+  <h2 id="week-${cw.week}" style="margin-top:2px">Week ${cw.week}: ${esc(cw.theme)}</h2>${lessonList(cls)}
+  <h2>Your journey</h2>${journeySVG()}
+  <h2>All weeks</h2><div class="list">${C.weeks.filter(w => w.week !== cw.week).map(w => { const [ls, d] = wkInfo(w);
+    return `<details class="wk" id="week-${w.week}"><summary><span class="ic ${d===ls.length?'done':''}">${d===ls.length?'\u2713':w.week}</span><span class="t">${esc(w.theme)}<small>Week ${w.week} \u00B7 ${d} of ${ls.length} done</small></span><span class="chev">\u203A</span></summary>${lessonList(ls)}</details>`; }).join('')}</div>
+  ${pathHtml()}</div>`;
 }
+document.addEventListener('click', e => { const a = e.target.closest?.('a[href^="#week-"]'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return; if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 ACTIONS.course = id => { S.course = id; save(); show(); scrollTo(0, 0); };
 ACTIONS.lesson = async id => {
   const l = LESSONS[lessonIdx(id)];
